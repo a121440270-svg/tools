@@ -326,6 +326,47 @@ const SIZE = 560
 // Top would be -Math.PI / 2; changing this alone is enough to move both the visual pointer and the result.
 const POINTER_ANGLE = 0
 const PALETTE = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#3b82f6', '#6366f1', '#a855f7', '#ec4899', '#64748b']
+// A fixed 10-colour list cannot give every slice a different colour once a wheel
+// grows past 10 entries. Extend it deterministically with widely spaced hues so
+// add / reload / share never produce two identical slice colours.
+function generatedColor(n) {
+  const hue = Math.round((n * 137.508 + 210) % 360)
+  return `hsl(${hue}, 72%, 48%)`
+}
+function colorAt(index) {
+  return index < PALETTE.length ? PALETTE[index] : generatedColor(index - PALETTE.length + 1)
+}
+function pickColor(used) {
+  for (let i = 0; i < used.size + PALETTE.length + 64; i++) {
+    const color = colorAt(i)
+    if (!used.has(color)) return color
+  }
+  return generatedColor(used.size + (Date.now() % 100000)) // practically unreachable
+}
+// Give a fresh list unique colours, keeping colours already reserved by entries
+// that stay on the wheel (bulk add) or by an existing saved wheel.
+function assignUniqueColors(list, reserved = []) {
+  const used = new Set(reserved.map(e => e.color || e))
+  return list.map(entry => {
+    const color = pickColor(used)
+    used.add(color)
+    return { ...entry, color }
+  })
+}
+// Keep user-chosen colours where possible; only repair duplicates (e.g. from an
+// older saved wheel whose colour counter restarted after a page reload).
+function normalizeColors(list) {
+  const used = new Set()
+  return list.map(entry => {
+    if (entry.color && !used.has(entry.color)) {
+      used.add(entry.color)
+      return entry
+    }
+    const color = pickColor(used)
+    used.add(color)
+    return { ...entry, color }
+  })
+}
 const PRESETS = {
   classroom: ['Alice', 'Ben', 'Chloe', 'Diego', 'Emma', 'Farid', 'Grace', 'Hana'],
   giveaway: ['@alex', '@mia', '@jordan', '@sam', '@taylor', '@riley', '@casey', '@jules'],
@@ -356,7 +397,7 @@ function isUntouchedDemo(list) {
   return KNOWN_DEMOS.includes(sig)
 }
 function makeDemo() {
-  const list = demoEntries().map(n => makeEntry(n))
+  const list = assignUniqueColors(demoEntries().map(n => makeEntry(n)))
   try { localStorage.setItem(DEMO_SIG_KEY, demoSig(list)) } catch (_) {}
   return list
 }
@@ -365,7 +406,7 @@ function refreshDemoIfUntouched() {
   if (isUntouchedDemo(entries.value)) entries.value = makeDemo()
 }
 let seq = 0
-const makeEntry = (label, weight = 1, color) => ({ id: `e${Date.now()}_${seq++}`, label, weight: Math.max(1, Number(weight) || 1), color: color || PALETTE[seq % PALETTE.length] })
+const makeEntry = (label, weight = 1) => ({ id: `e${Date.now()}_${seq++}`, label, weight: Math.max(1, Number(weight) || 1), color: '' })
 
 const entries = ref([])
 const bulkText = ref('')
@@ -703,14 +744,15 @@ function applyBulk() {
   const names = parseNames(bulkText.value)
   if (!names.length) return
   // newest entries first so they are visible without scrolling
-  entries.value.unshift(...names.map(n => makeEntry(n)))
+  const additions = assignUniqueColors(names.map(n => makeEntry(n)), entries.value)
+  entries.value.unshift(...additions)
   bulkText.value = ''
   ElMessage.success(t('wheelTool.added', { n: names.length }))
 }
 function loadPreset(kind) {
   const names = kind === 'yesno' ? [t('wheelTool.yes'), t('wheelTool.no')] : PRESETS[kind]
   if (!names) return
-  entries.value = names.map(n => makeEntry(n))
+  entries.value = assignUniqueColors(names.map(n => makeEntry(n)))
   winner.value = ''
   winnerIndex.value = null
   lastAudit.value = null
@@ -719,12 +761,22 @@ function loadPreset(kind) {
   ElMessage.success(t('wheelTool.added', { n: names.length }))
 }
 function cycleColor(entry) {
-  const i = PALETTE.indexOf(entry.color)
-  entry.color = PALETTE[(i + 1) % PALETTE.length]
+  const used = new Set(entries.value.filter(e => e !== entry).map(e => e.color))
+  let i = PALETTE.indexOf(entry.color)
+  let next = entry.color
+  for (let step = 0; step < PALETTE.length; step++) {
+    i = (i + 1) % PALETTE.length
+    next = PALETTE[i]
+    if (!used.has(next) && next !== entry.color) break
+  }
+  if (used.has(next) || next === entry.color) {
+    next = pickColor(new Set([...used, entry.color]))
+  }
+  entry.color = next
   draw(angle)
 }
 function addEntry() {
-  entries.value.unshift(makeEntry(`${t('wheelTool.option')} ${entries.value.length + 1}`))
+  entries.value.unshift(assignUniqueColors([makeEntry(`${t('wheelTool.option')} ${entries.value.length + 1}`)], entries.value)[0])
   draw(angle)
 }
 function removeEntry(id) {
@@ -791,13 +843,13 @@ function load() {
   let hasSaved = false
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) { entries.value = JSON.parse(raw); hasSaved = true }
+    if (raw) { entries.value = normalizeColors(JSON.parse(raw)); hasSaved = true }
   } catch (_) {}
   try {
     const q = new URLSearchParams(location.search).get('w')
     if (q) {
       const data = JSON.parse(decodeURIComponent(escape(atob(q))))
-      entries.value = data.map(([label, weight]) => makeEntry(label, weight))
+      entries.value = assignUniqueColors(data.map(([label, weight]) => makeEntry(label, weight)))
       hasSaved = true
     }
   } catch (_) {}
