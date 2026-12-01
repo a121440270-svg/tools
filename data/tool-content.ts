@@ -654,6 +654,114 @@ const toolContent: Record<string, ToolContent> = {
       'Report prompts that are unsafe or misleading.',
     ],
   },
+  '/': {
+    heading: 'Free browser-based tools that keep your files on your device',
+    paragraphs: [
+      'OnliTool is a collection of free online utilities for images, fonts, JSON, text, dates and everyday developer tasks. Most tools run entirely in your browser, so files you open are processed locally on your device rather than uploaded to our servers.',
+      'Each tool page includes practical guidance, limits and related tools so you can choose the right workflow. If you need exact-size image compression, font subsetting, metadata removal, format conversion, or quick text utilities, you can start from the homepage and jump directly into the tool you need.',
+    ],
+    bullets: [
+      'Local-first processing for most image, font, JSON and text tools.',
+      'No account required for core utilities.',
+      'Clear tool pages with usage notes, FAQs and related workflows.',
+    ],
+  },
+  '/about': {
+    heading: 'About OnliTool',
+    paragraphs: [
+      'OnliTool is built and maintained by an independent developer focused on practical browser-based utilities. The goal is simple: make common file and text tasks fast, private by default, and easy to understand.',
+      'The site publishes tool guides, comparisons and technical notes alongside the tools themselves so visitors can understand what a tool does before using it. Feedback and correction requests are welcome through the contact page.',
+    ],
+    bullets: [
+      'Independent project maintained with a focus on useful, reliable tools.',
+      'Most tools process files locally in your browser.',
+      'Contact and privacy pages explain how to reach us and how data is handled.',
+    ],
+  },
+  '/contact': {
+    heading: 'Contact OnliTool',
+    paragraphs: [
+      'Use the contact page to report a bug, request a tool, suggest a correction, or ask a question about how a tool works. Including the tool URL, your browser, and a short description of the issue helps us reproduce problems faster.',
+      'We read feedback carefully, especially reports about incorrect output, accessibility issues, or unclear instructions. For privacy or legal requests, you can also reach us by email.',
+    ],
+    bullets: [
+      'Bug reports: include URL, browser/device, and steps to reproduce.',
+      'Tool requests: describe the input, expected output, and use case.',
+      'Privacy requests: use the contact form or the email listed on the privacy page.',
+    ],
+  },
+  '/privacy': {
+    heading: 'Privacy and data handling on OnliTool',
+    paragraphs: [
+      'OnliTool is designed to minimize data collection. Most tools process images, fonts, JSON and text locally in your browser. When a feature requires server processing or third-party services, the relevant page explains it.',
+      'The privacy policy describes what information may be collected, how cookies and advertising technologies work, and what choices you have. If you have a privacy question or request, contact us using the details on the policy page.',
+    ],
+    bullets: [
+      'Local-first processing for most tools.',
+      'Clear disclosure for cookies, analytics, and advertising.',
+      'Contact options for privacy questions and data requests.',
+    ],
+  },
+  '/terms': {
+    heading: 'Terms for using OnliTool',
+    paragraphs: [
+      'The Terms of Service explain the rules for using OnliTool, including acceptable use, intellectual property, disclaimers, and limitations of liability. They are intended to make responsibilities clear for both visitors and the site operator.',
+      'By using the site, you agree to use the tools lawfully and to verify important results before relying on them in production, legal, medical, or other high-stakes contexts.',
+    ],
+    bullets: [
+      'Use tools lawfully and responsibly.',
+      'Verify important outputs before production or official use.',
+      'Review the full terms for disclaimers and liability limits.',
+    ],
+  },
+  '/blog': {
+    heading: 'OnliTool blog: practical guides and tool updates',
+    paragraphs: [
+      'The blog publishes practical guides, comparisons, and updates related to online tools, image optimization, font workflows, metadata privacy, and web development tasks. Articles are written to help you understand when to use a tool and what trade-offs to expect.',
+      'We aim for clear, testable advice. When an article includes recommendations, it should explain the context, limitations, and alternatives so you can make an informed choice.',
+    ],
+    bullets: [
+      'How-to guides for common image, font, and data tasks.',
+      'Comparisons and workflow explanations.',
+      'Updates when tools or best practices change.',
+    ],
+  },
+  '/alternatives': {
+    heading: 'Tool comparisons and alternatives',
+    paragraphs: [
+      'The alternatives section compares OnliTool with other products for specific tasks. These pages focus on concrete differences such as file handling, limits, pricing claims, export formats, and privacy trade-offs, rather than generic star ratings.',
+      'Each comparison is dated and based on publicly available information and hands-on checks where possible. If a product changes, we aim to update the page so readers are not relying on stale claims.',
+    ],
+    bullets: [
+      'Task-focused comparisons, not fake aggregate scores.',
+      'Dated pages with clear scope and limitations.',
+      'Links to the relevant OnliTool tools for hands-on testing.',
+    ],
+  },
+  '/alternatives/toolmole': {
+    heading: 'ToolMole alternative: compare file handling and task fit',
+    paragraphs: [
+      'This comparison looks at ToolMole and OnliTool for common browser-tool tasks such as image compression, metadata removal, and font workflows. The right choice depends on the specific task, file handling model, limits, and the output quality you need.',
+      'OnliTool emphasizes local-first processing for many tools and provides task-specific pages with clear limits and guidance. Before choosing any online tool for sensitive files, verify where processing happens and test with a sample file.',
+    ],
+    bullets: [
+      'Compare by task: compression, metadata, fonts, or conversion.',
+      'Check where files are processed and what limits apply.',
+      'Test with a sample file before using sensitive documents.',
+    ],
+  },
+  '/text-dedup': {
+    heading: 'Remove duplicate lines or items from text',
+    paragraphs: [
+      'The text deduplication tool removes repeated lines or delimited items while preserving the first occurrence. It is useful for cleaning email lists, tags, keywords, log values, CSV fragments, and copied data from spreadsheets or documents.',
+      'Processing runs locally in your browser. You can choose delimiters, ignore case, and remove empty lines depending on how your data is formatted. Always review the result before using it in production data.',
+    ],
+    bullets: [
+      'Deduplicate by line, comma, whitespace, semicolon, or common symbols.',
+      'Optional case-insensitive matching and empty-line removal.',
+      'Local browser processing for quick text cleanup.',
+    ],
+  },
   '/png-to-webp': {
     heading: 'Convert PNG and JPG images to WebP',
     paragraphs: [
