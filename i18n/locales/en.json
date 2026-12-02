@@ -102,7 +102,23 @@
     "faq3_a": "Title case capitalizes the first letter of every word. Sentence case capitalizes only the first letter of each sentence.",
     "faq4_q": "Is my text uploaded to a server?",
     "faq4_a": "No. All conversions run locally in your browser, so your text never leaves your device.",
-    "copyError": "Copy failed"
+    "copyError": "Copy failed",
+    "intentTitle": "Uppercase to Lowercase Converter",
+    "pasteConvert": "Paste & Convert",
+    "reverse": "Reverse case",
+    "liveHint": "Converts as you type — everything stays in your browser.",
+    "inputLabel": "Input text",
+    "outputLabel": "Converted text",
+    "moreModes": "More modes",
+    "fewerModes": "Fewer modes",
+    "savePreset": "Save current mode",
+    "tryTitleHint": "Need title case instead?",
+    "tryTitle": "Try Title Case",
+    "pasteUnavailable": "Could not read the clipboard. Paste the text manually instead.",
+    "clipboardEmpty": "Your clipboard is empty.",
+    "pasteConverted": "Pasted, converted and copied back to your clipboard.",
+    "pasteConvertedNoCopy": "Converted. Copy the result manually — the clipboard could not be updated.",
+    "presetSaved": "Mode saved — it will be used next time you open this page."
   },
   "uppercase": {
     "desc": "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case, and more.",
@@ -169,7 +185,20 @@
     "paintHint": "Paint over the area you want to remove",
     "paintSuccess": "Painted area removed",
     "seoDesc": "Create passport, ID, and visa photo templates online. Adjust size, crop, brightness, and color in seconds.",
-    "seoKeywords": "free ID photo, online ID photo, convert everyday photo to ID photo, passport photo, visa photo, background removal, change photo background"
+    "seoKeywords": "free ID photo, online ID photo, convert everyday photo to ID photo, passport photo, visa photo, background removal, change photo background",
+    "stepsLabel": "How it works",
+    "stepUpload": "Upload a portrait",
+    "stepCutout": "Remove background & pick a color",
+    "stepDownload": "Download the ID photo",
+    "sizeGroups": {
+      "visa": "Visa & passport",
+      "resume": "Resume & job",
+      "student": "Student ID & social"
+    },
+    "useLastSize": "Use last size",
+    "savedPresetHint": "Last size and background saved",
+    "needImage": "Upload an image first.",
+    "downloaded": "Photo downloaded"
   },
   "agnesImage": {
     "title": "Free AI Image Generator",
@@ -432,7 +461,9 @@
     "seoTitle": "Free Online Tools: Compress Images, Fonts & Text — OnliTool",
     "seoDescription": "Compress images, fonts and text right in your browser. Free tools for JPG, PNG and WebP compression, TTF/OTF/WOFF2 font subsetting, case conversion and EXIF/GPS removal — no upload, no account.",
     "seoKeywords": "free online tools, image compressor, compress fonts, ttf compressor, font subsetter, text case converter, exif remover, image resizer, no upload tools, OnliTool",
-    "seoOgDescription": "Browser-based tools that keep your files on your device: image compression, font subsetting, text conversion and metadata removal."
+    "seoOgDescription": "Browser-based tools that keep your files on your device: image compression, font subsetting, text conversion and metadata removal.",
+    "frequentTools": "Your frequent tools",
+    "localOnly": "Stored locally only"
   },
   "search": {
     "placeholder": "Search"
@@ -546,7 +577,33 @@
     "after_label": "After",
     "saved_label": "Saved",
     "export_ready": "Ready to deploy",
-    "download_zip": "Download ZIP"
+    "download_zip": "Download ZIP",
+    "intent": {
+      "title": "Pick a goal — we fill the settings for you",
+      "web_title": "Web font: Latin + WOFF2",
+      "web_desc": "Keep basic Latin glyphs and export the smallest web format.",
+      "chinese_title": "Chinese font: common characters",
+      "chinese_desc": "Use the Simplified Chinese preset to cover common Han characters before trimming further.",
+      "text_title": "Keep only my text",
+      "text_desc": "Paste or upload the exact characters your page renders.",
+      "text_short": "your text",
+      "apply": "Use this setup →"
+    },
+    "preset": {
+      "saved_hint": "Use your last setup",
+      "restore": "Restore in one click",
+      "save_hint": "Like this setup? Save the settings (never your font) and reuse them next visit.",
+      "save": "Save this setup",
+      "share": "Copy share link",
+      "saved": "Setup saved for your next visit (settings only, no font data).",
+      "restored": "Last setup restored.",
+      "shared": "Share link copied.",
+      "text_reset": "Text is never saved — paste your characters again."
+    },
+    "insight_title": "What this subset keeps",
+    "insight_complete": "All requested characters found",
+    "download_package": "Download ready-to-use package (with {'@'}font-face)",
+    "download_single": "Download font file only"
   },
   "privacy": {
     "title": "We Care About Your Privacy",
@@ -876,7 +933,24 @@
       "cropError": "Could not crop this image.",
       "seoTitle": "Crop Image Online — Free Photo Cropper — OnliTool",
       "seoDescription": "Crop JPG, PNG, WebP and other images with freeform selection or 1:1, 4:3, 16:9 and 9:16 presets. Files stay in your browser.",
-      "seoKeywords": "image cropper, crop image online, photo crop, 16:9 crop, square image crop"
+      "seoKeywords": "image cropper, crop image online, photo crop, 16:9 crop, square image crop",
+      "intentTitle": "Crop Image Online",
+      "intentDescription": "Crop any photo to Instagram 1:1 or 4:5, YouTube 16:9, story 9:16, or a passport / ID ratio right in your browser. No upload, no sign-up.",
+      "sceneFree": "Freeform",
+      "sceneInstagram": "Instagram 1:1",
+      "scenePortrait": "Portrait 4:5",
+      "sceneClassic": "Classic 4:3",
+      "sceneYouTube": "YouTube 16:9",
+      "sceneStory": "Story 9:16",
+      "sceneIdPhoto": "Passport / ID",
+      "idPhoto": "ID photo",
+      "savePreset": "Save this crop setup",
+      "presetSaved": "Crop setup saved in this browser",
+      "useLastSettings": "Use last settings",
+      "presetHint": "You saved a crop setup",
+      "nextCompress": "Compress the result",
+      "nextMerge": "Merge with other images",
+      "nextConvert": "Convert the format"
     },
     "base64": {
       "toTitle": "Image to Base64 Converter",
@@ -1178,7 +1252,18 @@
     "seoDescription": "Share scripts, commands and configuration with remote users using a link or QR code. Generate a QR code for quick scanning on another device. No signup or installation required.",
     "seoKeywords": "temporary note, share scripts with QR code, QR code file sharing, send script to remote user, share script with customer, share commands with customer, share bash script, share powershell script, share config online",
     "seoLinkFeature": "Create a shareable link for scripts, commands, and configuration",
-    "seoQrFeature": "Generate a QR code so another device can scan and open shared content"
+    "seoQrFeature": "Generate a QR code so another device can scan and open shared content",
+    "serverNotice": "Content is stored on the server. Anyone with the link can view it. Setting an expiry is recommended.",
+    "oneClickGenerateCopy": "One-click generate & copy link",
+    "generateQr": "Generate QR code",
+    "copyCommand": "Copy as runnable command",
+    "commandCopied": "Command copied",
+    "fromJsonFormatter": "Brought in from JSON Formatter",
+    "savePreset": "Save config",
+    "restorePreset": "Restore config",
+    "presetSaved": "Config saved",
+    "presetRestored": "Config restored",
+    "noPreset": "No saved config"
   },
   "profile": {
     "accountInfo": "Account information",
@@ -1298,7 +1383,24 @@
     "copyTitle": "Copy to clipboard",
     "category": "Text Tools",
     "copied": "Copied",
-    "seoTitle": "Hash Text Generator — MD5, SHA-1, SHA-256 Online"
+    "seoTitle": "Hash Text Generator — MD5, SHA-1, SHA-256 Online",
+    "irreversibleTitle": "Hashes are one-way — they cannot be converted back to text",
+    "irreversible": "MD5, SHA-1 and SHA-256 are one-way fingerprints. No “hash to text” tool can recover the original input — not even this one. What you can do here: verify a value by comparing two hashes, or generate checksums for text and files.",
+    "compareAction": "Compare two hashes",
+    "verifyFileAction": "Hash a file to verify integrity",
+    "copyAll": "Copy all",
+    "copiedAll": "Copied all hashes",
+    "compareTab": "Compare",
+    "compareIntro": "Paste the expected hash and the hash you got. Both values are compared locally, and letter case is ignored.",
+    "compareALabel": "Hash A (expected)",
+    "compareBLabel": "Hash B (actual)",
+    "comparePlaceholder": "Paste an MD5 / SHA-1 / SHA-256 hash…",
+    "compare": "Compare",
+    "compareEmpty": "Paste both hashes to compare them.",
+    "compareMatch": "Match — both hashes are identical.",
+    "compareNoMatch": "No match — the two hashes are different.",
+    "encodingPrivacy": "Only this encoding preference is saved in your browser — never your text or files.",
+    "faqTitle": "Frequently asked questions"
   },
   "tokenTool": {
     "category": "Security",
@@ -1373,12 +1475,29 @@
       "pasted": "Pasted from clipboard",
       "pasteUnavailable": "Paste not available in this browser",
       "nothingToDownload": "No JSON content to download",
-      "downloaded": "JSON file downloaded"
+      "downloaded": "JSON file downloaded",
+      "noPreset": "No saved config",
+      "presetRestored": "Config restored",
+      "presetSaved": "Config saved",
+      "shareCopied": "Share link copied"
     },
     "seoTitle": "JSON Formatter Online - Format, Validate, Minify & Download JSON",
     "seoDescription": "Free online JSON formatter, validator, minifier and beautifier. Format, validate, copy, paste, and download JSON instantly in your browser.",
     "seoKeywords": "json formatter, json validator, json minifier, format json, pretty print json, json beautifier, online JSON tool",
-    "audience": "Developers, QA engineers, and data analysts"
+    "audience": "Developers, QA engineers, and data analysts",
+    "oneClickFormatCopy": "One-click format & copy",
+    "pretty": "Pretty",
+    "minifyLabel": "Minify",
+    "indent": "Indent",
+    "sortKeys": "Sort keys",
+    "escapeUnicode": "Escape unicode",
+    "validJson": "Valid JSON",
+    "sendToNote": "Send to temp note",
+    "savePreset": "Save config",
+    "restorePreset": "Restore config",
+    "shareLink": "Share link",
+    "presetSaved": "Config saved",
+    "lineError": "Line {line}: {message}"
   },
   "jsonCompare": {
     "category": "JSON Tool",
@@ -1472,7 +1591,11 @@
     "answer3": "WOFF2 is the best default for modern browsers; WOFF covers older ones. Always keep the original file for future edits.",
     "seoTitle": "Compress {format} Online — Free {format} Compressor",
     "seoDescription": "Compress {format} files online by subsetting unused glyphs. Reduce font file size for the web without uploading — runs locally in your browser.",
-    "seoKeywords": "compress {format}, {format} compressor, reduce {format} file size, {format} file compressor online, web font compression"
+    "seoKeywords": "compress {format}, {format} compressor, reduce {format} file size, {format} file compressor online, web font compression",
+    "compareTitle": "Same font, smaller file",
+    "compareNote": "Example measurements for one Latin font — your savings depend on the font and the characters you keep.",
+    "exampleBadge": "Example numbers, not a guarantee",
+    "snippetTitle": "{'@'}font-face you get back"
   },
   "fontSubset": {
     "eyebrow": "Font subsetting",
@@ -1636,7 +1759,12 @@
     "faq7Q": "What is the difference between merging and a collage?",
     "faq7A": "Merging joins images edge to edge into one continuous picture. A collage arranges them in a template with overlaps and decorations. This tool focuses on clean merging, which is what screenshots, receipts and long charts need.",
     "faq8Q": "Can I merge images on iPhone or Android?",
-    "faq8A": "Yes. Open this page in Safari or Chrome, choose photos from your gallery, and the merge happens on the device. HEIC photos should be converted to JPG first."
+    "faq8A": "Yes. Open this page in Safari or Chrome, choose photos from your gallery, and the merge happens on the device. HEIC photos should be converted to JPG first.",
+    "saveLayout": "Save this layout",
+    "layoutSaved": "Layout saved in this browser",
+    "useLastLayout": "Use last layout",
+    "lastLayoutHint": "Last saved layout",
+    "nextCompress": "Compress to 1 MB"
   },
   "wheelTool": {
     "quickStart": "Try an example:",
@@ -1749,6 +1877,23 @@
     "close": "Close",
     "congrats": "Congratulations!",
     "collapsePanel": "Hide panel",
-    "expandPanel": "Show panel"
+    "expandPanel": "Show panel",
+    "fairnessTrust": "Web Crypto random · No modulo bias · Auditable",
+    "restoreLastWheel": "Restore last wheel",
+    "wheelRestored": "Restored your last wheel",
+    "reuseAsWheel": "Reuse as wheel",
+    "historyReused": "Reused as a wheel",
+    "savedLocally": "Saved in this browser only"
+  },
+  "fontUnicode": {
+    "title": "Font Unicode Checker",
+    "description": "Check whether a font maps the characters and Unicode code points your project needs.",
+    "seoTitle": "Font Unicode Checker - Check Character & Unicode Support",
+    "seoDescription": "Check font character mappings, Unicode ranges, missing characters, and character coverage locally in your browser.",
+    "seoKeywords": "font Unicode checker, character coverage, missing glyph checker, Unicode range font test",
+    "preset_hint": "A font-compress setup is saved in this browser.",
+    "preset_apply": "Use its character range",
+    "copyMissing": "Copy missing characters",
+    "handoff": "Compress these {count} characters"
   }
 }

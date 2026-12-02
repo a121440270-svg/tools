@@ -19,6 +19,14 @@
         </svg>
         {{ item }}
       </span>
+      <!-- fairness evidence chip: front-loads the "is it rigged?" answer -->
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-white/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200">
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M10 2.5 4 5v4.5c0 3.4 2.4 6.6 6 7.5 3.6-.9 6-4.1 6-7.5V5l-6-2.5Z" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m7.5 10 1.8 1.8L13 7.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        {{ tr('wheelTool.fairnessTrust', 'Web Crypto 随机 · 无取模偏差 · 可审计') }}
+      </span>
     </div>
 
     <!-- Workbench: names on the left, dominant wheel on the right -->
@@ -167,6 +175,17 @@
           </div>
         </div>
 
+        <!-- explicit entry to the wheel this browser saved last time (load() also auto-restores) -->
+        <div v-if="savedWheelAvailable" class="mt-4 flex flex-wrap items-center gap-2">
+          <button class="preset-pill inline-flex items-center gap-1.5" type="button" @click="restoreLastWheel">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {{ tr('wheelTool.restoreLastWheel', 'Restore last wheel') }}
+          </button>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">{{ tr('wheelTool.savedLocally', 'Saved in this browser only') }}</span>
+        </div>
+
         <!-- editable entry list -->
         <div class="mt-5">
           <!-- add action stays above the list so new entries never push the button down -->
@@ -244,6 +263,9 @@
             <li v-for="(item, i) in history" :key="item.at + '-' + i" class="history-row">
               <span class="history-seq">{{ history.length - i }}</span>
               <span class="history-label">{{ item.label }}</span>
+              <button class="history-reuse" type="button" @click="reuseHistory(item)">
+                {{ tr('wheelTool.reuseAsWheel', 'Reuse as wheel') }}
+              </button>
               <time class="history-time" :datetime="new Date(item.at).toISOString()">{{ formatHistoryTime(item.at) }}</time>
             </li>
           </ol>
@@ -317,7 +339,15 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 
 const { t, locale } = useI18n()
-const { trackStart, trackSuccess } = useToolAnalytics('spin-the-wheel')
+const { trackStart, trackSuccess, trackConfigReuse, trackOneClick } = useToolAnalytics('spin-the-wheel')
+
+// vue-i18n returns the key string (truthy) when a key is missing, so the common
+// `t(key) || fallback` trick never falls back. Until the new i18n keys land, this
+// helper keeps the intended copy visible in every locale.
+function tr(key, fallback) {
+  const value = t(key)
+  return value && value !== key ? value : fallback
+}
 
 // ---------- state ----------
 const STORAGE_KEY = 'onlitool-wheel-v1'
@@ -427,6 +457,8 @@ const history = ref([])
 const activeTab = ref('entries')
 const seenHistory = ref(0)
 const editorCollapsed = ref(false)
+// true when this browser already has a non-empty wheel saved under STORAGE_KEY
+const savedWheelAvailable = ref(false)
 const lastAudit = ref(null)
 const coinResult = ref('')
 const randMax = ref(100)
@@ -665,7 +697,7 @@ async function spin() {
       winnerIndex.value = idx
       draw(angle)
       if (mode.value === 'elimination') chosen._removed = true
-      history.value.unshift({ label: chosen.label, at: Date.now() })
+      history.value.unshift({ label: chosen.label, labels: list.map(e => e.label), at: Date.now() })
       if (confettiOn.value) fireConfetti()
       winner.value = chosen.label
       trackSuccess({
@@ -794,6 +826,48 @@ function clearHistory() {
   history.value = []
   seenHistory.value = 0
 }
+// rebuild the wheel from a past result's label snapshot
+function reuseHistory(item) {
+  const labels = Array.isArray(item?.labels) && item.labels.length
+    ? item.labels
+    : (item?.label ? [item.label] : [])
+  if (!labels.length) return
+  entries.value = assignUniqueColors(labels.map(label => makeEntry(label)))
+  winner.value = ''
+  winnerIndex.value = null
+  showWinner.value = false
+  lastAudit.value = null
+  angle = 0
+  draw(angle)
+  activeTab.value = 'entries'
+  editorCollapsed.value = false
+  trackOneClick({ action: 'reuse_history', entry_count: labels.length })
+  ElMessage.success(tr('wheelTool.historyReused', 'Reused as a wheel'))
+}
+// restore the wheel persisted in this browser (also useful after opening a ?w= share link)
+function restoreLastWheel() {
+  let saved = null
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) saved = JSON.parse(raw)
+  } catch (_) { saved = null }
+  if (!Array.isArray(saved) || !saved.length) {
+    savedWheelAvailable.value = false
+    return
+  }
+  entries.value = normalizeColors(saved)
+  winner.value = ''
+  winnerIndex.value = null
+  showWinner.value = false
+  lastAudit.value = null
+  angle = 0
+  draw(angle)
+  activeTab.value = 'entries'
+  editorCollapsed.value = false
+  savedWheelAvailable.value = true
+  trackConfigReuse({ action: 'restore_last_wheel', entry_count: entries.value.length })
+  ElMessage.success(tr('wheelTool.wheelRestored', 'Restored your last wheel'))
+}
 function formatHistoryTime(at) {
   try { return new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } catch (_) { return '' }
 }
@@ -837,13 +911,23 @@ function toggleFullscreen() {
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.value)) } catch (_) {}
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.value))
+    savedWheelAvailable.value = entries.value.length > 0
+  } catch (_) {}
 }
 function load() {
   let hasSaved = false
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) { entries.value = normalizeColors(JSON.parse(raw)); hasSaved = true }
+    if (raw) {
+      const saved = JSON.parse(raw)
+      if (Array.isArray(saved)) {
+        entries.value = normalizeColors(saved)
+        hasSaved = true
+        savedWheelAvailable.value = saved.length > 0
+      }
+    }
   } catch (_) {}
   try {
     const q = new URLSearchParams(location.search).get('w')
@@ -965,6 +1049,13 @@ watch(history, h => { if (activeTab.value === 'results') seenHistory.value = h.l
 }
 .history-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: rgb(var(--foreground)); overflow-wrap: anywhere; }
 .history-time { flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: rgb(var(--foreground) / .5); }
+.history-reuse {
+  flex: none; padding: 3px 8px; border-radius: 7px;
+  border: 1px solid rgb(var(--input)); background: rgb(var(--card)); color: rgb(var(--primary));
+  font-size: 11px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: border-color .18s, background-color .18s;
+}
+.history-reuse:hover { border-color: rgb(var(--primary)); background: rgb(var(--primary) / .06); }
 
 .add-entry-btn {
   flex: none; display: inline-flex; align-items: center; gap: 4px;

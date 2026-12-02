@@ -82,7 +82,23 @@
     "faq3_a": "标题格式（Title Case）会把每个单词的首字母大写；句子格式（Sentence case）只把每个句子的首字母大写。",
     "faq4_q": "我的文本会被上传到服务器吗？",
     "faq4_a": "不会。所有转换都在浏览器本地运行，文本不会离开你的设备。",
-    "copyError": "复制失败"
+    "copyError": "复制失败",
+    "intentTitle": "大写转小写转换器",
+    "pasteConvert": "粘贴并转换",
+    "reverse": "反转大小写",
+    "liveHint": "输入即转换——全部在浏览器本地完成。",
+    "inputLabel": "输入文本",
+    "outputLabel": "转换结果",
+    "moreModes": "更多模式",
+    "fewerModes": "收起模式",
+    "savePreset": "记住当前模式",
+    "tryTitleHint": "想要标题格式？",
+    "tryTitle": "试试标题格式",
+    "pasteUnavailable": "无法读取剪贴板，请手动粘贴文本。",
+    "clipboardEmpty": "剪贴板是空的。",
+    "pasteConverted": "已粘贴、转换并复制回剪贴板。",
+    "pasteConvertedNoCopy": "已转换。请手动复制结果——剪贴板写入失败。",
+    "presetSaved": "模式已保存，下次打开会自动使用。"
   },
   "uppercase": {
     "desc": "支持大写、小写、标题格式、句首大写、camelCase、snake_case、kebab-case 等多种文本转换场景。",
@@ -149,7 +165,20 @@
     "paintHint": "请在图片上涂抹要去除的区域",
     "paintSuccess": "涂抹区域已去除",
     "seoDesc": "在线制作护照、身份证、签证等证件照模板，快速调整尺寸、裁剪、亮度和背景颜色。",
-    "seoKeywords": "免费证件照,在线证件照,日常照片转证件照,一寸照,二寸照,护照照片,签证照片,证件照换背景,在线抠图"
+    "seoKeywords": "免费证件照,在线证件照,日常照片转证件照,一寸照,二寸照,护照照片,签证照片,证件照换背景,在线抠图",
+    "stepsLabel": "使用步骤",
+    "stepUpload": "上传人像照片",
+    "stepCutout": "抠图换底色",
+    "stepDownload": "下载证件照",
+    "sizeGroups": {
+      "visa": "签证 / 护照",
+      "resume": "简历 / 求职",
+      "student": "学生证 / 社保"
+    },
+    "useLastSize": "用上次尺寸",
+    "savedPresetHint": "已保存上次尺寸与底色",
+    "needImage": "请先上传图片。",
+    "downloaded": "照片已下载"
   },
   "agnesImage": {
     "title": "免费 AI 图片生成器",
@@ -405,7 +434,9 @@
     "seoTitle": "免费在线工具：图片压缩、字体压缩、文本转换 — OnliTool",
     "seoDescription": "在浏览器本地压缩图片和字体：支持 JPG、PNG、WebP 图片压缩，TTF/OTF/WOFF2 字体子集化，大小写转换和 EXIF/GPS 移除。无需上传文件，无需登录，免费使用。",
     "seoKeywords": "免费在线工具, 图片压缩, 字体压缩, ttf 压缩, 字体子集化, 大小写转换, exif 移除, 图片缩放, 本地处理, OnliTool",
-    "seoOgDescription": "文件只在你的设备上处理：图片压缩、字体子集化、文本转换与元数据移除，免费且无需上传。"
+    "seoOgDescription": "文件只在你的设备上处理：图片压缩、字体子集化、文本转换与元数据移除，免费且无需上传。",
+    "frequentTools": "你的常用工具",
+    "localOnly": "仅存本地"
   },
   "search": {
     "placeholder": "搜索"
@@ -519,7 +550,33 @@
     "after_label": "压缩后",
     "saved_label": "节省",
     "export_ready": "可直接部署",
-    "download_zip": "下载 ZIP"
+    "download_zip": "下载 ZIP",
+    "intent": {
+      "title": "选个目标，设置自动填好",
+      "web_title": "网页字体：拉丁字符 + WOFF2",
+      "web_desc": "保留基本拉丁字形，导出最小的网页格式。",
+      "chinese_title": "中文字体：常用字",
+      "chinese_desc": "先用简体中文预设覆盖常用汉字，再进一步精简。",
+      "text_title": "只保留我的文字",
+      "text_desc": "粘贴或上传页面实际用到的字符。",
+      "text_short": "你的文字",
+      "apply": "用这个设置 →"
+    },
+    "preset": {
+      "saved_hint": "用上次的设置",
+      "restore": "一键还原",
+      "save_hint": "喜欢这个设置？只保存设置（不保存字体），下次直接复用。",
+      "save": "保存这个设置",
+      "share": "复制分享链接",
+      "saved": "设置已保存，下次可直接使用（只存设置，不存字体）。",
+      "restored": "已还原上次设置。",
+      "shared": "分享链接已复制。",
+      "text_reset": "文本不会被保存——请重新粘贴你的字符。"
+    },
+    "insight_title": "这个子集的保留情况",
+    "insight_complete": "所需字符全部找到",
+    "download_package": "下载可直接使用的包（含 {'@'}font-face）",
+    "download_single": "仅下载字体文件"
   },
   "privacy": {
     "title": "我们关心您的隐私",
@@ -817,7 +874,18 @@
     "seoDescription": "通过分享链接或二维码向远程用户分享脚本、命令和配置。生成二维码后，可使用另一台设备快速扫码打开内容。无需注册或安装。",
     "seoKeywords": "临时笔记, 二维码分享脚本, 二维码文件分享, 向远程用户发送脚本, 与客户分享脚本, 与客户分享命令, 分享 Bash 脚本, 分享 PowerShell 脚本, 在线分享配置",
     "seoLinkFeature": "创建分享链接以传递脚本、命令和配置信息",
-    "seoQrFeature": "生成二维码，方便另一台设备扫码打开分享内容"
+    "seoQrFeature": "生成二维码，方便另一台设备扫码打开分享内容",
+    "serverNotice": "内容会保存到服务器，任何拿到链接的人都能查看，建议设置过期时间。",
+    "oneClickGenerateCopy": "一键生成并复制链接",
+    "generateQr": "生成二维码",
+    "copyCommand": "复制为可运行命令",
+    "commandCopied": "命令已复制",
+    "fromJsonFormatter": "已从 JSON 格式化器带入",
+    "savePreset": "保存设置",
+    "restorePreset": "还原设置",
+    "presetSaved": "设置已保存",
+    "presetRestored": "设置已还原",
+    "noPreset": "还没有保存的设置"
   },
   "profile": {
     "accountInfo": "账户信息",
@@ -937,7 +1005,24 @@
     "copyTitle": "复制到剪贴板",
     "category": "文本工具",
     "copied": "已复制",
-    "seoTitle": "文本哈希生成器 — MD5、SHA-1、SHA-256 在线"
+    "seoTitle": "文本哈希生成器 — MD5、SHA-1、SHA-256 在线",
+    "irreversibleTitle": "哈希是单向的——无法还原成原文",
+    "irreversible": "MD5、SHA-1、SHA-256 都是单向指纹。任何“哈希转文本”工具都无法还原原文——本工具也不行。你可以做的是：通过比对两个哈希来验证内容，或为文本和文件生成校验值。",
+    "compareAction": "比对两个哈希",
+    "verifyFileAction": "对文件做哈希以校验完整性",
+    "copyAll": "复制全部",
+    "copiedAll": "已复制全部哈希",
+    "compareTab": "比对",
+    "compareIntro": "粘贴期望的哈希和实际得到的哈希。两者在本地比对，忽略大小写。",
+    "compareALabel": "哈希 A（期望值）",
+    "compareBLabel": "哈希 B（实际值）",
+    "comparePlaceholder": "粘贴 MD5 / SHA-1 / SHA-256 哈希…",
+    "compare": "比对",
+    "compareEmpty": "请粘贴两个哈希后再比对。",
+    "compareMatch": "一致——两个哈希完全相同。",
+    "compareNoMatch": "不一致——两个哈希不同。",
+    "encodingPrivacy": "浏览器只保存这个编码偏好——绝不保存你的文本或文件。",
+    "faqTitle": "常见问题"
   },
   "tokenTool": {
     "category": "安全",
@@ -1011,13 +1096,30 @@
       "pasted": "已从剪贴板粘贴",
       "pasteUnavailable": "此浏览器不支持粘贴",
       "nothingToDownload": "没有可下载的 JSON 内容",
-      "downloaded": "JSON 文件已下载"
+      "downloaded": "JSON 文件已下载",
+      "noPreset": "还没有保存的设置",
+      "presetRestored": "设置已还原",
+      "presetSaved": "设置已保存",
+      "shareCopied": "分享链接已复制"
     },
     "seoTitle": "在线 JSON 格式化 - 格式化、验证、压缩和下载 JSON",
     "seoDescription": "免费的在线 JSON 格式化、验证、压缩和美化工具。在浏览器中即时格式化、验证、复制、粘贴和下载 JSON。",
     "seoKeywords": "JSON 格式化, JSON 验证, JSON 压缩, 格式化 JSON, JSON 美化, 在线 JSON 工具",
     "audience": "开发者、QA 工程师和数据分析师",
-    "format": "格式化"
+    "format": "格式化",
+    "oneClickFormatCopy": "一键格式化并复制",
+    "pretty": "美化",
+    "minifyLabel": "压缩",
+    "indent": "缩进",
+    "sortKeys": "键排序",
+    "escapeUnicode": "转义 Unicode",
+    "validJson": "JSON 有效",
+    "sendToNote": "发送到临时笔记",
+    "savePreset": "保存设置",
+    "restorePreset": "还原设置",
+    "shareLink": "分享链接",
+    "presetSaved": "设置已保存",
+    "lineError": "第 {line} 行：{message}"
   },
   "jsonCompare": {
     "category": "JSON 工具",
@@ -1222,7 +1324,24 @@
       "cropError": "图片裁剪失败。",
       "seoTitle": "图片裁剪工具 - 在线裁剪图片 — OnliTool",
       "seoDescription": "在线裁剪 JPG、PNG、WebP 等图片，支持自由选区和 1:1、4:3、16:9、9:16 比例，文件仅在浏览器本地处理。",
-      "seoKeywords": "图片裁剪, 在线裁剪图片, 照片裁剪, 16:9裁剪, 正方形裁剪"
+      "seoKeywords": "图片裁剪, 在线裁剪图片, 照片裁剪, 16:9裁剪, 正方形裁剪",
+      "intentTitle": "在线裁剪图片",
+      "intentDescription": "在浏览器里把照片裁成 Instagram 1:1 / 4:5、YouTube 16:9、竖屏 9:16 或证件照比例。不上传、免注册。",
+      "sceneFree": "自由裁剪",
+      "sceneInstagram": "Instagram 1:1",
+      "scenePortrait": "竖版 4:5",
+      "sceneClassic": "经典 4:3",
+      "sceneYouTube": "YouTube 16:9",
+      "sceneStory": "Story 9:16",
+      "sceneIdPhoto": "护照 / 证件",
+      "idPhoto": "证件照",
+      "savePreset": "保存这次裁剪设置",
+      "presetSaved": "裁剪设置已存到本地",
+      "useLastSettings": "用上次设置",
+      "presetHint": "你有保存的裁剪设置",
+      "nextCompress": "压缩结果",
+      "nextMerge": "与其他图片合并",
+      "nextConvert": "转换格式"
     },
     "base64": {
       "toTitle": "图片转 Base64",
@@ -1477,7 +1596,11 @@
     "answer3": "现代浏览器首选 WOFF2；WOFF 兼容更老的浏览器。请务必保留原始文件以便日后修改。",
     "seoTitle": "在线压缩 {format} — 免费 {format} 压缩器",
     "seoDescription": "在线压缩 {format} 文件，通过子集化去除未使用的字形。无需上传，在浏览器本地运行，为网页减小字体体积。",
-    "seoKeywords": "压缩 {format}, {format} 压缩器, 减小 {format} 文件体积, 在线 {format} 压缩, 网页字体压缩"
+    "seoKeywords": "压缩 {format}, {format} 压缩器, 减小 {format} 文件体积, 在线 {format} 压缩, 网页字体压缩",
+    "compareTitle": "同一款字体，更小的文件",
+    "compareNote": "同一款拉丁字体的示例数据——实际节省取决于字体和保留的字符。",
+    "exampleBadge": "示例数据，非承诺值",
+    "snippetTitle": "你会拿到的 {'@'}font-face"
   },
   "fontSubset": {
     "eyebrow": "字体子集化",
@@ -1641,7 +1764,12 @@
     "faq7Q": "合并和拼图（collage）有什么区别？",
     "faq7A": "合并是把图片边对边拼成一张连续的图；拼图是把图片放进带重叠和装饰的模板。这个工具专注干净拼接，适合截图、聊天记录和长图表。",
     "faq8Q": "手机（iPhone / Android）上能用吗？",
-    "faq8A": "可以。用 Safari 或 Chrome 打开本页，从相册选择图片即可在设备上完成合并。HEIC 照片需要先转换成 JPG。"
+    "faq8A": "可以。用 Safari 或 Chrome 打开本页，从相册选择图片即可在设备上完成合并。HEIC 照片需要先转换成 JPG。",
+    "saveLayout": "保存这次布局",
+    "layoutSaved": "布局已存到本地",
+    "useLastLayout": "用上次布局",
+    "lastLayoutHint": "上次保存的布局",
+    "nextCompress": "压到 1MB"
   },
   "wheelTool": {
     "quickStart": "试试示例：",
@@ -1754,6 +1882,23 @@
     "close": "关闭",
     "congrats": "恭喜！",
     "collapsePanel": "收起列表",
-    "expandPanel": "展开列表"
+    "expandPanel": "展开列表",
+    "fairnessTrust": "Web Crypto 随机 · 无取模偏差 · 可审计",
+    "restoreLastWheel": "恢复上次转盘",
+    "wheelRestored": "已恢复上次转盘",
+    "reuseAsWheel": "复用为转盘",
+    "historyReused": "已复用为转盘",
+    "savedLocally": "仅保存在此浏览器"
+  },
+  "fontUnicode": {
+    "title": "字体 Unicode 检查器",
+    "description": "检查字体是否包含项目需要的字符和 Unicode 码位。",
+    "seoTitle": "字体 Unicode 检查器 - 检查字符与 Unicode 覆盖",
+    "seoDescription": "在浏览器本地检查字体字符映射、Unicode 范围、缺失字符和覆盖率。",
+    "seoKeywords": "字体Unicode检查, 字符覆盖率, 缺失字形, Unicode范围测试",
+    "preset_hint": "此浏览器中保存了字体压缩设置。",
+    "preset_apply": "使用它的字符范围",
+    "copyMissing": "复制缺失字符",
+    "handoff": "带着这 {count} 个字符去压缩"
   }
 }

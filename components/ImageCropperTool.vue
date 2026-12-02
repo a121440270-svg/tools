@@ -2,7 +2,7 @@
   <main class="tool-page">
     <header class="tool-header">
       <span class="tool-badge mb-4">{{ t('home.categories.image') }}</span>
-      <h1>{{ t('imageTools.cropper.title') }}</h1>
+      <h1>{{ tOr('imageTools.cropper.intentTitle', 'Crop Image Online') }}</h1>
       <p>{{ t('imageTools.cropper.description') }}</p>
     </header>
 
@@ -26,10 +26,28 @@
       </div>
 
       <div class="mt-4 flex flex-wrap items-end gap-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-700 dark:bg-slate-800/40">
-        <fieldset class="flex flex-col gap-2">
+        <fieldset class="flex w-full flex-col gap-2">
           <legend class="text-sm font-medium text-slate-700 dark:text-slate-300">{{ t('imageTools.cropper.aspectRatio') }}</legend>
-          <div class="flex flex-wrap rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
-            <button v-for="ratio in ratios" :key="ratio.label" type="button" class="px-3 py-1.5 text-sm font-medium transition first:rounded-l-xl last:rounded-r-xl" :class="activeRatio === ratio.value ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'" @click="selectRatio(ratio.value)">{{ t(ratio.label) }}</button>
+          <div class="ratio-grid">
+            <button
+              v-for="ratio in ratios"
+              :key="ratio.id"
+              type="button"
+              class="ratio-card"
+              :class="isActiveRatio(ratio.value) ? 'ratio-card-active' : ''"
+              :aria-pressed="isActiveRatio(ratio.value)"
+              @click="selectRatio(ratio.value, ratio.id)"
+            >
+              <span class="ratio-preview" aria-hidden="true">
+                <span class="ratio-box" :style="{ aspectRatio: ratio.shape }" />
+              </span>
+              <span class="ratio-scene">{{ ratio.scene }}</span>
+              <span class="ratio-size">{{ ratio.label }}</span>
+            </button>
+          </div>
+          <div v-if="showPreset" class="mt-1 flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500 dark:text-slate-400">{{ presetHint }}</span>
+            <button type="button" class="btn-secondary" @click="applySavedPreset">{{ tOr('imageTools.cropper.useLastSettings', 'Use last settings') }}</button>
           </div>
         </fieldset>
         <label class="flex flex-col text-sm text-slate-600 dark:text-slate-400">{{ t('imageTools.resizer.outputFormat') }}
@@ -58,6 +76,27 @@
       <div v-if="resultUrl" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800/60">
         <span class="text-sm font-medium text-slate-700 dark:text-slate-300">{{ t('imageTools.result') }}</span>
         <img :src="resultUrl" :alt="t('imageTools.outputPreview', { name: resultName })" class="mt-3 max-h-[60vh] rounded-lg shadow-sm" />
+        <div class="result-next">
+          <button v-if="!presetSaved" type="button" class="btn-secondary" @click="saveCurrentPreset">
+            {{ tOr('imageTools.cropper.savePreset', 'Save this crop setup') }}
+          </button>
+          <span v-else class="result-saved">{{ tOr('imageTools.cropper.presetSaved', 'Crop setup saved in this browser') }}</span>
+          <NuxtLinkLocale
+            to="/image-compress"
+            class="result-next-link"
+            @click="trackHandoff({ target: 'image-compress', from: 'image-cropper' })"
+          >{{ tOr('imageTools.cropper.nextCompress', 'Compress the result') }}</NuxtLinkLocale>
+          <NuxtLinkLocale
+            to="/merge-images"
+            class="result-next-link"
+            @click="trackHandoff({ target: 'merge-images', from: 'image-cropper' })"
+          >{{ tOr('imageTools.cropper.nextMerge', 'Merge with other images') }}</NuxtLinkLocale>
+          <NuxtLinkLocale
+            to="/image-converter"
+            class="result-next-link"
+            @click="trackHandoff({ target: 'image-converter', from: 'image-cropper' })"
+          >{{ tOr('imageTools.cropper.nextConvert', 'Convert the format') }}</NuxtLinkLocale>
+        </div>
       </div>
     </section>
 
@@ -72,17 +111,85 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { encodeCanvas, fileStem, loadLocalImage } from '~/composables/useImageTools'
+import { useLocalToolPresets, formatSavedAt } from '~/composables/useLocalToolPresets'
+import { useToolAnalytics } from '~/composables/useToolAnalytics'
 
 const { t } = useI18n()
-const ratios = [
-  { value: null, label: 'imageTools.cropper.free' },
-  { value: 1, label: 'imageTools.cropper.square' },
-  { value: 4 / 3, label: 'imageTools.cropper.landscape43' },
-  { value: 16 / 9, label: 'imageTools.cropper.wide169' },
-  { value: 9 / 16, label: 'imageTools.cropper.portrait916' }
-]
+const route = useRoute()
+
+function tOr(key, fallback) {
+  const value = t(key)
+  return value && value !== key ? value : fallback
+}
+
+const { trackSuccess, trackOneClick, trackConfigSave, trackConfigReuse, trackHandoff } = useToolAnalytics('image-cropper')
+const {
+  preset: savedPreset,
+  load: loadPreset,
+  save: savePreset
+} = useLocalToolPresets('image-cropper')
+const showPreset = ref(false)
+const presetSaved = ref(false)
+
+const ratios = computed(() => [
+  { id: 'free', value: null, label: tOr('imageTools.cropper.free', 'Free'), scene: tOr('imageTools.cropper.sceneFree', 'Freeform'), shape: '1' },
+  { id: 'square', value: 1, label: '1:1', scene: tOr('imageTools.cropper.sceneInstagram', 'Instagram 1:1'), shape: '1' },
+  { id: 'portrait45', value: 4 / 5, label: '4:5', scene: tOr('imageTools.cropper.scenePortrait', 'Portrait 4:5'), shape: '4 / 5' },
+  { id: 'landscape43', value: 4 / 3, label: '4:3', scene: tOr('imageTools.cropper.sceneClassic', 'Classic 4:3'), shape: '4 / 3' },
+  { id: 'wide169', value: 16 / 9, label: '16:9', scene: tOr('imageTools.cropper.sceneYouTube', 'YouTube 16:9'), shape: '16 / 9' },
+  { id: 'portrait916', value: 9 / 16, label: '9:16', scene: tOr('imageTools.cropper.sceneStory', 'Story 9:16'), shape: '9 / 16' },
+  { id: 'idPhoto', value: 35 / 45, label: tOr('imageTools.cropper.idPhoto', 'ID photo'), scene: tOr('imageTools.cropper.sceneIdPhoto', 'Passport / ID'), shape: '35 / 45' }
+])
+
+const RATIO_ALIASES = {
+  free: null,
+  '1:1': 1,
+  '1x1': 1,
+  square: 1,
+  instagram: 1,
+  '4:5': 4 / 5,
+  '4x5': 4 / 5,
+  '5:4': 5 / 4,
+  '4:3': 4 / 3,
+  '4x3': 4 / 3,
+  '3:4': 3 / 4,
+  '16:9': 16 / 9,
+  '9:16': 9 / 16,
+  story: 9 / 16,
+  '3:2': 3 / 2,
+  '2:3': 2 / 3,
+  id: 35 / 45,
+  passport: 35 / 45,
+  visa: 35 / 45
+}
+
+const FORMAT_ALIASES = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp'
+}
+
+function parseRatioParam(raw) {
+  if (raw === undefined || raw === null) return undefined
+  const value = String(raw).trim().toLowerCase()
+  if (!value) return undefined
+  if (value in RATIO_ALIASES) return RATIO_ALIASES[value]
+  if (/^[\d.]+\s*[:x/]\s*[\d.]+$/.test(value)) {
+    const [width, height] = value.split(/[:x/]/).map(Number)
+    if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) return width / height
+  }
+  const numeric = Number(value)
+  return Number.isFinite(numeric) && numeric > 0 ? numeric : undefined
+}
+
+const presetHint = computed(() => {
+  if (!savedPreset.value) return ''
+  return `${tOr('imageTools.cropper.presetHint', 'You saved a crop setup')} · ${formatSavedAt(savedPreset.value.savedAt)}`
+})
+
 const source = ref(null)
 const fileInput = ref(null)
 const stage = ref(null)
@@ -128,11 +235,53 @@ function centeredSelection(ratio) {
   return { x: 0, y: (1 - height) / 2, width: 1, height }
 }
 
-function selectRatio(ratio) {
+function selectRatio(ratio, id) {
   activeRatio.value = ratio
   selection.value = centeredSelection(ratio)
   clearResult()
+  trackOneClick({ action: 'crop_ratio_preset', ratio: id || (ratio === null ? 'free' : String(ratio)) })
 }
+
+function isActiveRatio(value) {
+  if (activeRatio.value === null || value === null) return activeRatio.value === value
+  return Math.abs(activeRatio.value - value) < 1e-6
+}
+
+function saveCurrentPreset() {
+  const config = {
+    ratio: activeRatio.value === null ? 'free' : activeRatio.value,
+    format: format.value
+  }
+  savePreset(config)
+  presetSaved.value = true
+  trackConfigSave({ ratio: String(config.ratio), format: config.format, source: 'crop-result' })
+}
+
+function applySavedPreset() {
+  const saved = loadPreset()
+  const config = saved?.config
+  if (!config) return
+  const ratio = typeof config.ratio === 'number' ? config.ratio : null
+  activeRatio.value = ratio
+  if (source.value) selection.value = centeredSelection(ratio)
+  if (typeof config.format === 'string' && config.format.startsWith('image/')) format.value = config.format
+  clearResult()
+  trackConfigReuse({ ratio: String(config.ratio ?? 'free'), format: config.format || '' })
+  trackOneClick({ action: 'reuse_crop_setup' })
+}
+
+// Prefill from deep links such as /image-cropper?ratio=4:5&format=webp
+function applyQueryPrefill() {
+  const ratioValue = parseRatioParam(route?.query?.ratio)
+  if (ratioValue !== undefined) {
+    activeRatio.value = ratioValue
+    if (source.value) selection.value = centeredSelection(ratioValue)
+  }
+  const formatKey = String(route?.query?.format || '').trim().toLowerCase().replace('image/', '')
+  if (FORMAT_ALIASES[formatKey]) format.value = FORMAT_ALIASES[formatKey]
+}
+
+applyQueryPrefill()
 
 async function addFile(file) {
   if (!file) return
@@ -167,6 +316,7 @@ function clearResult() {
   if (resultUrl.value) URL.revokeObjectURL(resultUrl.value)
   resultUrl.value = ''
   resultName.value = ''
+  presetSaved.value = false
 }
 
 watch(format, clearResult)
@@ -238,6 +388,13 @@ async function cropImage() {
     clearResult()
     resultUrl.value = URL.createObjectURL(blob)
     resultName.value = `${fileStem(source.value.file.name)}-cropped.${format.value.split('/')[1].replace('jpeg', 'jpg')}`
+    trackSuccess({
+      ratio: activeRatio.value === null ? 'free' : String(activeRatio.value),
+      format: format.value,
+      output_width: width,
+      output_height: height,
+      output_bytes: blob.size
+    })
   } catch (error) {
     errorMessage.value = error?.message || t('imageTools.cropper.cropError')
   } finally {
@@ -245,11 +402,105 @@ async function cropImage() {
   }
 }
 
+onMounted(() => {
+  showPreset.value = !!loadPreset()
+})
+
 onBeforeUnmount(clearImage)
 </script>
 
 <style scoped>
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+.ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.ratio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 7px;
+  border: 1px solid rgb(var(--border));
+  border-radius: 12px;
+  background: rgb(var(--card));
+  color: rgb(var(--foreground) / 0.72);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.ratio-card:hover {
+  border-color: rgb(var(--primary) / 0.55);
+}
+
+.ratio-card-active {
+  border-color: rgb(var(--primary));
+  background: rgb(var(--primary) / 0.1);
+  color: rgb(var(--primary));
+  box-shadow: inset 0 0 0 1px rgb(var(--primary) / 0.35);
+}
+
+.ratio-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+}
+
+.ratio-box {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-height: 32px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: rgb(var(--primary) / 0.08);
+}
+
+.ratio-scene {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ratio-size {
+  font-size: 0.68rem;
+  opacity: 0.65;
+}
+
+.result-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--border));
+}
+
+.result-saved {
+  color: rgb(var(--primary));
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.result-next-link {
+  color: rgb(var(--primary));
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.result-next-link:hover {
+  text-decoration: underline;
+}
 </style>
 
 <style>

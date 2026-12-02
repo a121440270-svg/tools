@@ -1,8 +1,8 @@
 <template>
   <main class="mx-auto max-w-5xl px-4 py-10">
     <header class="mb-7">
-      <h1 class="mb-2 text-3xl font-bold">Font Unicode Checker</h1>
-      <p class="text-gray-600">Check whether a font maps the characters and Unicode code points your project needs.</p>
+      <h1 class="mb-2 text-3xl font-bold">{{ tr('fontUnicode.title', 'Font Unicode Checker') }}</h1>
+      <p class="text-gray-600">{{ tr('fontUnicode.description', 'Check whether a font maps the characters and Unicode code points your project needs.') }}</p>
     </header>
 
     <section class="grid gap-8 border-y border-gray-200 py-5 md:grid-cols-2">
@@ -13,6 +13,10 @@
       </div>
       <div>
         <label class="mb-2 block text-sm font-semibold">Check characters</label>
+        <div v-if="presetsReady && fontCompressPresetAvailable" class="mb-3 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+          <p class="text-gray-700">{{ tr('fontUnicode.preset_hint', 'A font-compress setup is saved in this browser.') }}</p>
+          <button type="button" class="mt-1 font-medium text-primary underline" @click="applyFontCompressPreset">{{ tr('fontUnicode.preset_apply', 'Use its character range') }}</button>
+        </div>
         <el-radio-group v-model="inputMode" class="mb-3">
           <el-radio-button label="text">Text</el-radio-button>
           <el-radio-button label="range">Unicode range</el-radio-button>
@@ -39,9 +43,9 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 py-4">
         <p class="text-sm text-gray-600">{{ fontData.name.fontFamily || fileName }} · {{ fontFormat?.toUpperCase() }}</p>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <button v-if="missingCharacters" type="button" class="text-primary underline" @click="copyMissing">Copy missing characters</button>
-          <button type="button" class="text-primary underline" @click="createSubset">Create font subset</button>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <button type="button" class="rounded-lg bg-primary px-4 py-2 font-semibold text-white" @click="createSubset">{{ handoffLabel }}</button>
+          <button v-if="missingCharacters" type="button" class="text-primary underline" @click="copyMissing">{{ tr('fontUnicode.copyMissing', 'Copy missing characters') }}</button>
         </div>
       </div>
 
@@ -69,8 +73,21 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { FONT_LANGUAGE_PRESETS, getCodePointsInRanges, getFontFormat, parseFontBuffer, useSharedFontFile, useSharedSubsetText } from '~/composables/useFontTools'
+
+const { t } = useI18n()
+const { trackSuccess, trackHandoff, trackConfigReuse } = useToolAnalytics('font-unicode-checker')
+// Read-only access to the last font-compress setup, so its character range can
+// be carried into the checker without re-typing it.
+const { preset: fontCompressPreset } = useLocalToolPresets('font-compress')
+
+// vue-i18n returns the key itself for missing messages, so t(key) || fallback
+// would never fall back. tr() keeps the English copy visible until keys land.
+function tr(key, fallback, params) {
+  const value = params ? t(key, params) : t(key)
+  return value === key ? fallback : value
+}
 
 const sharedFontFile = useSharedFontFile()
 const sharedSubsetText = useSharedSubsetText()
@@ -84,6 +101,9 @@ const textInput = ref('')
 const rangeInput = ref('')
 const selectedPreset = ref('english')
 const languagePresets = FONT_LANGUAGE_PRESETS
+// localStorage is only read on the client; reveal the preset banner after
+// mount so SSR output and the hydrated DOM stay identical.
+const presetsReady = ref(false)
 
 const activeRange = computed(() => inputMode.value === 'preset'
   ? languagePresets.find(preset => preset.value === selectedPreset.value)?.range || ''
@@ -115,11 +135,34 @@ const missingCount = computed(() => results.value.length - supportedCount.value)
 const coverage = computed(() => results.value.length ? (supportedCount.value * 100 / results.value.length).toFixed(1) : '0.0')
 const missingCharacters = computed(() => Array.from(new Set(results.value.filter(result => !result.supported).map(result => result.character))).join(''))
 const checkedCharacters = computed(() => Array.from(new Set(results.value.map(result => result.character))).join(''))
+const handoffLabel = computed(() => {
+  const count = results.value.length
+  return tr('fontUnicode.handoff', `Compress these ${count.toLocaleString()} characters`, { count })
+})
+const fontCompressPresetAvailable = computed(() => {
+  const config = fontCompressPreset.value?.config
+  if (!config) return false
+  return Boolean(
+    (typeof config.text === 'string' && config.text) ||
+    (typeof config.range === 'string' && config.range) ||
+    (typeof config.preset === 'string' && languagePresets.some(item => item.value === config.preset))
+  )
+})
 
 useToolSeo({
-  title: 'Font Unicode Checker - Check Character & Unicode Support',
-  description: 'Check font character mappings, Unicode ranges, missing characters, and character coverage locally in your browser.',
-  keywords: 'font Unicode checker, character coverage, missing glyph checker, Unicode range font test'
+  title: computed(() => tr('fontUnicode.seoTitle', 'Font Unicode Checker - Check Character & Unicode Support')),
+  description: computed(() => tr('fontUnicode.seoDescription', 'Check font character mappings, Unicode ranges, missing characters, and character coverage locally in your browser.')),
+  keywords: computed(() => tr('fontUnicode.seoKeywords', 'font Unicode checker, character coverage, missing glyph checker, Unicode range font test'))
+})
+
+// Track a successful check once the visitor pauses on a non-empty selection.
+let successTimer
+watch(results, (value) => {
+  if (!value.length) return
+  clearTimeout(successTimer)
+  successTimer = setTimeout(() => {
+    trackSuccess({ checked: value.length, missing: missingCount.value, coverage: Number(coverage.value) })
+  }, 800)
 })
 
 async function loadFontFile(file) {
@@ -146,7 +189,24 @@ function onFileChange(event) {
   if (file) loadFontFile(file)
 }
 
+function applyFontCompressPreset() {
+  const config = fontCompressPreset.value?.config
+  if (!config) return
+  if (typeof config.text === 'string' && config.text) {
+    textInput.value = config.text
+    inputMode.value = 'text'
+  } else if (typeof config.range === 'string' && config.range) {
+    rangeInput.value = config.range
+    inputMode.value = 'range'
+  } else if (typeof config.preset === 'string' && languagePresets.some(item => item.value === config.preset)) {
+    selectedPreset.value = config.preset
+    inputMode.value = 'preset'
+  }
+  trackConfigReuse({ source: 'font-compress' })
+}
+
 function createSubset() {
+  trackHandoff({ checked: results.value.length, missing: missingCount.value, coverage: Number(coverage.value) })
   sharedSubsetText.value = checkedCharacters.value
   navigateTo(localePath('/font-compress'))
 }
@@ -160,6 +220,7 @@ async function copyMissing() {
 }
 
 onMounted(() => {
+  presetsReady.value = true
   if (sharedFontFile.value) loadFontFile(sharedFontFile.value)
 })
 </script>

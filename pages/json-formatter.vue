@@ -7,13 +7,56 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button class="btn-secondary" @click="pasteJson">{{ $t('jsonFormatter.paste') }}</button>
-        <button class="btn-primary" @click="formatJson">{{ $t('jsonFormatter.format') }}</button>
-        <button class="btn-secondary" @click="copyJson">{{ $t('jsonFormatter.copy') }}</button>
-        <button class="btn-secondary" @click="clearJson">{{ $t('jsonFormatter.clear') }}</button>
-        <button class="btn-secondary" @click="downloadJson">{{ $t('jsonFormatter.download') }}</button>
-        <button class="btn-secondary" @click="minifyJson">{{ $t('jsonFormatter.minify') }}</button>
+        <button class="btn-primary" @click="oneClickFormatCopy">{{ $t('jsonFormatter.oneClickFormatCopy') || 'One-click format & copy' }}</button>
       </div>
+    </div>
+
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      <div class="inline-flex overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
+        <button
+          type="button"
+          class="seg-btn"
+          :class="{ 'is-active': formatMode === 'pretty' }"
+          @click="setFormatMode('pretty')"
+        >{{ $t('jsonFormatter.pretty') || 'Pretty' }}</button>
+        <button
+          type="button"
+          class="seg-btn border-l border-slate-200 dark:border-slate-700"
+          :class="{ 'is-active': formatMode === 'minify' }"
+          @click="setFormatMode('minify')"
+        >{{ $t('jsonFormatter.minifyLabel') || 'Minify' }}</button>
+      </div>
+
+      <button class="btn-secondary-sm" @click="pasteJson">{{ $t('jsonFormatter.paste') }}</button>
+      <button class="btn-secondary-sm" @click="copyJson">{{ $t('jsonFormatter.copy') }}</button>
+      <button class="btn-secondary-sm" @click="clearJson">{{ $t('jsonFormatter.clear') }}</button>
+      <button class="btn-secondary-sm" @click="downloadJson">{{ $t('jsonFormatter.download') }}</button>
+
+      <div class="ml-auto flex flex-wrap items-center gap-2">
+        <button class="btn-secondary-sm" @click="saveFormatPreset">{{ $t('jsonFormatter.savePreset') || 'Save config' }}</button>
+        <button class="btn-secondary-sm" :disabled="!hasPreset()" @click="restoreFormatPreset">{{ $t('jsonFormatter.restorePreset') || 'Restore config' }}</button>
+        <button class="btn-secondary-sm" @click="copyShareLink">{{ $t('jsonFormatter.shareLink') || 'Share link' }}</button>
+      </div>
+    </div>
+
+    <div class="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+      <label class="flex items-center gap-1.5">
+        <span>{{ $t('jsonFormatter.indent') || 'Indent' }}</span>
+        <select v-model.number="formatPrefs.indent" class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs dark:border-slate-600 dark:bg-slate-900">
+          <option :value="2">2</option>
+          <option :value="4">4</option>
+          <option :value="8">8</option>
+        </select>
+      </label>
+      <label class="flex items-center gap-1.5">
+        <input v-model="formatPrefs.sortKeys" type="checkbox" class="rounded border-slate-300" />
+        <span>{{ $t('jsonFormatter.sortKeys') || 'Sort keys' }}</span>
+      </label>
+      <label class="flex items-center gap-1.5">
+        <input v-model="formatPrefs.escapeUnicode" type="checkbox" class="rounded border-slate-300" />
+        <span>{{ $t('jsonFormatter.escapeUnicode') || 'Escape unicode' }}</span>
+      </label>
+      <span v-if="presetSavedAt" class="text-slate-400 dark:text-slate-500">{{ $t('jsonFormatter.presetSaved') || 'Config saved' }}</span>
     </div>
 
     <div class="grid gap-4">
@@ -54,8 +97,11 @@
             </div>
           </div>
         </div>
+        <div v-if="isJsonValid" class="mt-2 flex flex-wrap items-center justify-end gap-2 px-1">
+          <span class="text-xs text-emerald-600 dark:text-emerald-400">{{ $t('jsonFormatter.validJson') || 'Valid JSON' }}</span>
+          <button class="btn-secondary-sm" type="button" @click="sendToRemoteNote">{{ $t('jsonFormatter.sendToNote') || 'Send to temp note' }}</button>
+        </div>
       </div>
-
     </div>
 
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -75,28 +121,120 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
+
 const { t, tm, rt } = useI18n()
-const { trackSuccess } = useToolAnalytics('json-formatter')
+const localePath = useLocalePath()
+const route = useRoute()
+const { trackSuccess, trackOneClick, trackHandoff, trackShare, trackConfigSave, trackConfigReuse } = useToolAnalytics('json-formatter')
+const { load, save, hasPreset } = useLocalToolPresets('json-formatter')
 
 const storageKey = 'opsdrop-json-formatter-draft'
 const treeStorageKey = 'opsdrop-json-formatter-tree-visible'
 const jsonText = ref('')
 const showTree = ref(false)
 const treeRef = ref(null)
+const errorMessage = ref('')
+const editorTheme = ref('light')
+const formatMode = ref('pretty')
+const presetSavedAt = ref(0)
+let themeObserver
+
+const formatPrefs = reactive({
+  indent: 2,
+  sortKeys: false,
+  escapeUnicode: false
+})
+
 const toggleTree = () => {
   if (showTree.value) treeRef.value?.closeWithAnimation()
   else showTree.value = true
 }
-const errorMessage = ref('')
-const editorTheme = ref('light')
-let themeObserver
+
+const isJsonValid = computed(() => {
+  if (!jsonText.value.trim()) return false
+  try {
+    JSON.parse(jsonText.value)
+    return true
+  } catch {
+    return false
+  }
+})
+
+function getErrorLine(message, text) {
+  const posMatch = String(message || '').match(/position\s+(\d+)/i)
+  if (!posMatch) return null
+  const pos = Number(posMatch[1])
+  if (!Number.isFinite(pos) || pos < 0) return null
+  const slice = text.slice(0, pos)
+  return slice.split(/\r\n|\r|\n/).length
+}
+
+function validateJson(text) {
+  if (!text.trim()) {
+    errorMessage.value = ''
+    return
+  }
+  try {
+    JSON.parse(text)
+    errorMessage.value = ''
+  } catch (err) {
+    const line = getErrorLine(err?.message, text)
+    if (line) {
+      errorMessage.value = t('jsonFormatter.lineError', { line, message: err.message }) || `Line ${line}: ${err.message}`
+    } else {
+      errorMessage.value = t('jsonFormatter.invalidJson', { message: err.message })
+    }
+  }
+}
+
+function sortKeysDeep(value) {
+  if (Array.isArray(value)) return value.map(sortKeysDeep)
+  if (value && typeof value === 'object') {
+    return Object.keys(value).sort().reduce((acc, key) => {
+      acc[key] = sortKeysDeep(value[key])
+      return acc
+    }, {})
+  }
+  return value
+}
+
+function escapeUnicodeString(text) {
+  return text.replace(/[\u007f-\uffff]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`)
+}
+
+function stringifyJson(parsed, pretty) {
+  const source = formatPrefs.sortKeys ? sortKeysDeep(parsed) : parsed
+  const space = pretty ? Number(formatPrefs.indent) || 2 : 0
+  let result = JSON.stringify(source, null, space)
+  if (formatPrefs.escapeUnicode) result = escapeUnicodeString(result)
+  return result
+}
 
 onMounted(() => {
   const savedText = localStorage.getItem(storageKey)
   if (savedText !== null) jsonText.value = savedText
   showTree.value = localStorage.getItem(treeStorageKey) === '1'
+
+  const loaded = load()
+  if (loaded?.config) {
+    if ([2, 4, 8].includes(Number(loaded.config.indent))) formatPrefs.indent = Number(loaded.config.indent)
+    formatPrefs.sortKeys = Boolean(loaded.config.sortKeys)
+    formatPrefs.escapeUnicode = Boolean(loaded.config.escapeUnicode)
+  }
+
+  // Apply share config (config only, no JSON content)
+  const q = route.query
+  if (q.from === 'share') {
+    const indent = Number(q.indent)
+    if ([2, 4, 8].includes(indent)) formatPrefs.indent = indent
+    if (q.sortKeys === '1' || q.sortKeys === '0') formatPrefs.sortKeys = q.sortKeys === '1'
+    if (q.escapeUnicode === '1' || q.escapeUnicode === '0') formatPrefs.escapeUnicode = q.escapeUnicode === '1'
+    if (q.mode === 'minify' || q.mode === 'pretty') formatMode.value = q.mode
+  }
+
+  validateJson(jsonText.value)
 
   const syncEditorTheme = () => {
     editorTheme.value = document.documentElement.classList.contains('dark') ? 'dark' : 'light'
@@ -114,6 +252,7 @@ watch(jsonText, (value) => {
   } else {
     localStorage.removeItem(storageKey)
   }
+  validateJson(value)
 })
 
 watch(showTree, (value) => {
@@ -125,28 +264,51 @@ onBeforeUnmount(() => {
   themeObserver?.disconnect()
 })
 
-const formatJson = () => {
+const applyFormat = () => {
   errorMessage.value = ''
   try {
     const parsed = JSON.parse(jsonText.value)
-    jsonText.value = JSON.stringify(parsed, null, 2)
-    ElMessage.success(t('jsonFormatter.messages.formatted'))
-    trackSuccess({ action: 'format', input_chars: jsonText.value.length })
+    const pretty = formatMode.value === 'pretty'
+    jsonText.value = stringifyJson(parsed, pretty)
+    ElMessage.success(pretty ? t('jsonFormatter.messages.formatted') : t('jsonFormatter.messages.minified'))
+    trackSuccess({ action: pretty ? 'format' : 'minify', input_chars: jsonText.value.length })
   } catch (err) {
-    errorMessage.value = t('jsonFormatter.invalidJson', { message: err.message })
+    const line = getErrorLine(err?.message, jsonText.value)
+    errorMessage.value = line
+      ? (t('jsonFormatter.lineError', { line, message: err.message }) || `Line ${line}: ${err.message}`)
+      : t('jsonFormatter.invalidJson', { message: err.message })
   }
 }
 
-const minifyJson = () => {
+const oneClickFormatCopy = async () => {
   errorMessage.value = ''
   try {
-    const parsed = JSON.parse(jsonText.value)
-    jsonText.value = JSON.stringify(parsed)
-    ElMessage.success(t('jsonFormatter.messages.minified'))
-    trackSuccess({ action: 'minify', input_chars: jsonText.value.length })
+    let text = jsonText.value
+    if (!text.trim()) {
+      try {
+        text = await navigator.clipboard.readText()
+        jsonText.value = text
+      } catch {
+        ElMessage.error(t('jsonFormatter.messages.pasteUnavailable'))
+        return
+      }
+    }
+    const parsed = JSON.parse(text)
+    jsonText.value = stringifyJson(parsed, true)
+    await navigator.clipboard.writeText(jsonText.value)
+    ElMessage.success(t('jsonFormatter.messages.copied') || 'Formatted and copied')
+    trackOneClick({ action: 'format_copy' })
   } catch (err) {
-    errorMessage.value = t('jsonFormatter.invalidJson', { message: err.message })
+    const line = getErrorLine(err?.message, jsonText.value)
+    errorMessage.value = line
+      ? (t('jsonFormatter.lineError', { line, message: err.message }) || `Line ${line}: ${err.message}`)
+      : t('jsonFormatter.invalidJson', { message: err.message })
   }
+}
+
+const setFormatMode = (mode) => {
+  formatMode.value = mode
+  if (jsonText.value.trim()) applyFormat()
 }
 
 const copyJson = async () => {
@@ -221,6 +383,53 @@ const downloadJson = () => {
   }
 }
 
+const sendToRemoteNote = async () => {
+  trackHandoff({ from: 'json-formatter' })
+  await navigateTo({ path: localePath('/send-script-to-remote-user'), query: { from: 'json-formatter' } })
+}
+
+const saveFormatPreset = () => {
+  save({
+    indent: Number(formatPrefs.indent) || 2,
+    sortKeys: Boolean(formatPrefs.sortKeys),
+    escapeUnicode: Boolean(formatPrefs.escapeUnicode)
+  })
+  presetSavedAt.value = Date.now()
+  trackConfigSave({ indent: formatPrefs.indent, sortKeys: formatPrefs.sortKeys, escapeUnicode: formatPrefs.escapeUnicode })
+  ElMessage.success(t('jsonFormatter.messages.presetSaved') || 'Config saved')
+}
+
+const restoreFormatPreset = () => {
+  const loaded = load()
+  if (!loaded?.config) {
+    ElMessage.warning(t('jsonFormatter.messages.noPreset') || 'No saved config')
+    return
+  }
+  const cfg = loaded.config
+  if ([2, 4, 8].includes(Number(cfg.indent))) formatPrefs.indent = Number(cfg.indent)
+  formatPrefs.sortKeys = Boolean(cfg.sortKeys)
+  formatPrefs.escapeUnicode = Boolean(cfg.escapeUnicode)
+  trackConfigReuse({ indent: formatPrefs.indent, sortKeys: formatPrefs.sortKeys, escapeUnicode: formatPrefs.escapeUnicode })
+  ElMessage.success(t('jsonFormatter.messages.presetRestored') || 'Config restored')
+}
+
+const copyShareLink = async () => {
+  try {
+    const url = new URL(window.location.href)
+    url.search = ''
+    url.searchParams.set('from', 'share')
+    url.searchParams.set('indent', String(formatPrefs.indent))
+    url.searchParams.set('sortKeys', formatPrefs.sortKeys ? '1' : '0')
+    url.searchParams.set('escapeUnicode', formatPrefs.escapeUnicode ? '1' : '0')
+    url.searchParams.set('mode', formatMode.value)
+    await navigator.clipboard.writeText(url.toString())
+    trackShare({ channel: 'link', has_config: true })
+    ElMessage.success(t('jsonFormatter.messages.shareCopied') || 'Share link copied')
+  } catch {
+    ElMessage.error(t('jsonFormatter.messages.copyFailed'))
+  }
+}
+
 const faqItems = computed(() => tm('jsonFormatter.faq').map(item => ({
   q: rt(item.q),
   a: rt(item.a)
@@ -252,6 +461,18 @@ useToolSeo({
   @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 
+.btn-secondary-sm {
+  @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+}
+
+.seg-btn {
+  @apply px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700;
+}
+
+.seg-btn.is-active {
+  @apply bg-blue-600 text-white hover:bg-blue-500 dark:bg-blue-500 dark:text-white;
+}
+
 .tree-toggle {
   @apply inline-grid h-6 w-6 place-items-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-blue-500/60 dark:hover:bg-blue-500/10 dark:hover:text-blue-300;
 }
@@ -269,5 +490,4 @@ useToolSeo({
 .tree-toggle.is-active {
   @apply border-blue-500/60 bg-blue-50 text-blue-600 dark:border-blue-400/60 dark:bg-blue-500/15 dark:text-blue-300;
 }
-
 </style>

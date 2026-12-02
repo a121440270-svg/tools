@@ -15,6 +15,13 @@
       <span v-if="operationMessage" class="operation-message">{{ operationMessage }}</span>
     </div>
 
+    <ol class="photo-steps" :aria-label="tOr('idPhoto.stepsLabel', 'How it works')">
+      <li v-for="(step, index) in steps" :key="step.key" class="photo-step">
+        <span class="photo-step-index">{{ index + 1 }}</span>
+        <span class="photo-step-text">{{ step.label }}</span>
+      </li>
+    </ol>
+
     <input ref="fileInput" type="file" accept="image/*" @change="onFileChange" class="hidden" />
 
     <div class="editor-layout">
@@ -111,17 +118,26 @@
         </div>
 
         <div class="section-title">{{ t('idPhoto.size') }}</div>
-        <div class="size-grid">
-              <button
-                v-for="s in sizePresets"
-                :key="s.label"
-                :class="['size-btn', currentSize.label === s.label ? 'size-btn-active' : '']"
-                @click="selectSize(s)"
-              >
-                {{ t(`idPhoto.sizes.${s.key}`) }}
-                <span class="size-dims">{{ s.w }}×{{ s.h }}</span>
-              </button>
-            </div>
+        <div v-if="showPreset" class="preset-bar">
+          <span class="preset-hint">{{ presetHint }}</span>
+          <button type="button" class="btn btn-outline preset-btn" @click="applySavedPreset">
+            {{ tOr('idPhoto.useLastSize', 'Use last size') }}
+          </button>
+        </div>
+        <div v-for="group in sizeGroups" :key="group.key" class="size-group">
+          <div class="size-group-label">{{ group.label }}</div>
+          <div class="size-grid">
+            <button
+              v-for="s in group.sizes"
+              :key="s.key"
+              :class="['size-btn', currentSize.key === s.key ? 'size-btn-active' : '']"
+              @click="selectSize(s)"
+            >
+              {{ t(`idPhoto.sizes.${s.key}`) }}
+              <span class="size-dims">{{ s.w }}×{{ s.h }}</span>
+            </button>
+          </div>
+        </div>
 
         <div class="section-title mt-4">{{ t('idPhoto.adjust') }}</div>
         <div class="slider-group">
@@ -175,7 +191,33 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import { removeBackground } from '@imgly/background-removal'
+import { useLocalToolPresets, formatSavedAt } from '~/composables/useLocalToolPresets'
+import { useToolAnalytics } from '~/composables/useToolAnalytics'
 const { t } = useI18n()
+
+function tOr(key, fallback) {
+  const value = t(key)
+  return value && value !== key ? value : fallback
+}
+
+const { trackSuccess, trackConfigSave, trackConfigReuse } = useToolAnalytics('id-photo')
+const {
+  preset: savedPreset,
+  load: loadPreset,
+  save: savePreset
+} = useLocalToolPresets('id-photo')
+const showPreset = ref(false)
+
+const presetHint = computed(() => {
+  if (!savedPreset.value) return ''
+  return `${tOr('idPhoto.savedPresetHint', 'Last size and background saved')} · ${formatSavedAt(savedPreset.value.savedAt)}`
+})
+
+const steps = computed(() => [
+  { key: 'upload', label: tOr('idPhoto.stepUpload', 'Upload a portrait') },
+  { key: 'cutout', label: tOr('idPhoto.stepCutout', 'Remove background & pick a color') },
+  { key: 'download', label: tOr('idPhoto.stepDownload', 'Download the ID photo') }
+])
 
 useToolSeo({
   title: () => `${t('idPhoto.title')} — ${t('idPhoto.seoDesc').split('.')[0]}`,
@@ -197,7 +239,7 @@ const processing = ref(false)
 const operationMessage = ref('')
 
 // Settings
-const currentSize = ref({ label: '1寸', w: 295, h: 413, cm: '25×35mm' })
+const currentSize = ref({ key: 'oneInch', label: '1寸', w: 295, h: 413, cm: '25×35mm' })
 const brightness = ref(0)
 const contrast = ref(100)
 const saturation = ref(100)
@@ -226,6 +268,24 @@ const sizePresets = [
   { key: 'socialSecurity', label: '社保', w: 352, h: 441, cm: '35×45mm' },
 ]
 
+const sizeGroups = computed(() => [
+  {
+    key: 'visa',
+    label: tOr('idPhoto.sizeGroups.visa', 'Visa & passport'),
+    sizes: sizePresets.filter(size => ['passport', 'visa'].includes(size.key)),
+  },
+  {
+    key: 'resume',
+    label: tOr('idPhoto.sizeGroups.resume', 'Resume & job'),
+    sizes: sizePresets.filter(size => ['oneInch', 'twoInch'].includes(size.key)),
+  },
+  {
+    key: 'student',
+    label: tOr('idPhoto.sizeGroups.student', 'Student ID & social'),
+    sizes: sizePresets.filter(size => ['smallOneInch', 'socialSecurity'].includes(size.key)),
+  },
+])
+
 const imageInfo = computed(() => {
   if (!originalImg.value) return ''
   return `${originalImg.value.naturalWidth}×${originalImg.value.naturalHeight}`
@@ -236,6 +296,33 @@ function selectSize(s) {
   manualMaskCanvas.value = null
   hasPaintMask.value = false
   render()
+}
+
+function saveCurrentPreset() {
+  const config = {
+    sizeKey: currentSize.value.key,
+    label: currentSize.value.label,
+    width: currentSize.value.w,
+    height: currentSize.value.h,
+    background: selectedBg.value,
+  }
+  savePreset(config)
+  trackConfigSave({ size: config.sizeKey || config.label, background: config.background })
+}
+
+function applySavedPreset() {
+  const saved = loadPreset()
+  const config = saved?.config
+  if (!config) return
+  const match = sizePresets.find(size => size.key === config.sizeKey)
+  if (match) currentSize.value = match
+  if (typeof config.background === 'string' && /^#[0-9a-f]{3,8}$/i.test(config.background)) {
+    selectedBg.value = config.background
+  }
+  manualMaskCanvas.value = null
+  hasPaintMask.value = false
+  render()
+  trackConfigReuse({ size: config.sizeKey || '', background: config.background || '' })
 }
 
 function onFileChange(e) {
@@ -503,18 +590,25 @@ watch(currentSize, () => render(), { immediate: false })
 
 function downloadImage() {
   if (!mainCanvas.value || !imageSrc.value) {
-    operationMessage.value = '请先上传图片'
+    operationMessage.value = tOr('idPhoto.needImage', 'Upload an image first.')
     return
   }
   const link = document.createElement('a')
   link.download = `id-photo-${currentSize.value.label}.png`
   link.href = mainCanvas.value.toDataURL('image/png')
   link.click()
-  operationMessage.value = '图片已下载'
+  operationMessage.value = tOr('idPhoto.downloaded', 'Photo downloaded')
+  trackSuccess({
+    size: currentSize.value.key || currentSize.value.label,
+    hasCutout: !!cutoutImg.value,
+    background: selectedBg.value,
+  })
+  saveCurrentPreset()
 }
 
 onMounted(() => {
   nextTick(render)
+  showPreset.value = !!loadPreset()
 })
 </script>
 
@@ -753,12 +847,104 @@ onMounted(() => {
   margin-bottom: 0.75rem;
 }
 
+/* How it works */
+.photo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 8px;
+  border: 1px solid rgb(var(--border));
+  border-radius: 999px;
+  background: rgb(var(--card));
+  color: rgb(var(--foreground) / 0.78);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.photo-step:not(:last-child)::after {
+  content: '→';
+  margin-inline-start: 4px;
+  color: rgb(var(--foreground) / 0.35);
+}
+
+.photo-step-index {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground));
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .photo-steps {
+    margin-bottom: 1rem;
+  }
+
+  .photo-step {
+    flex: 1 1 calc(50% - 4px);
+    font-size: 0.74rem;
+  }
+
+  .photo-step:not(:last-child)::after {
+    content: none;
+  }
+}
+
 /* Size presets */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.9rem;
+  padding: 8px 10px;
+  border: 1px dashed rgb(var(--primary) / 0.5);
+  border-radius: 10px;
+  background: rgb(var(--primary) / 0.06);
+}
+
+.preset-hint {
+  color: rgb(var(--foreground) / 0.68);
+  font-size: 0.74rem;
+}
+
+.preset-btn {
+  margin-inline-start: auto;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+}
+
+.size-group + .size-group {
+  margin-top: 0.75rem;
+}
+
+.size-group-label {
+  margin-bottom: 0.4rem;
+  color: rgb(var(--foreground) / 0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .size-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .size-btn {

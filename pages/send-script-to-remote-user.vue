@@ -6,7 +6,32 @@
         <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{{ t('remoteShare.title') }}</h1>
         <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ t('remoteShare.description') }}</p>
       </div>
-      <p class="max-w-sm text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('remoteShare.expiryNotice') }}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          v-if="!isViewingSharedContent"
+          class="share-action-button share-action-primary"
+          type="button"
+          :disabled="creating || deleting"
+          @click="handlePrimaryAction"
+        >
+          {{ creating ? t('remoteShare.saving') : (saved ? (t('remoteShare.generateQr') || 'Generate QR code') : (t('remoteShare.oneClickGenerateCopy') || 'One-click generate & copy link')) }}
+        </button>
+        <button
+          v-if="!isViewingSharedContent"
+          class="share-action-button"
+          type="button"
+          :disabled="creating || deleting"
+          @click="copyRunnableCommand"
+        >{{ t('remoteShare.copyCommand') || 'Copy as runnable command' }}</button>
+      </div>
+    </div>
+
+    <div class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-500/10 dark:text-amber-200">
+      {{ t('remoteShare.serverNotice') || 'Content is stored on the server. Anyone with the link can view it. Setting an expiry is recommended.' }}
+    </div>
+
+    <div v-if="fromJsonFormatter" class="mb-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700 dark:border-blue-900/60 dark:bg-blue-500/10 dark:text-blue-300">
+      {{ t('remoteShare.fromJsonFormatter') || 'Brought in from JSON Formatter' }}
     </div>
 
     <div v-if="sharedLoading" class="mb-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700 dark:border-blue-900/60 dark:bg-blue-500/10 dark:text-blue-300">{{ t('remoteShare.loading') }}</div>
@@ -23,7 +48,7 @@
             <input v-model="slug" :readonly="isViewingSharedContent" class="min-w-0 flex-1 border-0 bg-transparent px-1 py-1.5 text-sm text-slate-800 outline-none dark:text-slate-100" type="text" maxlength="48" pattern="[a-z0-9][a-z0-9-]{2,47}" :aria-label="t('remoteShare.shareCodeLabel')" />
           </div>
           <div v-if="!isViewingSharedContent" class="flex flex-wrap gap-2">
-            <button class="share-action-button share-action-primary" type="submit" :disabled="creating || deleting" :title="saveButtonTitle">{{ creating ? t('remoteShare.saving') : t('remoteShare.save') }}</button>
+            <button class="share-action-button" type="submit" :disabled="creating || deleting" :title="saveButtonTitle">{{ creating ? t('remoteShare.saving') : t('remoteShare.save') }}</button>
             <button class="share-action-button" type="button" :disabled="creating || deleting" :title="t('remoteShare.copyTitle')" @click="copyShareLink">{{ t('remoteShare.copy') }}</button>
             <button class="share-action-button" type="button" :disabled="creating || deleting" :title="t('remoteShare.qrTitle')" @click="generateQrCode">{{ t('remoteShare.qr') }}</button>
             <button class="share-action-button text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300" type="button" :disabled="creating || deleting" :title="t('remoteShare.deleteTitle')" @click="deleteCurrentNote">{{ deleting ? t('remoteShare.deleting') : t('remoteShare.delete') }}</button>
@@ -45,6 +70,11 @@
           </span>
           <span v-else-if="!isViewingSharedContent && saved && expiresIn === 'never'" class="text-xs text-slate-500 dark:text-slate-400">{{ t('remoteShare.savedNoExpiry') }}</span>
           <span v-else-if="!isViewingSharedContent" class="text-xs text-slate-500 dark:text-slate-400">{{ t('remoteShare.expiryAfterSave', { duration: expiryLabel(expiresIn) }) }}</span>
+
+          <span v-if="!isViewingSharedContent" class="ml-auto flex items-center gap-2">
+            <button type="button" class="text-xs text-blue-600 hover:text-blue-500 dark:text-blue-400" @click="saveSharePreset">{{ t('remoteShare.savePreset') || 'Save config' }}</button>
+            <button type="button" class="text-xs text-slate-500 hover:text-slate-700 disabled:opacity-50 dark:text-slate-400 dark:hover:text-slate-200" :disabled="!hasPreset()" @click="restoreSharePreset">{{ t('remoteShare.restorePreset') || 'Restore config' }}</button>
+          </span>
         </div>
       </div>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
@@ -92,6 +122,9 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { useToolSeo } from '~/composables/useToolSeo'
 
 const { t } = useI18n()
+const route = useRoute()
+const { trackOneClick, trackSuccess, trackShare, trackConfigSave, trackConfigReuse } = useToolAnalytics('send-script-to-remote-user')
+const { load, save, hasPreset } = useLocalToolPresets<{ language: string; expiresIn: ShareExpiry; slugPrefix: string }>('send-script-to-remote-user')
 
 useToolSeo({
   title: () => `${t('remoteShare.seoTitle')} - ${t('home.tools.shareNote.name')}`,
@@ -129,7 +162,6 @@ const legacyStorageKeys = [
   'opsdrop-temp-note-saved-content',
   'opsdrop-temp-note-saved-language'
 ]
-const route = useRoute()
 const shareBaseUrl = computed(() => {
   if (typeof window === 'undefined') return 'https://onlitools.com/send-script-to-remote-user?share='
   return `${window.location.origin}/send-script-to-remote-user?share=`
@@ -144,6 +176,8 @@ const savedSlug = ref('')
 const savedContentSnapshot = ref<string | null>(null)
 const savedLanguageSnapshot = ref<string | null>(null)
 const savedExpirySnapshot = ref<ShareExpiry | null>(null)
+const fromJsonFormatter = ref(false)
+const slugPrefixPref = ref('')
 
 type ShareExpiry = 'never' | '1d' | '7d' | '30d'
 const NEVER_EXPIRES = Number.MAX_SAFE_INTEGER
@@ -305,8 +339,11 @@ async function loadSharedShare(shareId: string) {
 
 function makeSlug() {
   const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789'
-  const values = crypto.getRandomValues(new Uint8Array(12))
-  return Array.from(values, value => alphabet[value % alphabet.length]).join('')
+  const prefix = slugPrefixPref.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 20)
+  const randomLen = prefix ? Math.max(4, 12 - prefix.length - 1) : 12
+  const values = crypto.getRandomValues(new Uint8Array(randomLen))
+  const rand = Array.from(values, value => alphabet[value % alphabet.length]).join('')
+  return (prefix ? `${prefix}-${rand}` : rand).slice(0, 48)
 }
 
 function downloadContent() {
@@ -361,6 +398,7 @@ async function copyShareLink() {
   try {
     await copyText(shareUrl.value)
     ElMessage.success(t('remoteShare.copied'))
+    trackShare({ channel: 'link' })
   } catch {
     const message = t('remoteShare.copyFailed')
     errorMessage.value = message
@@ -410,9 +448,29 @@ async function generateQrCode() {
   }
   try {
     qrDataUrl.value = await QRCode.toDataURL(shareUrl.value, { width: 240, margin: 1 })
+    trackShare({ channel: 'qr' })
   } catch {
     ElMessage.error(t('remoteShare.qrFailed'))
   }
+}
+
+async function handlePrimaryAction() {
+  if (saved.value) {
+    await generateQrCode()
+    return
+  }
+  // One-click generate and copy link. Respect a slug the user already typed,
+  // and only auto-generate when it is missing/invalid.
+  if (!/^[a-z0-9][a-z0-9-]{2,47}$/.test(slug.value)) slug.value = makeSlug()
+  const ok = await createShare()
+  if (!ok) return
+  try {
+    await copyText(shareUrl.value)
+    ElMessage.success(t('remoteShare.copied') || 'Link copied')
+  } catch {
+    ElMessage.error(t('remoteShare.copyFailed'))
+  }
+  trackOneClick({ action: 'generate_copy_link' })
 }
 
 async function createShare(): Promise<boolean> {
@@ -444,6 +502,7 @@ async function createShare(): Promise<boolean> {
     saved.value = true
     persistDraft()
     ElMessage.success(t('remoteShare.savedMessage'))
+    trackSuccess({ language: language.value, expiry: expiresIn.value })
     return true
   } catch (error: any) {
     const message = error?.data?.message || error?.statusMessage || t('remoteShare.createFailed')
@@ -502,6 +561,60 @@ async function deleteCurrentNote() {
   }
 }
 
+function buildRunnableCommand() {
+  const apiUrl = shareUrl.value.replace('/send-script-to-remote-user?share=', '/api/shares/')
+  if (language.value === 'powershell') {
+    return `(Invoke-RestMethod -Uri "${apiUrl}").content | Invoke-Expression`
+  }
+  const extract = `node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).content"`
+  const tail = language.value === 'shell' ? ' | bash' : ''
+  return `curl -fsSL "${apiUrl}" | ${extract}${tail}`
+}
+
+async function copyRunnableCommand() {
+  if (!saved.value) {
+    ElMessage.info(t('remoteShare.savingFirst'))
+    if (!await createShare()) return
+  }
+  if (!slug.value) return
+  try {
+    await copyText(buildRunnableCommand())
+    ElMessage.success(t('remoteShare.commandCopied') || 'Command copied')
+    trackOneClick({ action: 'copy_command' })
+  } catch {
+    ElMessage.error(t('remoteShare.copyFailed'))
+  }
+}
+
+function saveSharePreset() {
+  // Derive the prefix only from "prefix-random" style slugs so a plain random
+  // slug does not get frozen in as a prefix.
+  const prefixMatch = slug.value.match(/^([a-z0-9-]{2,20})-[a-z0-9]{4,}$/)
+  const prefix = prefixMatch ? prefixMatch[1] : ''
+  save({
+    language: language.value,
+    expiresIn: expiresIn.value,
+    slugPrefix: prefix
+  })
+  slugPrefixPref.value = prefix
+  trackConfigSave({ language: language.value, expiry: expiresIn.value, has_prefix: Boolean(prefix) })
+  ElMessage.success(t('remoteShare.presetSaved') || 'Config saved')
+}
+
+function restoreSharePreset() {
+  const loaded = load()
+  if (!loaded?.config) {
+    ElMessage.warning(t('remoteShare.noPreset') || 'No saved config')
+    return
+  }
+  const cfg = loaded.config
+  if (typeof cfg.language === 'string') language.value = cfg.language
+  if (isShareExpiry(cfg.expiresIn)) expiresIn.value = cfg.expiresIn
+  if (typeof cfg.slugPrefix === 'string') slugPrefixPref.value = cfg.slugPrefix.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20)
+  trackConfigReuse({ language: language.value, expiry: expiresIn.value })
+  ElMessage.success(t('remoteShare.presetRestored') || 'Config restored')
+}
+
 function onSaveShortcut(event: KeyboardEvent) {
   if (!(event.ctrlKey || event.metaKey) || event.key?.toLowerCase() !== 's') return
   // Stop the browser "Save page as" dialog, including in read-only visitor mode.
@@ -513,9 +626,34 @@ function onSaveShortcut(event: KeyboardEvent) {
 onMounted(async () => {
   // Keep SSR output stable; refine the shortcut label once we're on the client.
   if (/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent)) saveShortcut.value = '⌘S'
+  const hadDraft = Boolean(localStorage.getItem(storageKey))
   restoreDraft()
+
   const shareId = typeof route.query.share === 'string' ? route.query.share : ''
   isOwnerMode.value = !shareId || hasOwnLink(shareId)
+
+  // Load presets (config only). A saved preset only fills defaults for a first
+  // visit; an existing draft always wins so current persistence behavior stays.
+  const loadedPreset = load()
+  if (loadedPreset?.config) {
+    const cfg = loadedPreset.config
+    if (typeof cfg.slugPrefix === 'string') slugPrefixPref.value = cfg.slugPrefix.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20)
+    if (!hadDraft && !shareId) {
+      if (typeof cfg.language === 'string' && ['shell', 'powershell', 'json', 'yaml', 'sql', 'text'].includes(cfg.language)) {
+        language.value = cfg.language
+      }
+      if (isShareExpiry(cfg.expiresIn)) expiresIn.value = cfg.expiresIn
+    }
+  }
+
+  // Handle from=json-formatter handoff
+  if (route.query.from === 'json-formatter') {
+    fromJsonFormatter.value = true
+    if (!isViewingSharedContent.value) {
+      language.value = 'json'
+    }
+  }
+
   window.addEventListener('keydown', onSaveShortcut)
   const syncEditorTheme = () => { editorTheme.value = document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
   syncEditorTheme()

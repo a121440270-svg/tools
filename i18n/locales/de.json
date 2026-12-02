@@ -102,7 +102,23 @@
     "faq3_a": "Title Case schreibt den ersten Buchstaben jedes Wortes groß. Sentence Case nur den ersten Buchstaben jedes Satzes.",
     "faq4_q": "Wird mein Text auf einen Server geladen?",
     "faq4_a": "Nein. Alle Umwandlungen laufen lokal im Browser, Ihr Text verlässt Ihr Gerät nicht.",
-    "copyError": "Kopieren fehlgeschlagen"
+    "copyError": "Kopieren fehlgeschlagen",
+    "intentTitle": "Großbuchstaben in Kleinbuchstaben umwandeln",
+    "pasteConvert": "Einfügen & umwandeln",
+    "reverse": "Groß-/Kleinschreibung umkehren",
+    "liveHint": "Wandelt beim Tippen um – alles bleibt in Ihrem Browser.",
+    "inputLabel": "Eingabetext",
+    "outputLabel": "Umgewandelter Text",
+    "moreModes": "Weitere Modi",
+    "fewerModes": "Weniger Modi",
+    "savePreset": "Aktuellen Modus speichern",
+    "tryTitleHint": "Lieber Title Case?",
+    "tryTitle": "Title Case testen",
+    "pasteUnavailable": "Zwischenablage konnte nicht gelesen werden. Bitte den Text manuell einfügen.",
+    "clipboardEmpty": "Ihre Zwischenablage ist leer.",
+    "pasteConverted": "Eingefügt, umgewandelt und in die Zwischenablage kopiert.",
+    "pasteConvertedNoCopy": "Umgewandelt. Bitte das Ergebnis manuell kopieren – die Zwischenablage konnte nicht aktualisiert werden.",
+    "presetSaved": "Modus gespeichert – er wird beim nächsten Öffnen dieser Seite verwendet."
   },
   "uppercase": {
     "desc": "Fügen Sie Text ein, um ihn automatisch in Großbuchstaben umzuwandeln und direkt zu kopieren.",
@@ -169,7 +185,20 @@
     "paintHint": "Malen Sie über den Bereich, den Sie entfernen möchten.",
     "paintSuccess": "Gemalte Fläche entfernt",
     "seoDesc": "Pass-, Ausweis- und Visumfotos online erstellen. Größe, Zuschnitt, Helligkeit und Farbe in wenigen Sekunden anpassen.",
-    "seoKeywords": "Passfoto online, Ausweisfoto, Visumfoto, kostenloses Passfoto, Foto-Hintergrund ändern, Hintergrund entfernen"
+    "seoKeywords": "Passfoto online, Ausweisfoto, Visumfoto, kostenloses Passfoto, Foto-Hintergrund ändern, Hintergrund entfernen",
+    "stepsLabel": "So funktioniert's",
+    "stepUpload": "Porträt hochladen",
+    "stepCutout": "Hintergrund entfernen & Farbe wählen",
+    "stepDownload": "Passfoto herunterladen",
+    "sizeGroups": {
+      "visa": "Visum & Reisepass",
+      "resume": "Lebenslauf & Bewerbung",
+      "student": "Studentenausweis & Sozialversicherung"
+    },
+    "useLastSize": "Letzte Größe verwenden",
+    "savedPresetHint": "Letzte Größe und Hintergrund gespeichert",
+    "needImage": "Bitte zuerst ein Bild hochladen.",
+    "downloaded": "Foto heruntergeladen"
   },
   "agnesImage": {
     "title": "Kostenloser KI-Bildergenerator",
@@ -421,7 +450,9 @@
     "seoTitle": "OnliTool - Online-Toolsammlung",
     "seoDescription": "OnliTool bietet Online-Tools für Bildverarbeitung, KI, Schriftkomprimierung, Textkonvertierung und Entwicklung.",
     "seoKeywords": "Online-Tools, Bildverarbeitung, KI-Tools, Schriftkomprimierung, Dateikonvertierung, Entwickler-Tools, OnliTool",
-    "seoOgDescription": "Eine zentrale Online-Toolsammlung für Bild-, KI-, Text-, Konvertierungs- und Entwicklerwerkzeuge."
+    "seoOgDescription": "Eine zentrale Online-Toolsammlung für Bild-, KI-, Text-, Konvertierungs- und Entwicklerwerkzeuge.",
+    "frequentTools": "Ihre häufigen Tools",
+    "localOnly": "Nur lokal gespeichert"
   },
   "search": {
     "placeholder": "Suchen"
@@ -535,7 +566,33 @@
     "after_label": "After",
     "saved_label": "Saved",
     "export_ready": "Ready to deploy",
-    "download_zip": "ZIP herunterladen"
+    "download_zip": "ZIP herunterladen",
+    "intent": {
+      "title": "Ziel wählen – wir füllen die Einstellungen",
+      "web_title": "Webfont: Latein + WOFF2",
+      "web_desc": "Behält die grundlegenden lateinischen Glyphen und exportiert das kleinste Webformat.",
+      "chinese_title": "Chinesische Schrift: gängige Zeichen",
+      "chinese_desc": "Das Preset „Vereinfachtes Chinesisch“ deckt gängige Han-Zeichen ab, bevor weiter gekürzt wird.",
+      "text_title": "Nur meinen Text behalten",
+      "text_desc": "Fügen Sie genau die Zeichen ein, die Ihre Seite anzeigt.",
+      "text_short": "Ihr Text",
+      "apply": "Diese Einstellung verwenden →"
+    },
+    "preset": {
+      "saved_hint": "Letzte Einstellung verwenden",
+      "restore": "Mit einem Klick wiederherstellen",
+      "save_hint": "Gefällt Ihnen diese Einstellung? Speichern Sie nur die Einstellungen (nie die Schrift) für den nächsten Besuch.",
+      "save": "Diese Einstellung speichern",
+      "share": "Freigabelink kopieren",
+      "saved": "Einstellung für den nächsten Besuch gespeichert (nur Einstellungen, keine Schriftdaten).",
+      "restored": "Letzte Einstellung wiederhergestellt.",
+      "shared": "Freigabelink kopiert.",
+      "text_reset": "Text wird nie gespeichert – fügen Sie Ihre Zeichen erneut ein."
+    },
+    "insight_title": "Das enthält diese Teilmenge",
+    "insight_complete": "Alle gewünschten Zeichen vorhanden",
+    "download_package": "Sofort nutzbares Paket herunterladen (mit {'@'}font-face)",
+    "download_single": "Nur die Schriftdatei herunterladen"
   },
   "privacy": {
     "title": "Wir schützen Ihre Privatsphäre",
@@ -812,7 +869,18 @@
     "seoDescription": "Teilen Sie Skripte, Befehle und Konfigurationen über einen Link oder QR-Code mit Remote-Nutzern. Erstellen Sie einen QR-Code, um Inhalte schnell auf einem anderen Gerät zu öffnen. Ohne Registrierung und Installation.",
     "seoKeywords": "temporäre Notiz, Skripte per QR-Code teilen, QR-Code-Freigabe, Skript an Remote-Nutzer senden, Skript mit Kunden teilen, Befehle mit Kunden teilen, Bash-Skript teilen, PowerShell-Skript teilen, Konfiguration online teilen",
     "seoLinkFeature": "Freigabelink für Skripte, Befehle und Konfigurationen erstellen",
-    "seoQrFeature": "QR-Code erstellen, um freigegebene Inhalte auf einem anderen Gerät zu öffnen"
+    "seoQrFeature": "QR-Code erstellen, um freigegebene Inhalte auf einem anderen Gerät zu öffnen",
+    "serverNotice": "Inhalte werden auf dem Server gespeichert. Jeder mit dem Link kann sie sehen. Eine Ablaufzeit wird empfohlen.",
+    "oneClickGenerateCopy": "Ein Klick: Link erzeugen & kopieren",
+    "generateQr": "QR-Code erzeugen",
+    "copyCommand": "Als ausführbaren Befehl kopieren",
+    "commandCopied": "Befehl kopiert",
+    "fromJsonFormatter": "Vom JSON-Formatierer übernommen",
+    "savePreset": "Konfiguration speichern",
+    "restorePreset": "Konfiguration wiederherstellen",
+    "presetSaved": "Konfiguration gespeichert",
+    "presetRestored": "Konfiguration wiederhergestellt",
+    "noPreset": "Keine gespeicherte Konfiguration"
   },
   "profile": {
     "accountInfo": "Kontoinformationen",
@@ -932,7 +1000,24 @@
     "copyTitle": "In die Zwischenablage kopieren",
     "category": "Text-Tools",
     "copied": "Kopiert",
-    "seoTitle": "Hash-Text-Generator — MD5, SHA-1, SHA-256 online"
+    "seoTitle": "Hash-Text-Generator — MD5, SHA-1, SHA-256 online",
+    "irreversibleTitle": "Hashes sind Einweg – sie lassen sich nicht in Text zurückverwandeln",
+    "irreversible": "MD5, SHA-1 und SHA-256 sind Einweg-Fingerabdrücke. Kein „Hash zu Text“-Tool kann die Eingabe zurückgewinnen – auch dieses nicht. Möglich ist hier: einen Wert durch Vergleichen zweier Hashes prüfen oder Prüfsummen für Text und Dateien erzeugen.",
+    "compareAction": "Zwei Hashes vergleichen",
+    "verifyFileAction": "Datei hashen, um die Integrität zu prüfen",
+    "copyAll": "Alle kopieren",
+    "copiedAll": "Alle Hashes kopiert",
+    "compareTab": "Vergleichen",
+    "compareIntro": "Fügen Sie den erwarteten und den erhaltenen Hash ein. Der Vergleich erfolgt lokal, Groß-/Kleinschreibung wird ignoriert.",
+    "compareALabel": "Hash A (erwartet)",
+    "compareBLabel": "Hash B (tatsächlich)",
+    "comparePlaceholder": "MD5-/SHA-1-/SHA-256-Hash einfügen…",
+    "compare": "Vergleichen",
+    "compareEmpty": "Fügen Sie beide Hashes ein, um sie zu vergleichen.",
+    "compareMatch": "Übereinstimmung – beide Hashes sind identisch.",
+    "compareNoMatch": "Keine Übereinstimmung – die Hashes unterscheiden sich.",
+    "encodingPrivacy": "Nur diese Kodierungseinstellung wird im Browser gespeichert – nie Ihr Text oder Ihre Dateien.",
+    "faqTitle": "Häufige Fragen"
   },
   "tokenTool": {
     "category": "Sicherheit",
@@ -1006,13 +1091,30 @@
       "pasted": "Aus der Zwischenablage eingefügt",
       "pasteUnavailable": "Einfügen wird in diesem Browser nicht unterstützt",
       "nothingToDownload": "Kein JSON-Inhalt zum Herunterladen",
-      "downloaded": "JSON-Datei heruntergeladen"
+      "downloaded": "JSON-Datei heruntergeladen",
+      "noPreset": "Keine gespeicherte Konfiguration",
+      "presetRestored": "Konfiguration wiederhergestellt",
+      "presetSaved": "Konfiguration gespeichert",
+      "shareCopied": "Freigabelink kopiert"
     },
     "seoTitle": "JSON online formatieren - JSON formatieren, validieren, minimieren und herunterladen",
     "seoDescription": "Kostenloser Online-JSON-Formatierer, Validator und Minifier. Formatieren, validieren, kopieren, einfügen und laden Sie JSON sofort im Browser herunter.",
     "seoKeywords": "JSON-Formatierer, JSON-Validator, JSON-Minifier, JSON formatieren, JSON verschönern, Online-JSON-Tool",
     "audience": "Entwickler, QA-Ingenieure und Datenanalysten",
-    "format": "Format"
+    "format": "Format",
+    "oneClickFormatCopy": "Ein Klick: formatieren & kopieren",
+    "pretty": "Hübsch",
+    "minifyLabel": "Minifizieren",
+    "indent": "Einrückung",
+    "sortKeys": "Schlüssel sortieren",
+    "escapeUnicode": "Unicode escapen",
+    "validJson": "Gültiges JSON",
+    "sendToNote": "An temporäre Notiz senden",
+    "savePreset": "Konfiguration speichern",
+    "restorePreset": "Konfiguration wiederherstellen",
+    "shareLink": "Freigabelink",
+    "presetSaved": "Konfiguration gespeichert",
+    "lineError": "Zeile {line}: {message}"
   },
   "jsonCompare": {
     "category": "JSON-Tool",
@@ -1217,7 +1319,24 @@
       "cropButton": "Bild zuschneiden",
       "loadError": "Dieses Bild konnte nicht geladen werden.",
       "invalidSelection": "Wählen Sie einen Bereich größer als null Pixel aus.",
-      "cropError": "Dieses Bild konnte nicht zugeschnitten werden."
+      "cropError": "Dieses Bild konnte nicht zugeschnitten werden.",
+      "intentTitle": "Bild online zuschneiden",
+      "intentDescription": "Schneiden Sie Fotos im Browser auf Instagram 1:1 oder 4:5, YouTube 16:9, Story 9:16 oder Passfoto-Format zu. Kein Upload, keine Anmeldung.",
+      "sceneFree": "Frei",
+      "sceneInstagram": "Instagram 1:1",
+      "scenePortrait": "Porträt 4:5",
+      "sceneClassic": "Klassisch 4:3",
+      "sceneYouTube": "YouTube 16:9",
+      "sceneStory": "Story 9:16",
+      "sceneIdPhoto": "Pass / Ausweis",
+      "idPhoto": "Passfoto",
+      "savePreset": "Diese Zuschnitt-Einstellung speichern",
+      "presetSaved": "Zuschnitt-Einstellung in diesem Browser gespeichert",
+      "useLastSettings": "Letzte Einstellungen verwenden",
+      "presetHint": "Sie haben eine Zuschnitt-Einstellung gespeichert",
+      "nextCompress": "Ergebnis komprimieren",
+      "nextMerge": "Mit anderen Bildern zusammenfügen",
+      "nextConvert": "Format konvertieren"
     },
     "base64": {
       "toTitle": "Bild zu Base64",
@@ -1472,7 +1591,11 @@
     "answer3": "WOFF2 ist die beste Vorgabe für moderne Browser; WOFF deckt ältere ab. Bewahren Sie immer die Originaldatei für spätere Bearbeitungen auf.",
     "seoTitle": "{format} online komprimieren — kostenloser {format}-Kompressor",
     "seoDescription": "Komprimieren Sie {format}-Dateien online durch Subsetting ungenutzter Glyphen. Schriftdateigröße fürs Web reduzieren ohne Upload – lokal im Browser.",
-    "seoKeywords": "{format} komprimieren, {format} kompressor, {format} dateigröße reduzieren, {format} online komprimieren, web font komprimierung"
+    "seoKeywords": "{format} komprimieren, {format} kompressor, {format} dateigröße reduzieren, {format} online komprimieren, web font komprimierung",
+    "compareTitle": "Gleiche Schrift, kleinere Datei",
+    "compareNote": "Beispielwerte für eine lateinische Schrift – die Ersparnis hängt von Schrift und Zeichensatz ab.",
+    "exampleBadge": "Beispielwerte, keine Garantie",
+    "snippetTitle": "Das erhaltene {'@'}font-face"
   },
   "fontSubset": {
     "eyebrow": "Font-Subsetting",
@@ -1636,7 +1759,12 @@
     "faq7Q": "Was ist der Unterschied zwischen Zusammenfügen und Collage?",
     "faq7A": "Beim Zusammenfügen werden Bilder Kante an Kante zu einem durchgehenden Bild verbunden. Eine Collage ordnet sie in einer Vorlage mit Überlappungen und Dekorationen an. Dieses Tool konzentriert sich auf sauberes Zusammenfügen – ideal für Screenshots, Belege und lange Diagramme.",
     "faq8Q": "Funktioniert es auf iPhone oder Android?",
-    "faq8A": "Ja. Öffnen Sie die Seite in Safari oder Chrome, wählen Sie Fotos aus der Galerie, und die Zusammenführung erfolgt auf dem Gerät. HEIC-Fotos sollten vorher in JPG konvertiert werden."
+    "faq8A": "Ja. Öffnen Sie die Seite in Safari oder Chrome, wählen Sie Fotos aus der Galerie, und die Zusammenführung erfolgt auf dem Gerät. HEIC-Fotos sollten vorher in JPG konvertiert werden.",
+    "saveLayout": "Dieses Layout speichern",
+    "layoutSaved": "Layout in diesem Browser gespeichert",
+    "useLastLayout": "Letztes Layout verwenden",
+    "lastLayoutHint": "Zuletzt gespeichertes Layout",
+    "nextCompress": "Auf 1 MB komprimieren"
   },
   "wheelTool": {
     "quickStart": "Beispiel ausprobieren:",
@@ -1749,6 +1877,23 @@
     "close": "Schließen",
     "congrats": "Herzlichen Glückwunsch!",
     "collapsePanel": "Liste ausblenden",
-    "expandPanel": "Liste einblenden"
+    "expandPanel": "Liste einblenden",
+    "fairnessTrust": "Web-Crypto-Zufall · Kein Modulo-Bias · Prüfbar",
+    "restoreLastWheel": "Letztes Rad wiederherstellen",
+    "wheelRestored": "Letztes Rad wiederhergestellt",
+    "reuseAsWheel": "Als Rad wiederverwenden",
+    "historyReused": "Als Rad wiederverwendet",
+    "savedLocally": "Nur in diesem Browser gespeichert"
+  },
+  "fontUnicode": {
+    "title": "Font-Unicode-Prüfer",
+    "description": "Prüfen Sie, ob eine Schrift die benötigten Zeichen und Unicode-Codepoints enthält.",
+    "seoTitle": "Font-Unicode-Prüfer – Zeichen- und Unicode-Abdeckung",
+    "seoDescription": "Prüfen Sie Zeichenzuordnung, Unicode-Bereiche, fehlende Zeichen und Abdeckung lokal im Browser.",
+    "seoKeywords": "Font-Unicode-Prüfer, Zeichenabdeckung, fehlende Glyphen, Unicode-Bereichstest",
+    "preset_hint": "In diesem Browser ist eine Font-Compress-Einstellung gespeichert.",
+    "preset_apply": "Dessen Zeichenbereich verwenden",
+    "copyMissing": "Fehlende Zeichen kopieren",
+    "handoff": "Diese {count} Zeichen komprimieren"
   }
 }

@@ -130,6 +130,32 @@
         </div>
       </section>
 
+      <!-- your frequent tools: ranked from local visit counts, only rendered when data exists -->
+      <section
+        v-if="frequentTools.length"
+        class="reveal mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-white/80 px-3 py-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:px-4"
+        style="--rd: 200ms"
+      >
+        <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 8v4l2.5 1.5" />
+          </svg>
+          {{ tr('home.frequentTools', 'Your frequent tools') }}
+        </span>
+        <NuxtLink
+          v-for="tool in frequentTools"
+          :key="tool.path"
+          :to="localePath(tool.path)"
+          class="inline-block max-w-[16rem] truncate rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-primary dark:hover:text-primary"
+        >
+          {{ tool.title }}
+        </NuxtLink>
+        <span class="ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+          {{ tr('home.localOnly', 'Stored locally only') }}
+        </span>
+      </section>
+
       <!-- groups -->
       <div v-if="filteredGroups.length" class="space-y-5 pb-10">
         <section
@@ -238,6 +264,13 @@ import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref } from 'v
 const { t, locales, locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 const { toggleTheme, isDark } = useTheme()
+
+// vue-i18n returns the key string (truthy) for missing keys, so `t(key) || fallback`
+// never falls back. This helper keeps the intended copy visible until keys are added.
+function tr(key, fallback) {
+  const value = t(key)
+  return value && value !== key ? value : fallback
+}
 
 const isRtl = computed(() => locale.value === 'ar')
 const currentYear = new Date().getFullYear()
@@ -354,6 +387,42 @@ const keyword = ref(Array.isArray(initialQuery) ? String(initialQuery[0] || '') 
 const selectedCategory = ref('all')
 const expandedGroups = ref(['ai', 'image', 'file', 'text', 'utility'])
 const searchInput = ref(null)
+
+// "Your frequent tools": read the visit ledger kept by layouts/default.vue.
+// Client-only; the data never leaves this browser.
+const PAGE_USAGE_KEY = 'onlitool-page-usage-v1'
+const frequentTools = ref([])
+
+function readFrequentTools() {
+  if (import.meta.server) return
+  try {
+    const raw = localStorage.getItem(PAGE_USAGE_KEY)
+    if (!raw) return
+    const stored = JSON.parse(raw)
+    const pages = stored && typeof stored === 'object' ? (stored.pages || stored) : null
+    if (!pages || typeof pages !== 'object') return
+    frequentTools.value = Object.entries(pages)
+      .filter(([path, entry]) => (
+        path.startsWith('/') &&
+        !path.startsWith('//') &&
+        entry &&
+        Array.isArray(entry.visits) &&
+        entry.visits.length > 0
+      ))
+      .map(([path, entry]) => ({
+        path,
+        title: (typeof entry.title === 'string' && entry.title.trim()) || path,
+        visits: entry.visits.length
+      }))
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, 6)
+      .map(({ path, title }) => ({ path, title }))
+  } catch (_) {
+    frequentTools.value = []
+  }
+}
+
+onMounted(readFrequentTools)
 
 // "/" or Cmd/Ctrl+K jumps straight into search
 function onSearchShortcut(event) {

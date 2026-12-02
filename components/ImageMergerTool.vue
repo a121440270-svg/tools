@@ -82,22 +82,47 @@
             <a v-if="result" class="btn-secondary" :href="result.url" :download="result.name">{{ t('mergeTool.download') }}</a>
           </div>
 
+          <div v-if="result" class="result-next">
+            <button v-if="!layoutSaved" type="button" class="next-btn next-btn-save" @click="saveLayoutPreset">
+              <span aria-hidden="true">☆</span> {{ tOr('mergeTool.saveLayout', 'Save this layout') }}
+            </button>
+            <span v-else class="saved-note">
+              <span aria-hidden="true">✓</span> {{ tOr('mergeTool.layoutSaved', 'Layout saved in this browser') }}
+            </span>
+            <NuxtLinkLocale
+              to="/image-compress?size=1024"
+              class="next-btn next-btn-link"
+              @click="trackHandoff({ target: 'image-compress', from: 'merge-images', target_kb: 1024 })"
+            >{{ tOr('mergeTool.nextCompress', 'Compress to 1 MB') }} →</NuxtLinkLocale>
+          </div>
+
           <p v-if="scaledNote" class="notice">{{ scaledNote }}</p>
           <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
         </div>
 
         <div class="controls">
+          <div v-if="showReuse" class="reuse-bar">
+            <span class="reuse-text">{{ reuseText }}</span>
+            <button type="button" class="reuse-btn" @click="applySavedLayout">{{ tOr('mergeTool.useLastLayout', 'Use last layout') }}</button>
+          </div>
+
           <div class="field">
             <span class="field-label">{{ t('mergeTool.layout') }}</span>
-            <div class="segmented" role="group" :aria-label="t('mergeTool.layout')">
+            <div class="layout-picker" role="group" :aria-label="t('mergeTool.layout')">
               <button
                 v-for="option in layoutOptions"
                 :key="option.value"
                 type="button"
+                class="layout-option"
                 :class="{ active: layout === option.value }"
                 :aria-pressed="layout === option.value"
-                @click="layout = option.value"
-              >{{ option.label }}</button>
+                @click="selectLayout(option.value)"
+              >
+                <span class="layout-thumb" :class="`layout-thumb-${option.value}`" aria-hidden="true">
+                  <span v-for="cell in option.cells" :key="cell" class="layout-cell" />
+                </span>
+                <span class="layout-label">{{ option.label }}</span>
+              </button>
             </div>
           </div>
 
@@ -245,8 +270,24 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { encodeCanvas, formatFileSize } from '~/composables/useImageTools'
+import { useLocalToolPresets, formatSavedAt } from '~/composables/useLocalToolPresets'
+import { useToolAnalytics } from '~/composables/useToolAnalytics'
 
 const { t } = useI18n()
+
+function tOr(key, fallback) {
+  const value = t(key)
+  return value && value !== key ? value : fallback
+}
+
+const { trackSuccess, trackConfigSave, trackConfigReuse, trackOneClick, trackHandoff } = useToolAnalytics('merge-images')
+const {
+  preset: savedLayout,
+  load: loadLayoutPreset,
+  save: saveLayoutPresetToStorage
+} = useLocalToolPresets('merge-images')
+const showReuse = ref(false)
+const layoutSaved = ref(false)
 
 const MAX_FILES = 20
 const MAX_SOURCE_PIXELS = 50_000_000
@@ -278,10 +319,15 @@ let nextId = 0
 const rotationCache = new Map()
 
 const layoutOptions = computed(() => [
-  { value: 'vertical', label: t('mergeTool.layoutVertical') },
-  { value: 'horizontal', label: t('mergeTool.layoutHorizontal') },
-  { value: 'grid', label: t('mergeTool.layoutGrid') }
+  { value: 'vertical', label: t('mergeTool.layoutVertical'), cells: [1, 2] },
+  { value: 'horizontal', label: t('mergeTool.layoutHorizontal'), cells: [1, 2] },
+  { value: 'grid', label: t('mergeTool.layoutGrid'), cells: [1, 2, 3, 4] }
 ])
+
+const reuseText = computed(() => {
+  if (!savedLayout.value) return ''
+  return `${tOr('mergeTool.lastLayoutHint', 'Last saved layout')} · ${formatSavedAt(savedLayout.value.savedAt)}`
+})
 
 const alignOptions = computed(() => [
   { value: 'start', label: t('mergeTool.alignStart') },
@@ -543,6 +589,7 @@ watch(plan, () => nextTick(renderPreview))
 function resetResult() {
   if (result.value) URL.revokeObjectURL(result.value.url)
   result.value = null
+  layoutSaved.value = false
 }
 
 function addFiles(fileList) {
@@ -670,6 +717,38 @@ function applyScreenshotPreset() {
   align.value = 'center'
   outputFormat.value = 'image/png'
   resetResult()
+  trackOneClick({ action: 'screenshot_preset' })
+}
+
+function selectLayout(value) {
+  layout.value = value
+}
+
+function saveLayoutPreset() {
+  const config = {
+    layout: layout.value,
+    gridColumns: gridColumns.value,
+    gap: gap.value,
+    padding: padding.value,
+    background: background.value
+  }
+  saveLayoutPresetToStorage(config)
+  layoutSaved.value = true
+  trackConfigSave({ ...config, source: 'merge-result' })
+}
+
+function applySavedLayout() {
+  const saved = loadLayoutPreset()
+  const config = saved?.config
+  if (!config) return
+  layout.value = config.layout || 'vertical'
+  gridColumns.value = Number(config.gridColumns) || 2
+  gap.value = Number.isFinite(Number(config.gap)) ? Number(config.gap) : 0
+  padding.value = Number.isFinite(Number(config.padding)) ? Number(config.padding) : 0
+  background.value = config.background || 'transparent'
+  errorMessage.value = ''
+  trackConfigReuse({ layout: layout.value, gridColumns: gridColumns.value })
+  trackOneClick({ action: 'reuse_merge_layout' })
 }
 
 async function merge() {
@@ -698,6 +777,14 @@ async function merge() {
       height: canvas.height,
       name: `merged-image-${canvas.width}x${canvas.height}.${extension}`
     }
+    trackSuccess({
+      images: images.value.length,
+      layout: layout.value,
+      outputBytes: blob.size,
+      output_width: canvas.width,
+      output_height: canvas.height,
+      output_format: outputFormat.value
+    })
   } catch (error) {
     errorMessage.value = error?.message || t('mergeTool.errorMerge')
   } finally {
@@ -710,6 +797,7 @@ watch([layout, sizeStrategy, gridColumns, gap, padding, background, align, outpu
 onMounted(() => {
   window.addEventListener('paste', onPaste)
   nextTick(renderPreview)
+  showReuse.value = !!loadLayoutPreset()
 })
 
 onBeforeUnmount(() => {
@@ -1083,6 +1171,115 @@ onBeforeUnmount(() => {
   font-size: 0.76rem;
 }
 
+.layout-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.layout-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 7px;
+  border: 1px solid rgb(var(--border));
+  border-radius: 10px;
+  background: rgb(var(--card));
+  color: rgb(var(--foreground) / 0.62);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.layout-option:hover {
+  border-color: rgb(var(--primary) / 0.55);
+}
+
+.layout-option.active {
+  border-color: rgb(var(--primary));
+  background: rgb(var(--primary) / 0.08);
+  color: rgb(var(--primary));
+  box-shadow: inset 0 0 0 1px rgb(var(--primary) / 0.35);
+}
+
+.layout-thumb {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 32px;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgb(var(--secondary));
+}
+
+.layout-thumb-vertical {
+  flex-direction: column;
+}
+
+.layout-thumb-horizontal {
+  flex-direction: row;
+}
+
+.layout-thumb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.layout-cell {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.layout-option.active .layout-cell {
+  opacity: 0.85;
+}
+
+.layout-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.reuse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 9px 11px;
+  border: 1px dashed rgb(var(--primary) / 0.5);
+  border-radius: 10px;
+  background: rgb(var(--primary) / 0.06);
+}
+
+.reuse-text {
+  color: rgb(var(--foreground) / 0.7);
+  font-size: 0.76rem;
+}
+
+.reuse-btn {
+  margin-inline-start: auto;
+  padding: 5px 10px;
+  border: 1px solid rgb(var(--primary));
+  border-radius: 8px;
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground));
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reuse-btn:hover {
+  opacity: 0.9;
+}
+
 .color-row {
   display: flex;
   flex-wrap: wrap;
@@ -1319,6 +1516,63 @@ onBeforeUnmount(() => {
 .stage-actions .btn-primary,
 .stage-actions .btn-secondary {
   flex: 1 1 150px;
+}
+
+.result-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--card));
+  color: rgb(var(--foreground) / 0.78);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.next-btn:hover {
+  border-color: rgb(var(--primary));
+  color: rgb(var(--primary));
+}
+
+.next-btn-save {
+  border-color: rgb(var(--accent) / 0.5);
+  background: rgb(var(--accent) / 0.07);
+  color: rgb(var(--accent));
+}
+
+.next-btn-save:hover {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--accent));
+  background: rgb(var(--accent) / 0.12);
+}
+
+.next-btn-link {
+  margin-inline-start: auto;
+  border-color: rgb(var(--primary) / 0.45);
+  color: rgb(var(--primary));
+}
+
+.saved-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgb(var(--primary));
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .controls {

@@ -530,16 +530,22 @@ const legalLinkCluster = (links) => {
 const currentYear = new Date().getFullYear();
 const navKeyword = ref("");
 const recentPages = ref([]);
-const recentMenuMode = ref("closed");
+// Shown by default: the most-used tools are the strongest self-trigger this
+// site has. Visitors can still collapse / hide it (UI state is persisted).
+const recentMenuMode = ref("open");
 const recentMenuEditing = ref(false);
 const recentMenuPeek = ref(false);
 const recentMenuPosition = ref({ left: 0, top: 76 });
 const recentMenuDrag = ref(null);
 const recentPagesStorageKey = "onlitool-recent-pages";
 const pageUsageStorageKey = "onlitool-page-usage-v1";
-const recentMenuUiStorageKey = "onlitool-recent-menu-ui";
-const PAGE_USAGE_WINDOW_MS = 24 * 60 * 60 * 1000;
-const MAX_RECENT_PAGES = 5;
+// v2: reset the legacy persisted "closed" state so the frequent-tools panel is
+// visible by default (the old default hid the site's strongest self-trigger).
+const recentMenuUiStorageKey = "onlitool-recent-menu-ui-v2";
+// Keep frequently used tools discoverable across weeks, not just one day —
+// most micro-tools are used weekly/monthly, so a 24h window erased the habit loop.
+const PAGE_USAGE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+const MAX_RECENT_PAGES = 10;
 let recentMenuPeekTimer;
 let recentUsageRefreshTimer;
 let pageUsage = {};

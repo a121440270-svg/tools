@@ -285,7 +285,9 @@
     "seoDescription": "画像、フォント、テキストをブラウザ内で圧縮。JPG・PNG・WebP圧縮、TTF/OTF/WOFF2フォントのサブセット化、大文字小文字変換、EXIF/GPS削除の無料ツール — アップロード不要、アカウント不要。",
     "seoKeywords": "無料オンラインツール, 画像圧縮ツール, フォント圧縮, ttf圧縮, フォントサブセット, テキストケース変換, exif削除, 画像リサイズ, アップロード不要ツール, OnliTool",
     "seoOgDescription": "ファイルを端末内に保持するブラウザベースのツール：画像圧縮、フォントのサブセット化、テキスト変換、メタデータ削除。",
-    "seo_keywords": "オンラインツール, TTFフォント圧縮, TTFからWOFF変換, JSON CSV変換, トークン生成, ハッシュ暗号化, 開発ツール, フロントエンドツール"
+    "seo_keywords": "オンラインツール, TTFフォント圧縮, TTFからWOFF変換, JSON CSV変換, トークン生成, ハッシュ暗号化, 開発ツール, フロントエンドツール",
+    "frequentTools": "よく使うツール",
+    "localOnly": "ローカルのみに保存"
   },
   "caseTool": {
     "category": "テキストツール",
@@ -315,7 +317,23 @@
     "faq3_a": "タイトルケースはすべての単語の先頭を大文字にします。センテンスケースは各文の先頭のみ大文字にします。",
     "faq4_q": "テキストはサーバーに送信されますか？",
     "faq4_a": "いいえ。すべての変換はブラウザ内で実行され、テキストがデバイスから出ることはありません。",
-    "copyError": "コピーに失敗しました"
+    "copyError": "コピーに失敗しました",
+    "intentTitle": "大文字→小文字変換ツール",
+    "pasteConvert": "貼り付けて変換",
+    "reverse": "大文字小文字を反転",
+    "liveHint": "入力と同時に変換 — すべてブラウザ内で処理されます。",
+    "inputLabel": "入力テキスト",
+    "outputLabel": "変換後のテキスト",
+    "moreModes": "その他のモード",
+    "fewerModes": "モードを減らす",
+    "savePreset": "現在のモードを保存",
+    "tryTitleHint": "タイトルケースが欲しいですか？",
+    "tryTitle": "タイトルケースを試す",
+    "pasteUnavailable": "クリップボードを読み取れません。テキストを手動で貼り付けてください。",
+    "clipboardEmpty": "クリップボードは空です。",
+    "pasteConverted": "貼り付け・変換し、クリップボードにコピーしました。",
+    "pasteConvertedNoCopy": "変換しました。クリップボードに書き込めなかったため、手動でコピーしてください。",
+    "presetSaved": "モードを保存しました。次回このページを開くと自動で使われます。"
   },
   "search": {
     "placeholder": "検索"
@@ -508,7 +526,24 @@
       "cropButton": "画像を切り抜く",
       "loadError": "この画像を読み込めませんでした。",
       "invalidSelection": "0ピクセルより大きい範囲を選択してください。",
-      "cropError": "この画像を切り抜けませんでした。"
+      "cropError": "この画像を切り抜けませんでした。",
+      "intentTitle": "画像をオンラインでトリミング",
+      "intentDescription": "Instagram 1:1・4:5、YouTube 16:9、ストーリー 9:16、証明写真の比率にブラウザ内でトリミング。アップロードも登録も不要です。",
+      "sceneFree": "自由",
+      "sceneInstagram": "Instagram 1:1",
+      "scenePortrait": "ポートレート 4:5",
+      "sceneClassic": "クラシック 4:3",
+      "sceneYouTube": "YouTube 16:9",
+      "sceneStory": "ストーリー 9:16",
+      "sceneIdPhoto": "パスポート・証明写真",
+      "idPhoto": "証明写真",
+      "savePreset": "このトリミング設定を保存",
+      "presetSaved": "トリミング設定をこのブラウザに保存しました",
+      "useLastSettings": "前回の設定を使う",
+      "presetHint": "保存済みのトリミング設定があります",
+      "nextCompress": "結果を圧縮",
+      "nextMerge": "他の画像と結合",
+      "nextConvert": "形式を変換"
     },
     "base64": {
       "toTitle": "画像をBase64に変換",
@@ -809,7 +844,18 @@
     "seoDescription": "共有リンクまたはQRコードで、リモートユーザーにスクリプト、コマンド、設定を共有できます。QRコードを生成して別のデバイスからすばやく読み取れます。登録やインストールは不要です。",
     "seoKeywords": "一時メモ, QRコードでスクリプト共有, QRコード共有, リモートユーザーにスクリプトを送信, コマンドを共有, Bash共有, PowerShell共有, 設定共有",
     "seoLinkFeature": "スクリプト、コマンド、設定を共有するリンクを作成",
-    "seoQrFeature": "別のデバイスで読み取って共有内容を開けるQRコードを生成"
+    "seoQrFeature": "別のデバイスで読み取って共有内容を開けるQRコードを生成",
+    "serverNotice": "内容はサーバーに保存され、リンクを知っている人は誰でも閲覧できます。有効期限の設定をおすすめします。",
+    "oneClickGenerateCopy": "ワンクリックで生成してリンクをコピー",
+    "generateQr": "QR コードを生成",
+    "copyCommand": "実行可能なコマンドとしてコピー",
+    "commandCopied": "コマンドをコピーしました",
+    "fromJsonFormatter": "JSON フォーマッターから引き継ぎました",
+    "savePreset": "設定を保存",
+    "restorePreset": "設定を復元",
+    "presetSaved": "設定を保存しました",
+    "presetRestored": "設定を復元しました",
+    "noPreset": "保存された設定がありません"
   },
   "profile": {
     "accountInfo": "アカウント情報",
@@ -959,7 +1005,33 @@
     "after_label": "After",
     "saved_label": "Saved",
     "export_ready": "Ready to deploy",
-    "download_zip": "ZIPをダウンロード"
+    "download_zip": "ZIPをダウンロード",
+    "intent": {
+      "title": "目的を選ぶだけで設定を自動入力",
+      "web_title": "Webフォント：ラテン文字 + WOFF2",
+      "web_desc": "基本ラテン文字を残し、最小のWeb形式で書き出します。",
+      "chinese_title": "中国語フォント：常用漢字",
+      "chinese_desc": "簡体字プリセットで一般的な漢字をカバーしてから、さらに絞り込みます。",
+      "text_title": "自分のテキストだけを残す",
+      "text_desc": "ページで実際に使う文字を貼り付けるかアップロードします。",
+      "text_short": "あなたのテキスト",
+      "apply": "この設定を使う →"
+    },
+    "preset": {
+      "saved_hint": "前回の設定を使う",
+      "restore": "ワンクリックで復元",
+      "save_hint": "この設定を保存しますか？設定のみ（フォントは保存しません）を次回再利用できます。",
+      "save": "この設定を保存",
+      "share": "共有リンクをコピー",
+      "saved": "次回用に設定を保存しました（設定のみ、フォントデータなし）。",
+      "restored": "前回の設定を復元しました。",
+      "shared": "共有リンクをコピーしました。",
+      "text_reset": "テキストは保存されません — 文字をもう一度貼り付けてください。"
+    },
+    "insight_title": "このサブセットの内容",
+    "insight_complete": "必要な文字がすべて見つかりました",
+    "download_package": "すぐ使えるパッケージをダウンロード（{'@'}font-face 付き）",
+    "download_single": "フォントファイルのみダウンロード"
   },
   "imageTarget": {
     "formatImages": "画像",
@@ -1037,7 +1109,24 @@
     "copyTitle": "クリップボードにコピー",
     "category": "テキストツール",
     "copied": "コピーしました",
-    "seoTitle": "ハッシュテキスト生成 — MD5・SHA-1・SHA-256 オンライン"
+    "seoTitle": "ハッシュテキスト生成 — MD5・SHA-1・SHA-256 オンライン",
+    "irreversibleTitle": "ハッシュは一方向 — 元のテキストには戻せません",
+    "irreversible": "MD5・SHA-1・SHA-256 は一方向の指紋です。「ハッシュをテキストに戻す」ツールは存在せず、本ツールでも復元できません。ここでできるのは、2つのハッシュを比較して検証すること、テキストやファイルのチェックサムを生成することです。",
+    "compareAction": "2つのハッシュを比較",
+    "verifyFileAction": "ファイルをハッシュして整合性を確認",
+    "copyAll": "すべてコピー",
+    "copiedAll": "すべてのハッシュをコピーしました",
+    "compareTab": "比較",
+    "compareIntro": "期待するハッシュと取得したハッシュを貼り付けてください。ローカルで比較し、大文字小文字は区別しません。",
+    "compareALabel": "ハッシュ A（期待値）",
+    "compareBLabel": "ハッシュ B（実際の値）",
+    "comparePlaceholder": "MD5 / SHA-1 / SHA-256 ハッシュを貼り付け…",
+    "compare": "比較する",
+    "compareEmpty": "比較するには両方のハッシュを貼り付けてください。",
+    "compareMatch": "一致 — 2つのハッシュは同一です。",
+    "compareNoMatch": "不一致 — 2つのハッシュは異なります。",
+    "encodingPrivacy": "ブラウザに保存されるのはこのエンコード設定のみで、テキストやファイルは保存しません。",
+    "faqTitle": "よくある質問"
   },
   "tokenTool": {
     "category": "セキュリティ",
@@ -1111,13 +1200,30 @@
       "pasted": "クリップボードから貼り付けました",
       "pasteUnavailable": "このブラウザーでは貼り付けを利用できません",
       "nothingToDownload": "ダウンロードするJSONがありません",
-      "downloaded": "JSONファイルをダウンロードしました"
+      "downloaded": "JSONファイルをダウンロードしました",
+      "noPreset": "保存された設定がありません",
+      "presetRestored": "設定を復元しました",
+      "presetSaved": "設定を保存しました",
+      "shareCopied": "共有リンクをコピーしました"
     },
     "seoTitle": "JSONオンライン整形・検証・圧縮・ダウンロード",
     "seoDescription": "ブラウザー上でJSONを整形、検証、圧縮、コピー、貼り付け、ダウンロードできる無料オンラインツールです。",
     "seoKeywords": "JSON整形, JSON検証, JSON圧縮, JSONフォーマッター, JSONオンラインツール",
     "audience": "開発者、QAエンジニア、データアナリスト",
-    "format": "Format"
+    "format": "Format",
+    "oneClickFormatCopy": "ワンクリックで整形してコピー",
+    "pretty": "整形",
+    "minifyLabel": "圧縮",
+    "indent": "インデント",
+    "sortKeys": "キーを並べ替え",
+    "escapeUnicode": "Unicode をエスケープ",
+    "validJson": "有効な JSON",
+    "sendToNote": "一時メモに送る",
+    "savePreset": "設定を保存",
+    "restorePreset": "設定を復元",
+    "shareLink": "共有リンク",
+    "presetSaved": "設定を保存しました",
+    "lineError": "{line} 行目：{message}"
   },
   "jsonCompare": {
     "category": "JSONツール",
@@ -1258,7 +1364,20 @@
     "paintHint": "削除したい部分をなぞってください",
     "paintSuccess": "塗った部分を削除しました",
     "seoDesc": "パスポート・身分証・ビザ写真のテンプレートをオンラインで作成。サイズ、トリミング、明るさ、色を数秒で調整できます。",
-    "seoKeywords": "無料証明写真, 証明写真 オンライン, 普通の写真を証明写真に変換, パスポート写真, ビザ写真, 背景削除, 写真の背景変更"
+    "seoKeywords": "無料証明写真, 証明写真 オンライン, 普通の写真を証明写真に変換, パスポート写真, ビザ写真, 背景削除, 写真の背景変更",
+    "stepsLabel": "使い方",
+    "stepUpload": "ポートレートをアップロード",
+    "stepCutout": "背景を除去して色を選択",
+    "stepDownload": "証明写真をダウンロード",
+    "sizeGroups": {
+      "visa": "ビザ・パスポート",
+      "resume": "履歴書・就職",
+      "student": "学生証・社会保険"
+    },
+    "useLastSize": "前回のサイズを使う",
+    "savedPresetHint": "前回のサイズと背景を保存済み",
+    "needImage": "先に画像をアップロードしてください。",
+    "downloaded": "写真をダウンロードしました"
   },
   "agnesImage": {
     "title": "無料AI画像生成",
@@ -1472,7 +1591,11 @@
     "answer3": "モダンブラウザなら WOFF2 が最適。古いブラウザには WOFF。将来の編集用に必ず元ファイルを保管してください。",
     "seoTitle": "{format} をオンライン圧縮 — 無料 {format} コンプレッサー",
     "seoDescription": "未使用グリフのサブセット化で {format} ファイルをオンライン圧縮。アップロード不要、ブラウザ内で実行され、Web 用フォントサイズを削減します。",
-    "seoKeywords": "{format} 圧縮, {format} コンプレッサー, {format} ファイル縮小, オンライン {format} 圧縮, Web フォント圧縮"
+    "seoKeywords": "{format} 圧縮, {format} コンプレッサー, {format} ファイル縮小, オンライン {format} 圧縮, Web フォント圧縮",
+    "compareTitle": "同じフォント、より小さいファイル",
+    "compareNote": "ラテン書体の一例 — 削減量はフォントと残す文字によって変わります。",
+    "exampleBadge": "参考値であり保証ではありません",
+    "snippetTitle": "出力される {'@'}font-face"
   },
   "fontSubset": {
     "eyebrow": "フォントサブセッティング",
@@ -1636,7 +1759,12 @@
     "faq7Q": "結合とコラージュの違いは？",
     "faq7A": "結合は画像を端から端までつないで1枚の連続した画像にします。コラージュは重なりや装飾を含むテンプレートに配置します。このツールは、スクリーンショットや長い表に適したクリーンな結合に特化しています。",
     "faq8Q": "iPhone や Android でも使えますか？",
-    "faq8A": "はい。Safari または Chrome でこのページを開き、ギャラリーから写真を選べば端末上で結合できます。HEIC 写真は先に JPG へ変換してください。"
+    "faq8A": "はい。Safari または Chrome でこのページを開き、ギャラリーから写真を選べば端末上で結合できます。HEIC 写真は先に JPG へ変換してください。",
+    "saveLayout": "このレイアウトを保存",
+    "layoutSaved": "レイアウトをこのブラウザに保存しました",
+    "useLastLayout": "前回のレイアウトを使う",
+    "lastLayoutHint": "前回保存したレイアウト",
+    "nextCompress": "1MB に圧縮"
   },
   "wheelTool": {
     "quickStart": "例を試す：",
@@ -1749,6 +1877,23 @@
     "close": "閉じる",
     "congrats": "おめでとう！",
     "collapsePanel": "パネルを隠す",
-    "expandPanel": "パネルを表示"
+    "expandPanel": "パネルを表示",
+    "fairnessTrust": "Web Crypto 乱数 · 剰余バイアスなし · 検証可能",
+    "restoreLastWheel": "前回のルーレットを復元",
+    "wheelRestored": "前回のルーレットを復元しました",
+    "reuseAsWheel": "ルーレットとして再利用",
+    "historyReused": "ルーレットとして再利用しました",
+    "savedLocally": "このブラウザにのみ保存"
+  },
+  "fontUnicode": {
+    "title": "フォント Unicode チェッカー",
+    "description": "フォントが必要な文字・Unicode コードポイントを含むか確認します。",
+    "seoTitle": "フォント Unicode チェッカー - 文字と Unicode 対応を確認",
+    "seoDescription": "フォントの文字マッピング、Unicode 範囲、不足文字、カバレッジをブラウザ内で確認します。",
+    "seoKeywords": "フォントUnicodeチェッカー, 文字カバレッジ, 字形不足, Unicode範囲テスト",
+    "preset_hint": "このブラウザにフォント圧縮の設定が保存されています。",
+    "preset_apply": "その文字範囲を使う",
+    "copyMissing": "不足している文字をコピー",
+    "handoff": "この {count} 文字を圧縮する"
   }
 }

@@ -102,7 +102,23 @@
     "faq3_a": "Le title case met une majuscule au début de chaque mot. Le sentence case ne met une majuscule qu’au début de chaque phrase.",
     "faq4_q": "Mon texte est-il envoyé à un serveur ?",
     "faq4_a": "Non. Toutes les conversions s’exécutent localement dans votre navigateur ; votre texte ne quitte jamais votre appareil.",
-    "copyError": "Échec de la copie"
+    "copyError": "Échec de la copie",
+    "intentTitle": "Convertisseur majuscules → minuscules",
+    "pasteConvert": "Coller et convertir",
+    "reverse": "Inverser la casse",
+    "liveHint": "Conversion pendant la saisie — tout reste dans votre navigateur.",
+    "inputLabel": "Texte d'entrée",
+    "outputLabel": "Texte converti",
+    "moreModes": "Plus de modes",
+    "fewerModes": "Moins de modes",
+    "savePreset": "Enregistrer le mode actuel",
+    "tryTitleHint": "Plutôt du Title Case ?",
+    "tryTitle": "Essayer Title Case",
+    "pasteUnavailable": "Impossible de lire le presse-papiers. Collez le texte manuellement.",
+    "clipboardEmpty": "Votre presse-papiers est vide.",
+    "pasteConverted": "Collé, converti et recopié dans le presse-papiers.",
+    "pasteConvertedNoCopy": "Converti. Copiez le résultat manuellement — le presse-papiers n'a pas pu être mis à jour.",
+    "presetSaved": "Mode enregistré — il sera utilisé à votre prochaine visite."
   },
   "uppercase": {
     "desc": "Collez du texte pour le convertir automatiquement en majuscules et le copier dans le presse-papiers.",
@@ -169,7 +185,20 @@
     "paintHint": "Peignez sur la zone que vous souhaitez supprimer.",
     "paintSuccess": "Zone peinte supprimée",
     "seoDesc": "Créez en ligne des photos de passeport, d’identité et de visa. Ajustez le format, le cadrage, la luminosité et la couleur en quelques secondes.",
-    "seoKeywords": "photo d’identité en ligne, photo de passeport, photo de visa, photo d’identité gratuite, supprimer l’arrière-plan, changer le fond d’une photo"
+    "seoKeywords": "photo d’identité en ligne, photo de passeport, photo de visa, photo d’identité gratuite, supprimer l’arrière-plan, changer le fond d’une photo",
+    "stepsLabel": "Comment ça marche",
+    "stepUpload": "Importez un portrait",
+    "stepCutout": "Détourez et choisissez une couleur",
+    "stepDownload": "Téléchargez la photo d'identité",
+    "sizeGroups": {
+      "visa": "Visa et passeport",
+      "resume": "CV et emploi",
+      "student": "Carte étudiant et sécurité sociale"
+    },
+    "useLastSize": "Utiliser la dernière taille",
+    "savedPresetHint": "Dernière taille et fond enregistrés",
+    "needImage": "Importez d'abord une image.",
+    "downloaded": "Photo téléchargée"
   },
   "agnesImage": {
     "title": "Générateur d'images IA gratuit",
@@ -421,7 +450,9 @@
     "seoTitle": "OnliTool - Répertoire d’outils en ligne",
     "seoDescription": "OnliTool propose des outils en ligne pour le traitement d’images, l’IA, la compression de polices, la conversion de texte et le développement.",
     "seoKeywords": "outils en ligne, traitement d’images, outils IA, compression de polices, conversion de fichiers, outils développeur, OnliTool",
-    "seoOgDescription": "Un répertoire unique d’outils en ligne pour les images, l’IA, le texte, la conversion et le développement."
+    "seoOgDescription": "Un répertoire unique d’outils en ligne pour les images, l’IA, le texte, la conversion et le développement.",
+    "frequentTools": "Vos outils fréquents",
+    "localOnly": "Stocké localement uniquement"
   },
   "search": {
     "placeholder": "Rechercher"
@@ -535,7 +566,33 @@
     "after_label": "After",
     "saved_label": "Saved",
     "export_ready": "Ready to deploy",
-    "download_zip": "Télécharger le ZIP"
+    "download_zip": "Télécharger le ZIP",
+    "intent": {
+      "title": "Choisissez un objectif — on remplit les réglages",
+      "web_title": "Police web : latin + WOFF2",
+      "web_desc": "Conserve les glyphes latins de base et exporte le plus petit format web.",
+      "chinese_title": "Police chinoise : caractères courants",
+      "chinese_desc": "Utilisez le préréglage chinois simplifié pour couvrir les caractères Han courants avant d'affiner.",
+      "text_title": "Ne garder que mon texte",
+      "text_desc": "Collez ou importez les caractères exacts affichés par votre page.",
+      "text_short": "votre texte",
+      "apply": "Utiliser ces réglages →"
+    },
+    "preset": {
+      "saved_hint": "Utiliser vos derniers réglages",
+      "restore": "Restaurer en un clic",
+      "save_hint": "Ces réglages vous plaisent ? Enregistrez-les (jamais la police) pour les réutiliser.",
+      "save": "Enregistrer ces réglages",
+      "share": "Copier le lien de partage",
+      "saved": "Réglages enregistrés pour votre prochaine visite (réglages uniquement, aucune donnée de police).",
+      "restored": "Derniers réglages restaurés.",
+      "shared": "Lien de partage copié.",
+      "text_reset": "Le texte n’est jamais enregistré — collez à nouveau vos caractères."
+    },
+    "insight_title": "Ce que conserve ce sous-ensemble",
+    "insight_complete": "Tous les caractères demandés sont présents",
+    "download_package": "Télécharger le pack prêt à l'emploi (avec {'@'}font-face)",
+    "download_single": "Télécharger uniquement le fichier de police"
   },
   "privacy": {
     "title": "Nous respectons votre vie privée",
@@ -812,7 +869,18 @@
     "seoDescription": "Partagez des scripts, commandes et configurations avec des utilisateurs distants via un lien ou un code QR. Générez un code QR pour ouvrir rapidement le contenu depuis un autre appareil. Sans inscription ni installation.",
     "seoKeywords": "note temporaire, partager des scripts par code QR, partage par code QR, envoyer un script à distance, partager un script avec un client, partager des commandes avec un client, partager un script Bash, partager un script PowerShell, partager une configuration en ligne",
     "seoLinkFeature": "Créer un lien de partage pour des scripts, commandes et configurations",
-    "seoQrFeature": "Générer un code QR pour ouvrir le contenu partagé depuis un autre appareil"
+    "seoQrFeature": "Générer un code QR pour ouvrir le contenu partagé depuis un autre appareil",
+    "serverNotice": "Le contenu est stocké sur le serveur. Toute personne ayant le lien peut le voir. Il est recommandé de définir une expiration.",
+    "oneClickGenerateCopy": "Générer et copier le lien en un clic",
+    "generateQr": "Générer le QR code",
+    "copyCommand": "Copier comme commande exécutable",
+    "commandCopied": "Commande copiée",
+    "fromJsonFormatter": "Importé depuis le formateur JSON",
+    "savePreset": "Enregistrer la config",
+    "restorePreset": "Restaurer la config",
+    "presetSaved": "Configuration enregistrée",
+    "presetRestored": "Configuration restaurée",
+    "noPreset": "Aucune configuration enregistrée"
   },
   "profile": {
     "accountInfo": "Informations du compte",
@@ -932,7 +1000,24 @@
     "copyTitle": "Copier dans le presse-papiers",
     "category": "Outils de texte",
     "copied": "Copié",
-    "seoTitle": "Générateur de hash de texte — MD5, SHA-1, SHA-256 en ligne"
+    "seoTitle": "Générateur de hash de texte — MD5, SHA-1, SHA-256 en ligne",
+    "irreversibleTitle": "Un hash est irréversible — impossible de retrouver le texte d'origine",
+    "irreversible": "MD5, SHA-1 et SHA-256 sont des empreintes à sens unique. Aucun outil « hash vers texte » ne peut retrouver l'entrée d'origine — pas même celui-ci. Vous pouvez ici comparer deux hashes pour vérifier une valeur, ou générer des sommes de contrôle pour du texte et des fichiers.",
+    "compareAction": "Comparer deux hashes",
+    "verifyFileAction": "Hasher un fichier pour vérifier son intégrité",
+    "copyAll": "Tout copier",
+    "copiedAll": "Tous les hashes copiés",
+    "compareTab": "Comparer",
+    "compareIntro": "Collez le hash attendu et celui obtenu. La comparaison est locale et ignore la casse.",
+    "compareALabel": "Hash A (attendu)",
+    "compareBLabel": "Hash B (obtenu)",
+    "comparePlaceholder": "Collez un hash MD5 / SHA-1 / SHA-256…",
+    "compare": "Comparer",
+    "compareEmpty": "Collez les deux hashes pour les comparer.",
+    "compareMatch": "Correspondance — les deux hashes sont identiques.",
+    "compareNoMatch": "Pas de correspondance — les deux hashes diffèrent.",
+    "encodingPrivacy": "Seule cette préférence d'encodage est enregistrée — jamais votre texte ni vos fichiers.",
+    "faqTitle": "Questions fréquentes"
   },
   "tokenTool": {
     "category": "Sécurité",
@@ -1006,13 +1091,30 @@
       "pasted": "Collé depuis le presse-papiers",
       "pasteUnavailable": "Le collage n’est pas disponible dans ce navigateur",
       "nothingToDownload": "Aucun contenu JSON à télécharger",
-      "downloaded": "Fichier JSON téléchargé"
+      "downloaded": "Fichier JSON téléchargé",
+      "noPreset": "Aucune configuration enregistrée",
+      "presetRestored": "Configuration restaurée",
+      "presetSaved": "Configuration enregistrée",
+      "shareCopied": "Lien de partage copié"
     },
     "seoTitle": "Formateur JSON en ligne - Formater, valider, minifier et télécharger du JSON",
     "seoDescription": "Formateur, validateur et minificateur JSON gratuit. Formatez, validez, copiez, collez et téléchargez du JSON instantanément dans votre navigateur.",
     "seoKeywords": "formateur JSON, validateur JSON, minificateur JSON, formater JSON, embellisseur JSON, outil JSON en ligne",
     "audience": "Développeurs, ingénieurs QA et analystes de données",
-    "format": "Format"
+    "format": "Format",
+    "oneClickFormatCopy": "Formater et copier en un clic",
+    "pretty": "Indenté",
+    "minifyLabel": "Minifier",
+    "indent": "Indentation",
+    "sortKeys": "Trier les clés",
+    "escapeUnicode": "Échapper l'Unicode",
+    "validJson": "JSON valide",
+    "sendToNote": "Envoyer vers une note temporaire",
+    "savePreset": "Enregistrer la config",
+    "restorePreset": "Restaurer la config",
+    "shareLink": "Lien de partage",
+    "presetSaved": "Configuration enregistrée",
+    "lineError": "Ligne {line} : {message}"
   },
   "jsonCompare": {
     "category": "Outil JSON",
@@ -1217,7 +1319,24 @@
       "cropButton": "Recadrer l'image",
       "loadError": "Impossible de charger cette image.",
       "invalidSelection": "Sélectionnez une zone de plus de zéro pixel.",
-      "cropError": "Impossible de recadrer cette image."
+      "cropError": "Impossible de recadrer cette image.",
+      "intentTitle": "Recadrer une image en ligne",
+      "intentDescription": "Recadrez vos photos en 1:1 ou 4:5 Instagram, 16:9 YouTube, 9:16 story ou format photo d'identité, directement dans le navigateur. Sans envoi ni inscription.",
+      "sceneFree": "Libre",
+      "sceneInstagram": "Instagram 1:1",
+      "scenePortrait": "Portrait 4:5",
+      "sceneClassic": "Classique 4:3",
+      "sceneYouTube": "YouTube 16:9",
+      "sceneStory": "Story 9:16",
+      "sceneIdPhoto": "Passeport / ID",
+      "idPhoto": "Photo d'identité",
+      "savePreset": "Enregistrer ces réglages de recadrage",
+      "presetSaved": "Réglages de recadrage enregistrés dans ce navigateur",
+      "useLastSettings": "Utiliser les derniers réglages",
+      "presetHint": "Vous avez enregistré des réglages de recadrage",
+      "nextCompress": "Compresser le résultat",
+      "nextMerge": "Fusionner avec d'autres images",
+      "nextConvert": "Convertir le format"
     },
     "base64": {
       "toTitle": "Image vers Base64",
@@ -1472,7 +1591,11 @@
     "answer3": "WOFF2 est le meilleur choix par défaut pour les navigateurs modernes ; WOFF couvre les plus anciens. Conservez toujours le fichier d’origine pour les modifications futures.",
     "seoTitle": "Compresser {format} en ligne — compresseur {format} gratuit",
     "seoDescription": "Compressez vos fichiers {format} en ligne en sous-ensembleant les glyphes inutilisés. Réduisez la taille des polices Web sans téléversement — exécution locale dans le navigateur.",
-    "seoKeywords": "compresser {format}, compresseur {format}, réduire taille {format}, compresser {format} en ligne, compression police web"
+    "seoKeywords": "compresser {format}, compresseur {format}, réduire taille {format}, compresser {format} en ligne, compression police web",
+    "compareTitle": "Même police, fichier plus léger",
+    "compareNote": "Exemple pour une police latine — le gain dépend de la police et des caractères conservés.",
+    "exampleBadge": "Chiffres d'exemple, pas une garantie",
+    "snippetTitle": "Le {'@'}font-face fourni"
   },
   "fontSubset": {
     "eyebrow": "Sous-ensemble de police",
@@ -1636,7 +1759,12 @@
     "faq7Q": "Quelle différence entre fusion et collage ?",
     "faq7A": "La fusion assemble les images bord à bord en une seule image continue. Un collage les dispose dans un modèle avec chevauchements et décorations. Cet outil privilégie une fusion propre, adaptée aux captures, reçus et longs graphiques.",
     "faq8Q": "Fonctionne-t-il sur iPhone ou Android ?",
-    "faq8A": "Oui. Ouvrez cette page dans Safari ou Chrome, choisissez des photos dans la galerie et la fusion se fait sur l’appareil. Convertissez d’abord les photos HEIC en JPG."
+    "faq8A": "Oui. Ouvrez cette page dans Safari ou Chrome, choisissez des photos dans la galerie et la fusion se fait sur l’appareil. Convertissez d’abord les photos HEIC en JPG.",
+    "saveLayout": "Enregistrer cette disposition",
+    "layoutSaved": "Disposition enregistrée dans ce navigateur",
+    "useLastLayout": "Utiliser la dernière disposition",
+    "lastLayoutHint": "Dernière disposition enregistrée",
+    "nextCompress": "Compresser à 1 Mo"
   },
   "wheelTool": {
     "quickStart": "Essayer un exemple :",
@@ -1749,6 +1877,23 @@
     "close": "Fermer",
     "congrats": "Félicitations !",
     "collapsePanel": "Masquer la liste",
-    "expandPanel": "Afficher la liste"
+    "expandPanel": "Afficher la liste",
+    "fairnessTrust": "Aléatoire Web Crypto · Sans biais de modulo · Vérifiable",
+    "restoreLastWheel": "Restaurer la dernière roue",
+    "wheelRestored": "Dernière roue restaurée",
+    "reuseAsWheel": "Réutiliser comme roue",
+    "historyReused": "Réutilisé comme roue",
+    "savedLocally": "Enregistré uniquement dans ce navigateur"
+  },
+  "fontUnicode": {
+    "title": "Vérificateur Unicode de police",
+    "description": "Vérifiez si une police contient les caractères et points de code Unicode nécessaires.",
+    "seoTitle": "Vérificateur Unicode de police - Couverture des caractères",
+    "seoDescription": "Vérifiez les mappages, plages Unicode, caractères manquants et couverture localement.",
+    "seoKeywords": "vérificateur Unicode, couverture des caractères, glyphes manquants, test de plage Unicode",
+    "preset_hint": "Des réglages de compression de police sont enregistrés dans ce navigateur.",
+    "preset_apply": "Utiliser sa plage de caractères",
+    "copyMissing": "Copier les caractères manquants",
+    "handoff": "Compresser ces {count} caractères"
   }
 }

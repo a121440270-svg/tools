@@ -9,6 +9,26 @@
       <li class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-blue-800 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-200">📊 {{ t('font.trust.compare') }}</li>
       <li class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/40">⚡ {{ t('font.trust.formats') }}</li>
     </ul>
+    <!-- Intent presets: one click fills mode/preset/output, using exactly the
+         same query keys as the deep links (?mode=&preset=&output=). -->
+    <div v-if="presetsReady && savedPreset" class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3">
+      <div class="text-sm text-gray-700 dark:text-slate-200">
+        <span class="font-semibold">💾 {{ tr('font.preset.saved_hint', 'Use your last setup') }}</span>
+        <span class="ml-1 text-gray-500">{{ savedPresetSummary }}</span>
+      </div>
+      <button type="button" class="rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-white" @click="restorePreset">{{ tr('font.preset.restore', 'Restore in one click') }}</button>
+    </div>
+    <section class="mb-6">
+      <h2 class="mb-2 text-sm font-semibold text-gray-700 dark:text-slate-200">{{ tr('font.intent.title', 'Pick a goal — we fill the settings for you') }}</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <button v-for="card in intentCards" :key="card.id" type="button" class="group rounded-xl border border-gray-200 bg-white p-4 text-left transition hover:border-primary hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/60" @click="applyIntentCard(card)">
+          <span class="text-xl" aria-hidden="true">{{ card.icon }}</span>
+          <strong class="mt-1 block text-sm text-gray-900 dark:text-slate-100">{{ card.title }}</strong>
+          <span class="mt-1 block text-xs leading-5 text-gray-500 dark:text-slate-400">{{ card.desc }}</span>
+          <span class="mt-2 inline-block text-xs font-medium text-primary">{{ tr('font.intent.apply', 'Use this setup →') }}</span>
+        </button>
+      </div>
+    </section>
     <el-form :label-width="'100px'" class="mb-6">
       <el-form-item :label="t('font.upload')">
         <div class="w-full">
@@ -74,8 +94,13 @@
     <div v-if="downloadUrl" class="mt-6 space-y-4">
       <el-alert type="success" show-icon :title="t('font.success')">
         <template #default>
-          <a :href="downloadUrl" :download="downloadName" class="text-primary underline">{{ t('font.download') }}</a>
-          <span class="ml-2 text-xs text-gray-400">{{ t('font.only_glyphs') }}</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="rounded bg-primary px-3 py-2 text-sm font-semibold text-white disabled:opacity-60" :disabled="zipLoading" @click="downloadZipPackage">
+              {{ zipLoading ? '...' : tr('font.download_package', 'Download ready-to-use package (with @font-face)') }}
+            </button>
+            <a :href="downloadUrl" :download="downloadName" class="text-sm text-gray-600 underline dark:text-slate-300">{{ tr('font.download_single', 'Download font file only') }}</a>
+            <span class="text-xs text-gray-400">{{ t('font.only_glyphs') }}</span>
+          </div>
         </template>
       </el-alert>
 
@@ -102,11 +127,23 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
-        <div class="rounded border border-gray-200 p-3 dark:border-slate-700"><div class="text-xs text-gray-500">{{ t('font.glyph_count') }}</div><strong>{{ originalGlyphCount.toLocaleString() }} → {{ remainingGlyphCount.toLocaleString() }}</strong></div>
-        <div class="rounded border border-gray-200 p-3 dark:border-slate-700"><div class="text-xs text-gray-500">{{ t('font.requested_chars') }}</div><strong>{{ subsetAnalysis.requested.length }}</strong></div>
-        <div class="rounded border border-gray-200 p-3 dark:border-slate-700"><div class="text-xs text-gray-500">{{ t('font.missing_chars') }}</div><strong :class="missingCodePoints.length ? 'text-amber-600' : ''">{{ missingCodePoints.length }}</strong></div>
-        <div class="rounded border border-gray-200 p-3 dark:border-slate-700"><div class="text-xs text-gray-500">{{ t('font.coverage') }}</div><strong>{{ coveragePercent }}%</strong></div>
+      <div class="rounded-xl border border-gray-200 p-4 dark:border-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold">{{ tr('font.insight_title', 'What this subset keeps') }}</h2>
+          <span v-if="missingCodePoints.length" class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">{{ t('font.missing_chars') }}: {{ missingCodePoints.length }}</span>
+          <span v-else class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">{{ tr('font.insight_complete', 'All requested characters found') }}</span>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+          <div class="border-l-2 border-blue-600 pl-3"><div class="text-xs text-gray-500">{{ t('font.glyph_count') }}</div><strong>{{ originalGlyphCount.toLocaleString() }} → {{ remainingGlyphCount.toLocaleString() }}</strong></div>
+          <div class="border-l-2 border-green-600 pl-3"><div class="text-xs text-gray-500">{{ t('font.kept_chars') }}</div><strong>{{ subsetAnalysis.selected.length.toLocaleString() }} / {{ subsetAnalysis.requested.length.toLocaleString() }}</strong></div>
+          <div class="border-l-2 border-amber-500 pl-3"><div class="text-xs text-gray-500">{{ t('font.missing_chars') }}</div><strong :class="missingCodePoints.length ? 'text-amber-600' : ''">{{ missingCodePoints.length }}</strong></div>
+          <div class="border-l-2 border-slate-400 pl-3"><div class="text-xs text-gray-500">{{ t('font.coverage') }}</div><strong>{{ coveragePercent }}%</strong></div>
+        </div>
+        <div v-if="missingCodePoints.length" class="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+          <span>{{ t('font.missing_warning', { count: missingCodePoints.length }) }}</span>
+          <button type="button" class="rounded bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white" @click="copyMissingChars">{{ t('font.copy_missing') }}</button>
+          <NuxtLinkLocale :to="{ path: '/font-unicode-checker' }" class="underline">{{ t('font.check_missing') }}</NuxtLinkLocale>
+        </div>
       </div>
 
       <div class="rounded-xl border border-gray-200 p-4 dark:border-slate-700">
@@ -123,12 +160,21 @@
         </div>
                 <p class="mt-3 text-xs text-emerald-700 dark:text-emerald-300">{{ t('font.export_ready') }}</p>
         <div class="mt-4 flex flex-wrap gap-2">
-          <a :href="downloadUrl" :download="downloadName" class="rounded bg-primary px-3 py-2 text-sm text-white">{{ t('font.download') }}</a>
+          <button type="button" class="rounded bg-primary px-3 py-2 text-sm font-semibold text-white disabled:opacity-60" :disabled="zipLoading" @click="downloadZipPackage">{{ zipLoading ? '...' : (t('font.download_zip') || 'Download package (ZIP + CSS)') }}</button>
+          <a :href="downloadUrl" :download="downloadName" class="rounded border border-gray-300 px-3 py-2 text-sm dark:border-slate-600">{{ t('font.download') }}</a>
           <button type="button" class="rounded border border-gray-300 px-3 py-2 text-sm dark:border-slate-600" @click="copyCss">{{ t('font.copy_css') }}</button>
-          <button type="button" class="rounded border border-gray-300 px-3 py-2 text-sm dark:border-slate-600" :disabled="zipLoading" @click="downloadZipPackage">{{ zipLoading ? '...' : t('font.download_zip') }}</button>
         </div>
         <p v-if="copyCssMessage" class="mt-2 text-sm text-green-600">{{ copyCssMessage }}</p>
         <p v-if="zipError" class="mt-2 text-sm text-red-600">{{ zipError }}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-gray-300 p-4 dark:border-slate-600">
+        <p class="text-sm text-gray-600 dark:text-slate-300">{{ tr('font.preset.save_hint', 'Like this setup? Save the settings (never your font) and reuse them next visit.') }}</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="rounded bg-primary px-3 py-2 text-sm font-semibold text-white" @click="saveCurrentConfig">{{ tr('font.preset.save', 'Save this setup') }}</button>
+          <button type="button" class="rounded border border-gray-300 px-3 py-2 text-sm dark:border-slate-600" @click="shareLink">{{ tr('font.preset.share', 'Copy share link') }}</button>
+        </div>
+        <p v-if="presetMessage" class="w-full text-sm text-green-600">{{ presetMessage }}</p>
       </div>
     </div>
     <div v-if="errorMsg" class="mt-4 text-red-600">{{ t('font.error', { msg: errorMsg }) }}</div>
@@ -215,7 +261,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import {
   FONT_LANGUAGE_PRESETS,
   analyzeSubsetSelection,
@@ -233,7 +279,18 @@ import {
 
 const { t } = useI18n()
 const route = useRoute()
-const { trackStart, trackSuccess, trackError } = useToolAnalytics('font-compress')
+
+// vue-i18n returns the key itself when a message is missing, so `t(key) || fallback`
+// never actually falls back. tr() keeps these pages readable until the keys land.
+function tr(key, fallback, params) {
+  const value = params ? t(key, params) : t(key)
+  return value === key ? fallback : value
+}
+
+const { trackStart, trackSuccess, trackError, trackConfigSave, trackConfigReuse, trackOneClick, trackShare } = useToolAnalytics('font-compress')
+// Only configuration is persisted (never the font file); the composable loads
+// the saved entry on setup, so the restore banner can render on the first paint.
+const { preset: savedPreset, save: savePreset } = useLocalToolPresets('font-compress')
 const sharedFontFile = useSharedFontFile()
 const sharedSubsetText = useSharedSubsetText()
 
@@ -265,6 +322,10 @@ const zipLoading = ref(false)
 const zipError = ref('')
 const queryApplied = ref(false)
 const sampleLoading = ref(false)
+const presetMessage = ref('')
+// localStorage is only read on the client; reveal the restore banner after
+// mount so SSR output and the hydrated DOM stay identical.
+const presetsReady = ref(false)
 
 const fontInputRef = ref(null)
 const textInputRef = ref(null)
@@ -292,6 +353,52 @@ const outputTypes = [
   { value: 'woff', label: 'WOFF', recommended: false },
   { value: 'ttf', label: 'TTF', recommended: false }
 ]
+
+// Three intent cards cover the most common jobs. They only set the same
+// mode/preset/output state that the query deep links already use.
+const intentCards = computed(() => [
+  {
+    id: 'web-latin',
+    icon: '🌐',
+    title: tr('font.intent.web_title', 'Web font: Latin + WOFF2'),
+    desc: tr('font.intent.web_desc', 'Keep basic Latin glyphs and export the smallest web format.'),
+    mode: 'preset',
+    preset: 'basic-latin',
+    output: 'woff2'
+  },
+  {
+    id: 'chinese-common',
+    icon: '🈶',
+    title: tr('font.intent.chinese_title', 'Chinese font: common characters'),
+    desc: tr('font.intent.chinese_desc', 'Use the Simplified Chinese preset to cover common Han characters before trimming further.'),
+    mode: 'preset',
+    preset: 'simplified-chinese',
+    output: 'woff2'
+  },
+  {
+    id: 'input-only',
+    icon: '✂️',
+    title: tr('font.intent.text_title', 'Keep only my text'),
+    desc: tr('font.intent.text_desc', 'Paste or upload the exact characters your page renders.'),
+    mode: 'text',
+    output: 'woff2'
+  }
+])
+
+const savedPresetSummary = computed(() => {
+  const config = savedPreset.value?.config
+  if (!config) return ''
+  const parts = []
+  if (config.output) parts.push(String(config.output).toUpperCase())
+  if (config.mode === 'preset' && config.preset) {
+    parts.push(languagePresets.find(item => item.value === config.preset)?.label || String(config.preset))
+  } else if (config.mode === 'range' && config.range) {
+    parts.push(String(config.range))
+  } else if (config.mode === 'text') {
+    parts.push(tr('font.intent.text_short', 'your text'))
+  }
+  return parts.join(' · ')
+})
 
 const requestedCodePoints = computed(() => {
   rangeError.value = ''
@@ -408,6 +515,7 @@ function applyQueryPreset() {
 
 onMounted(() => {
   applyQueryPreset()
+  presetsReady.value = true
   if (sharedFontFile.value && !fontBuffer.value) loadFontFile(sharedFontFile.value)
 })
 
@@ -417,6 +525,82 @@ watch(charInput, (value) => {
 
 function applyPreset() {
   inputMode.value = 'preset'
+}
+
+function focusUploadArea() {
+  nextTick(() => {
+    const input = fontInputRef.value
+    if (!input) return
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    input.focus({ preventScroll: true })
+  })
+}
+
+function showPresetMessage(message) {
+  presetMessage.value = message
+  setTimeout(() => { if (presetMessage.value === message) presetMessage.value = '' }, 2500)
+}
+
+function applyIntentCard(card) {
+  inputMode.value = card.mode
+  if (card.preset) selectedPreset.value = card.preset
+  if (card.range) rangeInput.value = card.range
+  outputType.value = card.output
+  trackOneClick({ action: 'intent_preset', preset: card.id, output_format: card.output })
+  focusUploadArea()
+}
+
+function applyPresetConfig(config) {
+  if (!config) return
+  if (typeof config.output === 'string' && ['ttf', 'woff', 'woff2'].includes(config.output)) outputType.value = config.output
+  if (typeof config.mode === 'string' && ['text', 'range', 'preset'].includes(config.mode)) inputMode.value = config.mode
+  if (typeof config.preset === 'string' && languagePresets.some(item => item.value === config.preset)) selectedPreset.value = config.preset
+  if (typeof config.range === 'string' && config.range) rangeInput.value = config.range
+  if (typeof config.text === 'string' && config.text) charInput.value = config.text
+}
+
+// Saving is deliberately only offered after a result exists: the visitor gets
+// the payoff first, then the option to keep the configuration.
+function saveCurrentConfig() {
+  if (!downloadUrl.value) return
+  // Settings only: never persist the visitor's pasted text or the font itself.
+  savePreset({
+    output: outputType.value,
+    mode: inputMode.value,
+    preset: inputMode.value === 'preset' ? selectedPreset.value : '',
+    range: inputMode.value === 'range' ? rangeInput.value : ''
+  })
+  trackConfigSave({ output_format: outputType.value, input_mode: inputMode.value })
+  showPresetMessage(tr('font.preset.saved', 'Setup saved for your next visit (settings only, no font data).'))
+}
+
+function restorePreset() {
+  const config = savedPreset.value?.config
+  if (!config) return
+  applyPresetConfig(config)
+  trackConfigReuse({ output_format: outputType.value, input_mode: inputMode.value })
+  // Text is deliberately never saved, so a text-mode setup cannot bring the
+  // characters back — say so instead of leaving an empty textarea unexplained.
+  showPresetMessage(config.mode === 'text' && !charInput.value
+    ? tr('font.preset.text_reset', 'Text is never saved — paste your characters again.')
+    : tr('font.preset.restored', 'Last setup restored.'))
+  focusUploadArea()
+}
+
+async function shareLink() {
+  const params = new URLSearchParams()
+  params.set('output', outputType.value)
+  params.set('mode', inputMode.value)
+  if (inputMode.value === 'preset') params.set('preset', selectedPreset.value)
+  if (inputMode.value === 'range' && rangeInput.value) params.set('range', rangeInput.value)
+  if (inputMode.value === 'text' && charInput.value) params.set('text', charInput.value)
+  try {
+    await navigator.clipboard.writeText(`${window.location.origin}${route.path}?${params.toString()}`)
+    trackShare({ input_mode: inputMode.value, output_format: outputType.value })
+    showPresetMessage(tr('font.preset.shared', 'Share link copied.'))
+  } catch {
+    errorMsg.value = 'Clipboard access is unavailable in this browser.'
+  }
 }
 
 async function loadSampleFont() {
@@ -547,6 +731,7 @@ function clearAll() {
   errorMsg.value = ''
   compressedSize.value = 0
   rangeError.value = ''
+  presetMessage.value = ''
 }
 
 async function extractFont() {
