@@ -128,9 +128,10 @@
 - [x] `npm run llms` 重新生成 `public/llms.txt` / `llms-full.txt`
 - [x] `npm run build` 通过（预渲染 498 路由，与改动前一致）
 - [x] 构建产物自检（`.output/public/**/index.html`）：8 个目标页均 4 个 JSON-LD 全部可解析、FAQPage 条目无重复、正文出现「Quick answers」；`/id-photo` 六个语言 `<title>` 已各自成句
-- [ ] `npm run deploy`（Cloudflare Worker）
-- [ ] 生产验证（部署后用线上 HTML 复查上面的自检项 + canonical）
-- [ ] GSC「请求编入索引」这 7 个 URL（滚动 24h 配额，见 `gsc-indexing-requests`）
+- [x] `npm run deploy`（Cloudflare Worker，2026-12-12，上传 645 个资源）
+- [x] 生产验证（线上 HTML）：7 个页面均有 FAQPage + 可见 Quick answers + 预期 `<title>`；`/de/id-photo`、`/ar/id-photo`、`/zh/id-photo` 标题已本地化
+- [x] GSC「请求编入索引」：`/font-compress`、`/font-unicode-checker`、`/id-photo`、`/increase-image-size`、`/image-aspect-ratio` 5 条成功（`ttf-to-woff2` 早前已提交）
+- [ ] `/case-converter` 待配额释放后补交（`C:\Users\Administrator\AppData\Local\Temp\opencode\gsc-geo-urls-one.json`，滚动 24h 窗口，命中配额即停）
 - [ ] 确认 sitemap 仍被读取（`gsc-sitemap-ops`）
 - [ ] **2 周后重跑同一份 GSC 导出**，只看 4 个指标：`compress fonts for web` 位置、`case-converter` CTR、`ttf-to-woff2` 位置、新增 FAQ 查询是否出现
 
