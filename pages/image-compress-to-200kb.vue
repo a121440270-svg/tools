@@ -7,7 +7,7 @@
 
       <div class="cta-row">
         <NuxtLinkLocale :to="{ path: '/image-compress', query: { size: 200 } }" class="primary-btn">{{ $t('imageTarget.compressNow') }}</NuxtLinkLocale>
-        <NuxtLinkLocale to="/image-compress-to-500kb" class="secondary-btn">500KB</NuxtLinkLocale>
+        <NuxtLinkLocale :to="{ path: '/image-compress', query: { size: 500 } }" class="secondary-btn">500KB</NuxtLinkLocale>
       </div>
 
       <div class="info-box">

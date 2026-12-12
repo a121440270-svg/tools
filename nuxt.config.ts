@@ -2,9 +2,53 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
+// 25 pages were built on the "verb + format + target size" pattern
+// (`/compress-png-to-1mb`, `/reduce-image-size-to-250kb`, …). 16 months of GSC
+// show the whole cluster at 607 impressions / 2 clicks and positions 30–65,
+// while the phrases themselves measure 0–4 on Google Trends: they are thin
+// duplicates of `/image-compress` with a preset, and at this domain's authority
+// they can never carry the head term they were carved out of.
+//
+// Keep the five that actually collected impressions and 301 the rest onto the
+// preset they duplicate, so internal links and crawl budget point at pages that
+// can rank instead of at 20 near-identical ones.
+const FOLDED_IMAGE_SIZE_PAGES: Record<string, string> = {
+  '/compress-image-to-250kb': '/image-compress?size=250',
+  '/compress-image-to-2mb': '/image-compress?size=2000',
+  '/compress-jpg-to-50kb': '/image-compress?size=50',
+  '/compress-jpg-to-100kb': '/image-compress?size=100',
+  '/compress-jpg-to-200kb': '/image-compress?size=200',
+  '/compress-jpg-to-500kb': '/image-compress?size=500',
+  '/compress-jpg-to-2mb': '/image-compress?size=2000',
+  '/compress-jpg-to-5mb': '/image-compress?size=5000',
+  '/compress-png-to-100kb': '/image-compress?size=100',
+  '/compress-png-to-200kb': '/image-compress?size=200',
+  '/compress-png-to-500kb': '/image-compress?size=500',
+  '/compress-png-to-2mb': '/image-compress?size=2000',
+  '/compress-png-to-5mb': '/image-compress?size=5000',
+  '/image-compress-to-20kb': '/image-compress?size=20',
+  '/image-compress-to-50kb': '/image-compress?size=50',
+  '/image-compress-to-100kb': '/image-compress?size=100',
+  '/image-compress-to-500kb': '/image-compress?size=500',
+  '/image-compress-to-1mb': '/image-compress?size=1000',
+  '/reduce-image-size-to-250kb': '/image-compress?size=250',
+  '/reduce-image-size-to-5mb': '/image-compress?size=5000'
+}
+
 // Pages that only make sense for a signed-in request (admin/auth/pay) or that
 // render data from D1 at request time (blog/prompts) are NOT prerendered.
-const PRERENDER_EXCLUDE = ['/admin', '/auth', '/profile', '/pay', '/blog', '/prompts', '/uppercase']
+// The folded image-size pages are excluded too: their route rules answer 301, so
+// prerendering them would ship a static 200 and keep them in the sitemap.
+const PRERENDER_EXCLUDE = [
+  '/admin',
+  '/auth',
+  '/profile',
+  '/pay',
+  '/blog',
+  '/prompts',
+  '/uppercase',
+  ...Object.keys(FOLDED_IMAGE_SIZE_PAGES)
+]
 
 // Locales other than the default one are served under a path prefix
 // (strategy: 'prefix_except_default').
@@ -47,6 +91,18 @@ const prerenderRoutes = [
     staticRoutes.map((route) => (route === '/' ? `/${code}` : `/${code}${route}`))
   )
 ]
+
+// Non-default locales are real URLs (`/de/compress-jpg-to-100kb`), so every
+// folded page needs a redirect per locale prefix, not just on the bare path.
+const foldedImageSizeRedirects = Object.fromEntries(
+  Object.entries(FOLDED_IMAGE_SIZE_PAGES).flatMap(([from, to]) => [
+    [from, { redirect: { to, statusCode: 301 } }],
+    ...PRERENDER_LOCALES.map((code) => [
+      `/${code}${from}`,
+      { redirect: { to: `/${code}${to}`, statusCode: 301 } }
+    ])
+  ])
+)
 
 export default defineNuxtConfig({
   // Inlining every stylesheet into the SSR HTML added ~480 kB to each page,
@@ -92,6 +148,7 @@ export default defineNuxtConfig({
     ]
   },
   routeRules: {
+    ...foldedImageSizeRedirects,
     // `/uppercase` used to render a 200 page containing only a meta refresh,
     // which Google treats as a soft 404. Make it a real 301 instead.
     '/uppercase': { redirect: { to: '/case-converter', statusCode: 301 } },

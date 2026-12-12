@@ -13,32 +13,16 @@ export interface ToolContent {
   faq?: Array<{ q: string; a: string }>
 }
 
+// Only the five exact-size pages that survived the 2026-12 fold live here.
+// The other twenty (`/compress-jpg-to-100kb`, `/image-compress-to-500kb`, …)
+// are 301s onto `/image-compress?size=…`; see `FOLDED_IMAGE_SIZE_PAGES` in
+// `nuxt.config.ts` for the reasoning.
 const compressTargets: Array<{ path: string; format: 'JPG' | 'PNG' | 'Images'; size: string; verb?: 'compress' | 'reduce' }> = [
-  { path: '/compress-jpg-to-50kb', format: 'JPG', size: '50 KB' },
-  { path: '/compress-jpg-to-100kb', format: 'JPG', size: '100 KB' },
   { path: '/compress-jpg-to-150kb', format: 'JPG', size: '150 KB' },
-  { path: '/compress-jpg-to-200kb', format: 'JPG', size: '200 KB' },
-  { path: '/compress-jpg-to-500kb', format: 'JPG', size: '500 KB' },
-  { path: '/compress-jpg-to-2mb', format: 'JPG', size: '2 MB' },
-  { path: '/compress-jpg-to-5mb', format: 'JPG', size: '5 MB' },
-  { path: '/compress-png-to-100kb', format: 'PNG', size: '100 KB' },
-  { path: '/compress-png-to-200kb', format: 'PNG', size: '200 KB' },
-  { path: '/compress-png-to-500kb', format: 'PNG', size: '500 KB' },
   { path: '/compress-png-to-1mb', format: 'PNG', size: '1 MB' },
-  { path: '/compress-png-to-2mb', format: 'PNG', size: '2 MB' },
-  { path: '/compress-png-to-5mb', format: 'PNG', size: '5 MB' },
-  { path: '/image-compress-to-20kb', format: 'JPG', size: '20 KB' },
-  { path: '/image-compress-to-50kb', format: 'JPG', size: '50 KB' },
-  { path: '/image-compress-to-100kb', format: 'JPG', size: '100 KB' },
   { path: '/image-compress-to-200kb', format: 'JPG', size: '200 KB' },
-  { path: '/image-compress-to-500kb', format: 'JPG', size: '500 KB' },
-  { path: '/image-compress-to-1mb', format: 'JPG', size: '1 MB' },
-  { path: '/compress-image-to-250kb', format: 'Images', size: '250 KB' },
-  { path: '/compress-image-to-2mb', format: 'Images', size: '2 MB' },
   { path: '/compress-image-to-5mb', format: 'Images', size: '5 MB' },
-  { path: '/reduce-image-size-to-250kb', format: 'Images', size: '250 KB', verb: 'reduce' },
   { path: '/reduce-image-size-to-2mb', format: 'Images', size: '2 MB', verb: 'reduce' },
-  { path: '/reduce-image-size-to-5mb', format: 'Images', size: '5 MB', verb: 'reduce' },
 ]
 
 function compressContent(format: 'JPG' | 'PNG' | 'Images', size: string, verb: 'compress' | 'reduce' = 'compress'): ToolContent {

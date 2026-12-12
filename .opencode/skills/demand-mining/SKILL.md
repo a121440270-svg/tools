@@ -149,7 +149,7 @@ Cluster queries by intent with regexes over the query text, then for each cluste
 Structure each item as: evidence (the query + impr + pos + rel numbers) → action → page/route. Priority heuristics that worked:
 
 - **P0 — fix what already ranks**: title rewrites on pages with impressions (cheapest: change `seoTitle` i18n keys + `useToolSeo` call). A page at rank 8 with 900 impressions and 1 click is a *title* problem.
-- **P1 — constraint-intent landing pages**: the "verb + format + target size" pattern (`compress png to 1mb`, `reduce image size to 250kb`, `compress ttf to woff2`). One page per exact phrase family; each page: eyebrow + H1 with the exact phrase, CTA linking to the real tool with the constraint pre-filled via query param, FAQ (3 Q&As), cross-links between sibling constraint pages, `faqItems` schema. Template: see `pages/compress-png-to-200kb.vue`.
+- **P1 — constraint-intent landing pages** *(only after the 2026-12 retraction)*: the "verb + format + target size" pattern (`compress png to 1mb`, `reduce image size to 250kb`, `compress ttf to woff2`). **Measured outcome at this domain's authority: 25 such pages → 607 impressions / 2 clicks in 16 months, while the phrases score 0–4 on Trends.** Treat them as dead by default; build one only if all four gates in `docs/demand-mining-2026-12-12.md` pass (autocomplete rel ≥ 550, Trends ≥ 5 or GSC ≥ 20 impr, ≥4 non-brand independent sites in the top10, real capability for that intent). Template: `pages/compress-jpg-to-150kb.vue`.
 - **P1 — real tool page when the demand is a distinct job** (`ttf-to-woff2` converter ≠ font compressor) — build the actual tool, not just a landing page.
 - **P2 — weak/ambiguous demand or crowded SERPs** — note and defer.
 

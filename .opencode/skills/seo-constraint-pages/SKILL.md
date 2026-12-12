@@ -5,16 +5,30 @@ description: "Build batches of constraint-intent SEO landing pages (\"compress p
 
 # 约束意图页工厂（批量长尾页 + 全链路接线）
 
+> **2026-12 决策（先读这段）**：本站 2025-08 → 2026-12 实测，25 个
+> `compress-*-to-*` / `reduce-image-size-to-*` 约束页合计只有 **607 曝光 / 2 点击**，
+> 位置 30–65；这些短语在 Google Trends 的量级是 **0–4**。因此 20 个低曝光页已
+> 301 收敛到 `/image-compress?size=…`（`FOLDED_IMAGE_SIZE_PAGES` in `nuxt.config.ts`），
+> 只保留 5 个有曝光的。**本技能只在满足下面四条准入时使用**，否则一律降级为
+> 现有页面的 FAQ / 答案段，不新开 URL：
+>
+> 1. autocomplete `google:suggestrelevance` ≥ 550；
+> 2. Trends 均值 ≥ 5 **或** GSC 该意图已有 ≥ 20 曝光；
+> 3. SERP top10 中 ≥ 4 个是非品牌独立站；
+> 4. 工具真具备该意图的能力（不是改个标题就能「服务」的）。
+>
+> 依据：`docs/demand-mining-2026-12-12.md`。
+
 搜索需求里最大的一块是「动词 + 格式 + 目标值」（`compress png to 1mb`、`compress jpg to 50kb`）。
 每个精确短语一页，比做一个大而全的工具页更容易拿排名。
 
 ## 何时用
 
-- 需求分析产出了 P1 约束意图清单（见 `demand-mining`）
+- 需求分析产出了 P1 约束意图清单（见 `demand-mining`），**且四条准入全部通过**
 - 要给已有真工具补充长尾入口
 - 一次要上 5~20 个结构相同的页面
 
-## 页面骨架（照抄 `pages/compress-png-to-200kb.vue`）
+## 页面骨架（照抄 `pages/compress-jpg-to-150kb.vue`）
 
 1. **eyebrow**：`PNG COMPRESSION`
 2. **H1 = 精确短语**（`Compress PNG to 1 MB`），不要写「图片压缩工具」

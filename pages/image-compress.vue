@@ -169,9 +169,9 @@
       <NuxtLinkLocale to="/merge-images" class="text-primary transition hover:underline">{{ t('mergeTool.navTitle') }}</NuxtLinkLocale>
       <NuxtLinkLocale to="/image-resizer" class="text-primary transition hover:underline">{{ t('imageTools.resizer.title') }}</NuxtLinkLocale>
       <NuxtLinkLocale to="/image-converter" class="text-primary transition hover:underline">{{ t('imageTools.converter.title') }}</NuxtLinkLocale>
-      <NuxtLinkLocale to="/compress-png-to-200kb" class="text-primary transition hover:underline">PNG 200 KB</NuxtLinkLocale>
-      <NuxtLinkLocale to="/compress-jpg-to-200kb" class="text-primary transition hover:underline">JPG 200 KB</NuxtLinkLocale>
-      <NuxtLinkLocale to="/image-compress-to-100kb" class="text-primary transition hover:underline">Image 100 KB</NuxtLinkLocale>
+      <NuxtLinkLocale to="/compress-jpg-to-150kb" class="text-primary transition hover:underline">JPG 150 KB</NuxtLinkLocale>
+      <NuxtLinkLocale to="/compress-png-to-1mb" class="text-primary transition hover:underline">PNG 1 MB</NuxtLinkLocale>
+      <NuxtLinkLocale to="/compress-image-to-5mb" class="text-primary transition hover:underline">Image 5 MB</NuxtLinkLocale>
     </nav>
   </div>
 </template>
@@ -190,12 +190,12 @@ function normalizeTargetSize(value, fallback = 500) {
 }
 
 const sizePresets = [
-  { label: '20 KB', value: 20, desc: 'Small', path: '/image-compress-to-20kb' },
-  { label: '50 KB', value: 50, desc: 'Email', path: '/image-compress-to-50kb' },
-  { label: '100 KB', value: 100, desc: 'Common', path: '/image-compress-to-100kb' },
-  { label: '200 KB', value: 200, desc: 'Website', path: '/image-compress-to-200kb' },
-  { label: '500 KB', value: 500, desc: 'Large', path: '/image-compress-to-500kb' },
-  { label: '1 MB', value: 1024, desc: 'HighQuality', path: '/image-compress-to-1mb' }
+  { label: '20 KB', value: 20, desc: 'Small' },
+  { label: '50 KB', value: 50, desc: 'Email' },
+  { label: '100 KB', value: 100, desc: 'Common' },
+  { label: '200 KB', value: 200, desc: 'Website' },
+  { label: '500 KB', value: 500, desc: 'Large' },
+  { label: '1 MB', value: 1024, desc: 'HighQuality' }
 ]
 
 useToolSeo({

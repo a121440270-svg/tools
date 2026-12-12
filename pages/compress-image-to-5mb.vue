@@ -6,7 +6,7 @@
       <p class="lead">{{ $t('imageTarget.description', { format: format.value, size }) }}</p>
       <div class="cta-row">
         <NuxtLinkLocale :to="{ path: '/image-compress', query: { size: 5000 } }" class="primary-btn">{{ $t('imageTarget.compressNow', { format: format.value }) }}</NuxtLinkLocale>
-        <NuxtLinkLocale to="/compress-image-to-2mb" class="secondary-btn">2MB</NuxtLinkLocale>
+        <NuxtLinkLocale to="/reduce-image-size-to-2mb" class="secondary-btn">2MB</NuxtLinkLocale>
       </div>
       <div class="info-box">
         <h2>{{ $t('imageTarget.whyTitle', { size }) }}</h2>

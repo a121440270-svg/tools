@@ -203,7 +203,7 @@ const en = {
     {
       feature: 'Exact-size image compression',
       mole: 'General image compression and conversion.',
-      us: 'Dedicated targets: 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB.'
+      us: 'One-click presets for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB, plus any custom target.'
     },
     {
       feature: 'EXIF / GPS removal',
@@ -249,8 +249,8 @@ const en = {
   deeperIntro: 'These are the jobs people most often arrive with after searching for a ToolMole-style utility. Each link opens a dedicated tool, not a generic converter.',
   deeperLinks: [
     {
-      path: '/image-compress-to-100kb',
-      title: 'Compress an image to exactly 100 KB',
+      path: '/image-compress-to-200kb',
+      title: 'Compress an image to exactly 200 KB',
       text: 'Start from the target size instead of guessing a quality slider.'
     },
     {
@@ -281,7 +281,7 @@ const en = {
     },
     {
       q: 'Which is better for compressing an image to exactly 100 KB?',
-      a: 'OnliTool has dedicated pages and presets for common limits from 20 KB to 1 MB, so you start from the target instead of guessing. ToolMole focuses on general image compression and conversion.'
+      a: 'OnliTool puts one-click presets and a prefillable target from 20 KB to 1 MB on the compressor itself, so you start from the target instead of guessing. ToolMole focuses on general image compression and conversion.'
     },
     {
       q: 'Do these tools upload my files?',
@@ -338,7 +338,7 @@ const zh = {
     {
       feature: '精确尺寸压缩',
       mole: '提供通用图片压缩与格式转换。',
-      us: '提供 20 KB、50 KB、100 KB、200 KB、500 KB、1 MB 专用页面。'
+      us: '提供 20 KB 到 1 MB 的一键预设，也支持任意自定义目标值。'
     },
     {
       feature: 'EXIF / GPS 移除',
@@ -384,8 +384,8 @@ const zh = {
   deeperIntro: '这些是用户搜索 ToolMole 类工具时最常见的具体任务。每个链接都指向专用工具页，而不是一个泛用转换器。',
   deeperLinks: [
     {
-      path: '/image-compress-to-100kb',
-      title: '把图片精确压到 100 KB',
+      path: '/image-compress-to-200kb',
+      title: '把图片精确压到 200 KB',
       text: '从目标大小出发，而不是反复试质量滑块。'
     },
     {
@@ -416,7 +416,7 @@ const zh = {
     },
     {
       q: '要把图片压到正好 100 KB，哪个更合适？',
-      a: 'OnliTool 为 20 KB 到 1 MB 的常见限制提供了专用页面和预设，可以直接从目标值开始；ToolMole 更偏向通用图片压缩与格式转换。'
+      a: 'OnliTool 在压缩工具内提供 20 KB 到 1 MB 的一键预设和可预填的目标值，可以直接从目标值开始；ToolMole 更偏向通用图片压缩与格式转换。'
     },
     {
       q: '这些工具会上传我的文件吗？',

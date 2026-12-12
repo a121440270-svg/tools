@@ -13,18 +13,6 @@ This file contains the same long-form copy rendered under each tool page, for re
 
 ## Exact-size image compression
 
-### Compress JPG images to 100 KB
-
-https://onlitools.com/compress-jpg-to-100kb
-
-This page opens the OnliTool image compressor with a 100 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 100 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
 ### Compress JPG images to 150 KB
 
 https://onlitools.com/compress-jpg-to-150kb
@@ -34,78 +22,6 @@ This page opens the OnliTool image compressor with a 150 KB target preset for JP
 JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
 
 - Works best on photos and screenshots that are only slightly above 150 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 200 KB
-
-https://onlitools.com/compress-jpg-to-200kb
-
-This page opens the OnliTool image compressor with a 200 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 200 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 2 MB
-
-https://onlitools.com/compress-jpg-to-2mb
-
-This page opens the OnliTool image compressor with a 2 MB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 2 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 500 KB
-
-https://onlitools.com/compress-jpg-to-500kb
-
-This page opens the OnliTool image compressor with a 500 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 500 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 50 KB
-
-https://onlitools.com/compress-jpg-to-50kb
-
-This page opens the OnliTool image compressor with a 50 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 50 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 5 MB
-
-https://onlitools.com/compress-jpg-to-5mb
-
-This page opens the OnliTool image compressor with a 5 MB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 5 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress PNG images to 100 KB
-
-https://onlitools.com/compress-png-to-100kb
-
-This page opens the OnliTool image compressor with a 100 KB target preset for PNG files. This is the right page when a portal, CMS or email template rejects uploads above the stated PNG limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-PNG is lossless, so the compressor reduces colour depth and strips ancillary chunks rather than throwing away pixels. Screenshots and flat graphics usually shrink the most. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 100 KB.
 - If quality drops too far, resize the image first and compress afterwards.
 - The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
 
@@ -121,78 +37,6 @@ PNG is lossless, so the compressor reduces colour depth and strips ancillary chu
 - If quality drops too far, resize the image first and compress afterwards.
 - The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
 
-### Compress PNG images to 200 KB
-
-https://onlitools.com/compress-png-to-200kb
-
-This page opens the OnliTool image compressor with a 200 KB target preset for PNG files. This is the right page when a portal, CMS or email template rejects uploads above the stated PNG limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-PNG is lossless, so the compressor reduces colour depth and strips ancillary chunks rather than throwing away pixels. Screenshots and flat graphics usually shrink the most. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 200 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress PNG images to 2 MB
-
-https://onlitools.com/compress-png-to-2mb
-
-This page opens the OnliTool image compressor with a 2 MB target preset for PNG files. This is the right page when a portal, CMS or email template rejects uploads above the stated PNG limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-PNG is lossless, so the compressor reduces colour depth and strips ancillary chunks rather than throwing away pixels. Screenshots and flat graphics usually shrink the most. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 2 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress PNG images to 500 KB
-
-https://onlitools.com/compress-png-to-500kb
-
-This page opens the OnliTool image compressor with a 500 KB target preset for PNG files. This is the right page when a portal, CMS or email template rejects uploads above the stated PNG limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-PNG is lossless, so the compressor reduces colour depth and strips ancillary chunks rather than throwing away pixels. Screenshots and flat graphics usually shrink the most. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 500 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress PNG images to 5 MB
-
-https://onlitools.com/compress-png-to-5mb
-
-This page opens the OnliTool image compressor with a 5 MB target preset for PNG files. This is the right page when a portal, CMS or email template rejects uploads above the stated PNG limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-PNG is lossless, so the compressor reduces colour depth and strips ancillary chunks rather than throwing away pixels. Screenshots and flat graphics usually shrink the most. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 5 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 100 KB
-
-https://onlitools.com/image-compress-to-100kb
-
-This page opens the OnliTool image compressor with a 100 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 100 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 1 MB
-
-https://onlitools.com/image-compress-to-1mb
-
-This page opens the OnliTool image compressor with a 1 MB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 1 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
 ### Compress JPG images to 200 KB
 
 https://onlitools.com/image-compress-to-200kb
@@ -202,42 +46,6 @@ This page opens the OnliTool image compressor with a 200 KB target preset for JP
 JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
 
 - Works best on photos and screenshots that are only slightly above 200 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 20 KB
-
-https://onlitools.com/image-compress-to-20kb
-
-This page opens the OnliTool image compressor with a 20 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 20 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 500 KB
-
-https://onlitools.com/image-compress-to-500kb
-
-This page opens the OnliTool image compressor with a 500 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 500 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress JPG images to 50 KB
-
-https://onlitools.com/image-compress-to-50kb
-
-This page opens the OnliTool image compressor with a 50 KB target preset for JPG files. Use this page when a job application, ID portal, marketplace listing or email attachment enforces a hard size limit. Everything runs in your browser, so the picture is never uploaded to a server.
-
-JPG uses lossy compression, so the tool lowers quality in small steps until the file fits your target while keeping the image visually acceptable. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 50 KB.
 - If quality drops too far, resize the image first and compress afterwards.
 - The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
 
@@ -988,30 +796,6 @@ We aim for clear, testable advice. When an article includes recommendations, it 
 - Comparisons and workflow explanations.
 - Updates when tools or best practices change.
 
-### Compress images to 250 KB
-
-https://onlitools.com/compress-image-to-250kb
-
-This page opens the OnliTool image compressor with a 250 KB target preset for any image format. Use this page when a form, portal or attachment enforces a hard size limit on any image format you upload. Everything runs in your browser, so the picture is never uploaded to a server.
-
-Each file stays in its original format: PNG images are reduced losslessly through colour quantisation, while JPG and WebP photos use stepped quality reduction until they fit the target. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 250 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Compress images to 2 MB
-
-https://onlitools.com/compress-image-to-2mb
-
-This page opens the OnliTool image compressor with a 2 MB target preset for any image format. Use this page when a form, portal or attachment enforces a hard size limit on any image format you upload. Everything runs in your browser, so the picture is never uploaded to a server.
-
-Each file stays in its original format: PNG images are reduced losslessly through colour quantisation, while JPG and WebP photos use stepped quality reduction until they fit the target. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 2 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
 ### Compress images to 5 MB
 
 https://onlitools.com/compress-image-to-5mb
@@ -1085,18 +869,6 @@ The privacy policy describes what information may be collected, how cookies and 
 - Clear disclosure for cookies, analytics, and advertising.
 - Contact options for privacy questions and data requests.
 
-### Reduce image size to 250 KB
-
-https://onlitools.com/reduce-image-size-to-250kb
-
-This page opens the OnliTool image compressor with a 250 KB target preset for any image format. Use this page when a form, portal or attachment enforces a hard size limit on any image format you upload. Everything runs in your browser, so the picture is never uploaded to a server.
-
-Each file stays in its original format: PNG images are reduced losslessly through colour quantisation, while JPG and WebP photos use stepped quality reduction until they fit the target. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 250 KB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
 ### Reduce image size to 2 MB
 
 https://onlitools.com/reduce-image-size-to-2mb
@@ -1106,18 +878,6 @@ This page opens the OnliTool image compressor with a 2 MB target preset for any 
 Each file stays in its original format: PNG images are reduced losslessly through colour quantisation, while JPG and WebP photos use stepped quality reduction until they fit the target. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
 
 - Works best on photos and screenshots that are only slightly above 2 MB.
-- If quality drops too far, resize the image first and compress afterwards.
-- The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
-
-### Reduce image size to 5 MB
-
-https://onlitools.com/reduce-image-size-to-5mb
-
-This page opens the OnliTool image compressor with a 5 MB target preset for any image format. Use this page when a form, portal or attachment enforces a hard size limit on any image format you upload. Everything runs in your browser, so the picture is never uploaded to a server.
-
-Each file stays in its original format: PNG images are reduced losslessly through colour quantisation, while JPG and WebP photos use stepped quality reduction until they fit the target. After compression the tool shows the original and final size so you can confirm the file really fits the limit before downloading it.
-
-- Works best on photos and screenshots that are only slightly above 5 MB.
 - If quality drops too far, resize the image first and compress afterwards.
 - The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
 
