@@ -373,6 +373,18 @@ This is a one-click privacy step for photos taken on a phone. If you only need t
 
 ## Font tools
 
+### Compress WOFF2 files by removing unused glyphs
+
+https://onlitools.com/compress-woff2
+
+A WOFF2 file is already Brotli-compressed, so the only way to make it meaningfully smaller is to remove glyphs it does not need. This page opens the OnliTool font compressor with a WOFF2 output preset: paste your page text, keep just those characters, and export a leaner WOFF2.
+
+Everything happens locally in the browser. Licensed fonts never leave your machine, and the tool reports the original size, the subset size and the remaining glyph count before download.
+
+- Icon fonts shrink the most — a 40-glyph subset can be 95% smaller than the full set.
+- Do not merge subsets of the same family; rebuild from the original instead.
+- Keep the original file: a subset cannot restore the glyphs it dropped.
+
 ### Shrink web fonts without breaking glyphs
 
 https://onlitools.com/font-compress
@@ -455,6 +467,20 @@ Paste the text your site renders, pick a language preset, or enter explicit Unic
 - Test the subset on real pages — missing glyphs fall back to system fonts.
 - Re-run the subset whenever copy changes; add new characters, not the whole alphabet.
 
+Questions and answers:
+
+**What does a font subsetter do?**
+
+It rebuilds the font file with only the characters you list. A 5 MB CJK font that ships a few hundred glyphs usually drops under 100 KB, because the outlines you keep are copied unchanged and everything else is discarded.
+
+**Which characters should I include in a subset?**
+
+Every character the page can render: headings, body copy, numbers, currency signs, punctuation and any accented letters. Choose a language preset (Latin, Cyrillic, Arabic, CJK) instead of guessing, then check the reported coverage before downloading.
+
+**Does subsetting change how the font looks?**
+
+No. Subsetting rewrites the glyph table, not the outlines, so the characters you keep render exactly as before. Only characters left out of the subset fall back to the system font.
+
 ### Check which characters a font supports
 
 https://onlitools.com/font-unicode-checker
@@ -498,6 +524,64 @@ It is a quick pre-flight check for fonts downloaded from marketplaces, converted
 - A file can look fine in one browser and fail in another.
 - Re-export broken fonts from the original source when possible.
 - Combine validation with a glyph coverage check.
+
+### Convert TTF, OTF and WOFF fonts to WOFF2
+
+https://onlitools.com/ttf-to-woff2
+
+WOFF2 is the format every modern browser downloads first: it wraps the same glyph data in Brotli compression and typically lands 30–50% smaller than an equivalent WOFF file. This converter rebuilds TrueType, OpenType and WOFF fonts as WOFF2, or unpacks WOFF2 back into a standard TTF for desktop use.
+
+Conversion runs entirely in your browser through WebAssembly. The font is never uploaded, which matters for licensed and in-house typefaces. The tool reports the original and converted size so you can see the exact saving.
+
+- Serve WOFF2 with a WOFF fallback only if you support pre-2016 browsers.
+- Convert first, then subset — subsetting a WOFF2 file directly is also supported.
+- Keep the original TTF: it is the editable master for future revisions.
+
+Questions and answers:
+
+**What is the difference between TTF and WOFF2?**
+
+TTF is a desktop font format with uncompressed tables. WOFF2 wraps the same glyph outlines in Brotli compression and a packing transform, so browsers download an identical typeface in roughly half the bytes. Every browser since 2016 requests WOFF2 first.
+
+**Does converting TTF to WOFF2 lose quality?**
+
+No. The conversion is lossless: outlines, metrics and hinting are preserved and only the byte encoding changes, so the text renders identically. The only visible difference is a smaller download and faster first paint.
+
+**Should I convert TTF to WOFF2 or subset the font first?**
+
+They stack, and the order barely matters. Converting gives the format saving; subsetting removes unused glyphs. The font compressor does both in one pass — subset to the page text and export WOFF2 directly — which is the fastest route to the smallest file.
+
+**How much smaller is a WOFF2 file than the original TTF?**
+
+Expect roughly 30–50% from WOFF2 alone, depending on the font. A Latin TTF of 180 KB typically converts to 90–110 KB, and subsetting it to a page’s characters first can push the result under 30 KB.
+
+### Unpack a WOFF2 webfont back into TTF
+
+https://onlitools.com/woff2-to-ttf
+
+WOFF2 is a delivery format: it exists so browsers can download a typeface faster. If you pulled a .woff2 off a site and need to install it, open it in Figma or Word, or keep editing it in a font editor, you need the TrueType file underneath — this page rebuilds it.
+
+The conversion runs locally through the same WebAssembly pipeline as the TTF to WOFF2 converter. The tool reports the original and rebuilt size, so you can see how much of the saved bytes were compression alone.
+
+Two limits are worth knowing. A variable font is rebuilt at its default instance, so its weight and width axes flatten; and OpenType substitution tables are not carried over, so a font that depends on ligature features may render differently in a desktop app. Keep the original file if either matters.
+
+- Keep the .woff2 if you also serve the site — it is still the format browsers should download.
+- The rebuilt TTF is larger than the WOFF2: that is compression being removed, not damage.
+- Open the result in the app you need it for before you rely on it.
+
+Questions and answers:
+
+**How do I convert a WOFF2 file to TTF?**
+
+Upload the .woff2 file, keep TTF as the output format and click Convert. The font is decompressed in your browser and rebuilt as a standard TrueType file you can install or open in a font editor.
+
+**Is converting WOFF2 to TTF lossless?**
+
+Outlines, metrics and hinting come back unchanged, because WOFF2 is Brotli-compressed TrueType rather than a different drawing. OpenType layout features and variable axes are the exception — keep the original file if the font depends on them.
+
+**Why is the TTF bigger than the WOFF2?**
+
+WOFF2 stores the same glyph data compressed, typically 30–50% smaller than WOFF. Removing that compression makes the file larger again while the shapes stay identical.
 
 ## Random decision and wheel tools
 
@@ -820,18 +904,6 @@ Paste the text your pages render, choose WOFF as the output, and download a trim
 - Subset both formats from the same original font so they cover the same glyphs.
 - Audit your audience before shipping WOFF at all — it is rarely needed today.
 
-### Compress WOFF2 files by removing unused glyphs
-
-https://onlitools.com/compress-woff2
-
-A WOFF2 file is already Brotli-compressed, so the only way to make it meaningfully smaller is to remove glyphs it does not need. This page opens the OnliTool font compressor with a WOFF2 output preset: paste your page text, keep just those characters, and export a leaner WOFF2.
-
-Everything happens locally in the browser. Licensed fonts never leave your machine, and the tool reports the original size, the subset size and the remaining glyph count before download.
-
-- Icon fonts shrink the most — a 40-glyph subset can be 95% smaller than the full set.
-- Do not merge subsets of the same family; rebuild from the original instead.
-- Keep the original file: a subset cannot restore the glyphs it dropped.
-
 ### Contact OnliTool
 
 https://onlitools.com/contact
@@ -904,33 +976,3 @@ Processing runs locally in your browser. You can choose delimiters, ignore case,
 - Deduplicate by line, comma, whitespace, semicolon, or common symbols.
 - Optional case-insensitive matching and empty-line removal.
 - Local browser processing for quick text cleanup.
-
-### Convert TTF, OTF and WOFF fonts to WOFF2
-
-https://onlitools.com/ttf-to-woff2
-
-WOFF2 is the format every modern browser downloads first: it wraps the same glyph data in Brotli compression and typically lands 30–50% smaller than an equivalent WOFF file. This converter rebuilds TrueType, OpenType and WOFF fonts as WOFF2, or unpacks WOFF2 back into a standard TTF for desktop use.
-
-Conversion runs entirely in your browser through WebAssembly. The font is never uploaded, which matters for licensed and in-house typefaces. The tool reports the original and converted size so you can see the exact saving.
-
-- Serve WOFF2 with a WOFF fallback only if you support pre-2016 browsers.
-- Convert first, then subset — subsetting a WOFF2 file directly is also supported.
-- Keep the original TTF: it is the editable master for future revisions.
-
-Questions and answers:
-
-**What is the difference between TTF and WOFF2?**
-
-TTF is a desktop font format with uncompressed tables. WOFF2 wraps the same glyph outlines in Brotli compression and a packing transform, so browsers download an identical typeface in roughly half the bytes. Every browser since 2016 requests WOFF2 first.
-
-**Does converting TTF to WOFF2 lose quality?**
-
-No. The conversion is lossless: outlines, metrics and hinting are preserved and only the byte encoding changes, so the text renders identically. The only visible difference is a smaller download and faster first paint.
-
-**Should I convert TTF to WOFF2 or subset the font first?**
-
-They stack, and the order barely matters. Converting gives the format saving; subsetting removes unused glyphs. The font compressor does both in one pass — subset to the page text and export WOFF2 directly — which is the fastest route to the smallest file.
-
-**How much smaller is a WOFF2 file than the original TTF?**
-
-Expect roughly 30–50% from WOFF2 alone, depending on the font. A Latin TTF of 180 KB typically converts to 90–110 KB, and subsetting it to a page’s characters first can push the result under 30 KB.

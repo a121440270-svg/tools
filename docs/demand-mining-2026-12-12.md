@@ -233,8 +233,8 @@
 | `compress fonts for web` 位置 | 30 | ≤22 | ≤15 |
 | `font compressor` 位置 | 5.5 | 保持 ≤6 | ≤4 |
 | `/woff2-to-ttf` 新页曝光 | 0 | 出现曝光 | ≥50 |
-| `/variable-font-converter` 新页曝光 | 0 | 出现曝光 | ≥30 |
-| 约束页合并后（5 页）曝光 | 401 | ≥480 | ≥650 |
+| 变量字体 / OTF 转换 | — | 引擎升级（保留 fvar/GSUB）后再评估，见 §9.2 |
+| `/font-subsetter` 位置 | 28.7 | — | ≤20 || 约束页合并后（5 页）曝光 | 401 | ≥480 | ≥650 |
 | 站点整体 CTR | 1.4% | ≥2% | ≥2.5% |
 
 判据：**不再看「加了多少页」，只看「每个簇有没有出现位置 ≤15 的页面」**。没有位置 ≤15 的簇，就该停手换方向。
@@ -250,3 +250,62 @@
 | `trends-2026-12-12.json` | 10 组 × 5 词，US 12 个月时序 |
 | `serp-2026-12-12.json` / `serp2` / `serp3` | 25 个真实 SERP 的 top10 标题与域名 |
 | 站点：`C:\Users\Administrator\AppData\Local\Temp\opencode\` | 以上均为临时目录，可重跑 |
+
+---
+
+## 9. 执行记录（2026-12-12 当天落地）
+
+### 9.1 P0-1 已上线：20 个约束页 301 收敛
+
+| 项 | 结果 |
+|---|---|
+| 全量文件数 | **25 个**（不是估算的 19 个；GSC 页面报告只显示有曝光的 19 个） |
+| 保留 | 5 个有曝光：`compress-jpg-to-150kb`(61)、`compress-png-to-1mb`(37)、`compress-image-to-5mb`(228)、`image-compress-to-200kb`(35)、`reduce-image-size-to-2mb`(40) = 401 / 607 曝光 |
+| 301 | 其余 **20 个**（含 6 个 16 个月零曝光）→ `/image-compress?size=…`，六个语言前缀各自一条规则，共 120 条 |
+| 实现 | `nuxt.config.ts` 的 `FOLDED_IMAGE_SIZE_PAGES` 单一映射 + `PRERENDER_EXCLUDE` 同源展开，生成 `foldedImageSizeRedirects` |
+| 内链清理 | 5 个保留页的兄弟按钮改指向存活页或 `?size=` 预填；`/image-compress` 预设网格去掉 6 条 path、related 导航换成 3 个存活页；ToolMole 对比页 2 处链接与「每个尺寸都有专用页」的说法一并改掉 |
+| 生产验证 | `/compress-jpg-to-100kb` → `301 /image-compress?size=100`；`/de/…`、`/zh/…` 同样 301 到带前缀目标；5 个保留页 200；`__sitemap__/en.xml` 312 条且不含任何收敛页 |
+
+### 9.2 P0-2 修正：变量字体页**不做**（有实测证据）
+
+原计划做 `/variable-font-converter`。实测本站转换引擎（`fonteditor-core`）对可变字体
+（Inter Variable，输入含 `fvar gvar avar HVAR MVAR STAT`）写回 TTF 后，表只剩
+`GPOS OS/2 cmap gasp glyf head hhea hmtx loca maxp name post prep`：
+
+- `fvar / gvar / avar / STAT` 全部丢失 → 输出是**默认实例的静态字体**；
+- `GSUB / GDEF` 也丢失 → 连字等 OpenType 替换特性不保留（`GPOS` 保留）。
+
+也就是说，承诺「保留变体轴」会是一句假话，违反准入第 4 条。**改为**：
+
+1. `/woff2-to-ttf` 已上线（真能力：同一引擎反解压），FAQ 里把「可变字体被压平、
+   OpenType 替换表不保留」写明；
+2. `/font-subsetter` 增加 3 条 FAQ（它原本只有长文、没有 FAQ/schema）；
+3. 变量字体 / OpenType 保真作为 **P2 引擎升级**：换 `harfbuzzjs` 子集/转换管线
+   （保留 `fvar/gvar/GSUB`），再把 `/variable-font-converter` 捡回来。
+
+### 9.3 准入规则修订：Trends 绝对值不可跨组比较
+
+Trends 的 0–100 是**组内归一化**结果，跨组直接比会得出错误结论。修正第 2 条：
+
+> Trends 均值 ≥ 5 **或** 在同一组里 ≥ 我们已排进 top-10 的某个词的 30% **或** GSC 该意图已有 ≥ 20 曝光。
+
+依据：单独一组测 `woff2 to ttf | ttf to woff2 | woff2 converter | font converter | font compressor`，
+得 `font converter 66`、`font compressor 5`、`woff2 to ttf 2`、`ttf to woff2 2`。
+`woff2 to ttf` 绝对值只有 2（低于旧阈值 5），但它在我们已验证能排到第 5 名的
+`font compressor` 的 40% 左右，且 autocomplete rel=750、SERP 前 10 里 8 个是
+cloudconvert / fontsource / routenote / everythingfonts / fontdance / fontconverter.io /
+freefileconvert / transjt.ai 这类可竞争的站，并非品牌垄断。
+
+### 9.4 顺带测量的两个「看似更大」的机会
+
+| 关键词 | 组内量 | SERP 形态 | 结论 |
+|---|---|---|---|
+| `font converter` | 66（本组最大） | lingojam、textfancy、picsart 等**花体字生成器**占了 4 席 | 意图混杂（用户要 fancy text），我们的真转换工具不服务它 → 不做 |
+| `otf to ttf` / `ttf to otf` | 未测（同族） | cloudconvert/convertio/routenote/everythingfonts/convertsimple 等 | 可打，但 `fonteditor-core` **不做 CFF→glyf 轮廓转换**，OTF→TTF 会失真 → 需引擎升级后再做（并入 P2） |
+
+### 9.5 引擎保真度：单独记一条债
+
+现在 `/ttf-to-woff2` 与 `/woff2-to-ttf` 的文案只说「轮廓/度量/hinting 不变」，这是准确的，
+但用户最容易踩的是「连字没了、可变字体变静态」。已写进 `/woff2-to-ttf` 的长文与 FAQ。
+**下一步（P2）**：换用保留全部表（除显式子集外）的管线，届时再对外强调「保真」。
+

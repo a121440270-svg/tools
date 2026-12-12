@@ -70,7 +70,7 @@ const GROUPS = [
   },
   {
     title: 'Font tools',
-    match: (path) => path.startsWith('/font-')
+    match: (path) => path.startsWith('/font-') || /woff2/.test(path)
   },
   {
     title: 'Random decision and wheel tools',

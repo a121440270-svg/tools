@@ -205,6 +205,47 @@ const toolContent: Record<string, ToolContent> = {
       'Test the subset on real pages — missing glyphs fall back to system fonts.',
       'Re-run the subset whenever copy changes; add new characters, not the whole alphabet.',
     ],
+    faq: [
+      {
+        q: 'What does a font subsetter do?',
+        a: 'It rebuilds the font file with only the characters you list. A 5 MB CJK font that ships a few hundred glyphs usually drops under 100 KB, because the outlines you keep are copied unchanged and everything else is discarded.',
+      },
+      {
+        q: 'Which characters should I include in a subset?',
+        a: 'Every character the page can render: headings, body copy, numbers, currency signs, punctuation and any accented letters. Choose a language preset (Latin, Cyrillic, Arabic, CJK) instead of guessing, then check the reported coverage before downloading.',
+      },
+      {
+        q: 'Does subsetting change how the font looks?',
+        a: 'No. Subsetting rewrites the glyph table, not the outlines, so the characters you keep render exactly as before. Only characters left out of the subset fall back to the system font.',
+      },
+    ],
+  },
+  '/woff2-to-ttf': {
+    heading: 'Unpack a WOFF2 webfont back into TTF',
+    paragraphs: [
+      'WOFF2 is a delivery format: it exists so browsers can download a typeface faster. If you pulled a .woff2 off a site and need to install it, open it in Figma or Word, or keep editing it in a font editor, you need the TrueType file underneath — this page rebuilds it.',
+      'The conversion runs locally through the same WebAssembly pipeline as the TTF to WOFF2 converter. The tool reports the original and rebuilt size, so you can see how much of the saved bytes were compression alone.',
+      'Two limits are worth knowing. A variable font is rebuilt at its default instance, so its weight and width axes flatten; and OpenType substitution tables are not carried over, so a font that depends on ligature features may render differently in a desktop app. Keep the original file if either matters.',
+    ],
+    bullets: [
+      'Keep the .woff2 if you also serve the site — it is still the format browsers should download.',
+      'The rebuilt TTF is larger than the WOFF2: that is compression being removed, not damage.',
+      'Open the result in the app you need it for before you rely on it.',
+    ],
+    faq: [
+      {
+        q: 'How do I convert a WOFF2 file to TTF?',
+        a: 'Upload the .woff2 file, keep TTF as the output format and click Convert. The font is decompressed in your browser and rebuilt as a standard TrueType file you can install or open in a font editor.',
+      },
+      {
+        q: 'Is converting WOFF2 to TTF lossless?',
+        a: 'Outlines, metrics and hinting come back unchanged, because WOFF2 is Brotli-compressed TrueType rather than a different drawing. OpenType layout features and variable axes are the exception — keep the original file if the font depends on them.',
+      },
+      {
+        q: 'Why is the TTF bigger than the WOFF2?',
+        a: 'WOFF2 stores the same glyph data compressed, typically 30–50% smaller than WOFF. Removing that compression makes the file larger again while the shapes stay identical.',
+      },
+    ],
   },
   '/compress-woff2': {
     heading: 'Compress WOFF2 files by removing unused glyphs',
