@@ -75,6 +75,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { FONT_LANGUAGE_PRESETS, getCodePointsInRanges, getFontFormat, parseFontBuffer, useSharedFontFile, useSharedSubsetText } from '~/composables/useFontTools'
+import { getToolFaq } from '~/data/tool-content'
 
 const { t } = useI18n()
 const { trackSuccess, trackHandoff, trackConfigReuse } = useToolAnalytics('font-unicode-checker')
@@ -152,7 +153,8 @@ const fontCompressPresetAvailable = computed(() => {
 useToolSeo({
   title: computed(() => tr('fontUnicode.seoTitle', 'Font Unicode Checker - Check Character & Unicode Support')),
   description: computed(() => tr('fontUnicode.seoDescription', 'Check font character mappings, Unicode ranges, missing characters, and character coverage locally in your browser.')),
-  keywords: computed(() => tr('fontUnicode.seoKeywords', 'font Unicode checker, character coverage, missing glyph checker, Unicode range font test'))
+  keywords: computed(() => tr('fontUnicode.seoKeywords', 'font Unicode checker, character coverage, missing glyph checker, Unicode range font test')),
+  faqItems: () => getToolFaq('/font-unicode-checker')
 })
 
 // Track a successful check once the visitor pauses on a non-empty selection.

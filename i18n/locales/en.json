@@ -144,7 +144,8 @@
     }
   },
   "idPhoto": {
-    "title": "ID Photo Generator",
+    "title": "ID Photo Maker",
+    "seoTitle": "ID Photo Maker — Free Passport, Visa & ID Photo Online",
     "subtitle": "Upload a portrait, then adjust the background, size and crop in one click.",
     "uploadText": "Click or drag an image here",
     "uploadHint": "Supports JPG, PNG, WEBP images",
@@ -184,7 +185,7 @@
     "removePaintedArea": "Remove painted area",
     "paintHint": "Paint over the area you want to remove",
     "paintSuccess": "Painted area removed",
-    "seoDesc": "Create passport, ID, and visa photo templates online. Adjust size, crop, brightness, and color in seconds.",
+    "seoDesc": "Make free passport, visa and ID photos online: crop to 1-inch, 2-inch, 35×45 mm or 2×2 in, replace the background, then download. Runs in your browser.",
     "seoKeywords": "free ID photo, online ID photo, convert everyday photo to ID photo, passport photo, visa photo, background removal, change photo background",
     "stepsLabel": "How it works",
     "stepUpload": "Upload a portrait",

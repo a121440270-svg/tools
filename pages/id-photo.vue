@@ -191,6 +191,7 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import { removeBackground } from '@imgly/background-removal'
+import { getToolFaq } from '~/data/tool-content'
 import { useLocalToolPresets, formatSavedAt } from '~/composables/useLocalToolPresets'
 import { useToolAnalytics } from '~/composables/useToolAnalytics'
 const { t } = useI18n()
@@ -220,12 +221,13 @@ const steps = computed(() => [
 ])
 
 useToolSeo({
-  title: () => `${t('idPhoto.title')} — ${t('idPhoto.seoDesc').split('.')[0]}`,
+  title: () => tOr('idPhoto.seoTitle', `${t('idPhoto.title')} — Free Passport, Visa & ID Photo Online`),
   description: () => t('idPhoto.seoDesc'),
   keywords: () => t('idPhoto.seoKeywords'),
   applicationCategory: 'PhotographyApplication',
   schemaProperties: { operatingSystem: 'Web' },
-  featureList: () => t('idPhoto.seoKeywords').split(',').map(item => item.trim()).filter(Boolean)
+  featureList: () => t('idPhoto.seoKeywords').split(',').map(item => item.trim()).filter(Boolean),
+  faqItems: () => getToolFaq('/id-photo')
 })
 
 const fileInput = ref(null)

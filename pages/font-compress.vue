@@ -262,6 +262,7 @@
 
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { getToolFaq } from '~/data/tool-content'
 import {
   FONT_LANGUAGE_PRESETS,
   analyzeSubsetSelection,
@@ -339,10 +340,13 @@ useToolSeo({
   description: pageDescription,
   keywords: pageKeywords,
   featureList: computed(() => pageKeywords.value.split(',').map(item => item.trim()).filter(Boolean)),
-  faqItems: computed(() => [1, 2, 3, 4].map((index) => ({
-    q: t(`font.section.faq_${index}_q`),
-    a: t(`font.section.faq_${index}_a`)
-  }))),
+  faqItems: computed(() => [
+    ...[1, 2, 3, 4].map((index) => ({
+      q: t(`font.section.faq_${index}_q`),
+      a: t(`font.section.faq_${index}_a`)
+    })),
+    ...getToolFaq('/font-compress')
+  ]),
   dateModified: '2026-11-10',
   schemaProperties: { category: 'Font Tools' }
 })

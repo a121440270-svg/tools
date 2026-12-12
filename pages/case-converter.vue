@@ -134,6 +134,7 @@
 
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
+import { getToolFaq } from '~/data/tool-content'
 
 const { t, te } = useI18n()
 const route = useRoute()
@@ -144,10 +145,13 @@ const { load, save } = useLocalToolPresets('case-converter')
 // exists before falling back. New copy ships in English until keys are added.
 const tr = (key, fallback) => (te(key) ? t(key) : fallback)
 
-const faqItems = computed(() => [1, 2, 3, 4].map((n) => ({
-  q: t(`caseTool.faq${n}_q`),
-  a: t(`caseTool.faq${n}_a`)
-})))
+const faqItems = computed(() => [
+  ...[1, 2, 3, 4].map((n) => ({
+    q: t(`caseTool.faq${n}_q`),
+    a: t(`caseTool.faq${n}_a`)
+  })),
+  ...getToolFaq('/case-converter')
+])
 
 useToolSeo({
   title: computed(() => t('caseTool.title') || 'Text Case Converter'),

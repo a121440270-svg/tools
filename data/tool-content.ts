@@ -5,6 +5,12 @@ export interface ToolContent {
   heading: string
   paragraphs: string[]
   bullets?: string[]
+  /**
+   * Direct question → answer pairs for generative-engine (GEO) queries.
+   * Rendered under the long-form copy and reused as FAQPage schema, so the
+   * answer AI assistants quote is the same sentence a visitor can read.
+   */
+  faq?: Array<{ q: string; a: string }>
 }
 
 const compressTargets: Array<{ path: string; format: 'JPG' | 'PNG' | 'Images'; size: string; verb?: 'compress' | 'reduce' }> = [
@@ -78,12 +84,31 @@ const toolContent: Record<string, ToolContent> = {
     heading: 'Convert text between upper, lower, title and sentence case',
     paragraphs: [
       'The case converter rewrites text without touching its meaning. Paste a paragraph, headline, list of tags or variable names and switch between UPPERCASE, lowercase, Title Case, Sentence case and camel/Pascal/snake/kebab styles.',
+      'To change uppercase to lowercase, paste the text and press the lowercase button: every capital letter is converted in place and the result is ready to copy in one click. Conversion runs as you type and happens in the browser, so long documents and code snippets never leave your machine.',
       'It is handy for cleaning imported data, normalising CSV columns, fixing shouting headlines and preparing identifiers for code. Processing is instant and happens in the browser.',
     ],
     bullets: [
       'Title Case ignores short articles and prepositions for cleaner headlines.',
       'camelCase, PascalCase, snake_case and kebab-case help when renaming fields.',
       'Line breaks are preserved so lists stay lists.',
+    ],
+    faq: [
+      {
+        q: 'How do I convert uppercase to lowercase?',
+        a: 'Paste the text into the input box and click lowercase. Every capital letter is converted, including accented characters, and one click copies the result back to the clipboard. There is no upload step and no character limit.',
+      },
+      {
+        q: 'How can I change ALL CAPS text back to normal case in bulk?',
+        a: 'Paste the whole block — a column, a document or a list of tags — and choose lowercase or Sentence case. Line breaks and punctuation are preserved, so paragraphs keep their structure, and long inputs are converted instantly because the work happens locally.',
+      },
+      {
+        q: 'Does the case converter handle accented and non-Latin characters?',
+        a: 'Yes. Upper and lower mappings follow Unicode, so ä, ñ, ç, Greek and Cyrillic letters switch correctly. Scripts without letter case, such as Chinese, Japanese and Arabic, pass through unchanged instead of being corrupted.',
+      },
+      {
+        q: 'Is the case converter free and private?',
+        a: 'Yes. It is free, needs no account and runs entirely in your browser, so the text is never uploaded or stored. That makes it safe for unpublished copy, client data and credentials you need to normalise.',
+      },
     ],
   },
   '/date-format': {
@@ -126,12 +151,33 @@ const toolContent: Record<string, ToolContent> = {
     heading: 'Shrink web fonts without breaking glyphs',
     paragraphs: [
       'The font compressor subsets TTF, OTF and WOFF files so only the characters you actually use are shipped. A full CJK font can weigh several megabytes; a subset containing a few hundred glyphs often lands in the low tens of kilobytes.',
+      'Compressing fonts for the web means dropping every glyph the page never renders and then serving the result as WOFF2. In practice a 300 KB TTF usually lands under 60 KB — a 90%+ reduction — while the characters on the page look exactly the same, because subsetting rewrites the glyph table instead of the outlines.',
       'Paste your text or choose a language preset, then download a smaller WOFF or WOFF2 file. The tool reports the glyph count and size saving so you can verify the result before adding it to a site.',
     ],
     bullets: [
       'Include Latin letters, digits and punctuation if the page mixes languages.',
       'Keep the original font file for future edits — subsets cannot regain glyphs.',
       'WOFF2 is the best default for modern browsers.',
+      'Subsetting is lossless: outlines are untouched, only unused glyphs are removed.',
+      'WOFF2 is typically 30–50% smaller than WOFF for the same character set.',
+    ],
+    faq: [
+      {
+        q: 'How do I compress fonts for the web?',
+        a: 'Upload the TTF, OTF or WOFF file, paste the exact text your site renders (or pick a language preset), then export WOFF2. The tool removes every unreferenced glyph and compresses the rest with Brotli, which usually takes a 300 KB font below 60 KB.',
+      },
+      {
+        q: 'How can I reduce a font file size without losing quality?',
+        a: 'Use subsetting, not re-compression: it removes unused glyphs and leaves the outlines of the characters you keep untouched, so nothing is re-drawn. Export the subset as WOFF2 and the browser renders exactly the same shapes from a much smaller download.',
+      },
+      {
+        q: 'Is WOFF2 smaller than TTF or WOFF?',
+        a: 'Yes. WOFF2 applies Brotli compression plus a glyph transform, so the same character set is typically 30–50% smaller than WOFF and about half the size of the original TTF. Subsetting first usually saves far more than the format switch alone.',
+      },
+      {
+        q: 'Will compressing a font break accented characters or CJK text?',
+        a: 'Only if those characters are left out of the subset. Add every character the page can display — punctuation, currency signs, accented letters or a full CJK preset — and check the reported coverage. The tool lists missing code points before you download.',
+      },
     ],
   },
   '/ttf-to-woff2': {
@@ -144,6 +190,24 @@ const toolContent: Record<string, ToolContent> = {
       'Serve WOFF2 with a WOFF fallback only if you support pre-2016 browsers.',
       'Convert first, then subset — subsetting a WOFF2 file directly is also supported.',
       'Keep the original TTF: it is the editable master for future revisions.',
+    ],
+    faq: [
+      {
+        q: 'What is the difference between TTF and WOFF2?',
+        a: 'TTF is a desktop font format with uncompressed tables. WOFF2 wraps the same glyph outlines in Brotli compression and a packing transform, so browsers download an identical typeface in roughly half the bytes. Every browser since 2016 requests WOFF2 first.',
+      },
+      {
+        q: 'Does converting TTF to WOFF2 lose quality?',
+        a: 'No. The conversion is lossless: outlines, metrics and hinting are preserved and only the byte encoding changes, so the text renders identically. The only visible difference is a smaller download and faster first paint.',
+      },
+      {
+        q: 'Should I convert TTF to WOFF2 or subset the font first?',
+        a: 'They stack, and the order barely matters. Converting gives the format saving; subsetting removes unused glyphs. The font compressor does both in one pass — subset to the page text and export WOFF2 directly — which is the fastest route to the smallest file.',
+      },
+      {
+        q: 'How much smaller is a WOFF2 file than the original TTF?',
+        a: 'Expect roughly 30–50% from WOFF2 alone, depending on the font. A Latin TTF of 180 KB typically converts to 90–110 KB, and subsetting it to a page’s characters first can push the result under 30 KB.',
+      },
     ],
   },
   '/font-subsetter': {
@@ -222,12 +286,31 @@ const toolContent: Record<string, ToolContent> = {
     heading: 'Check which characters a font supports',
     paragraphs: [
       'The Unicode checker verifies whether a font contains the glyphs needed for a piece of text or a language preset. Paste your copy and the tool lists missing characters instead of letting them fall back to a different font mid-sentence.',
+      'To check whether a font supports a specific symbol — a section sign (§), dagger (†), arrow or currency mark — paste those characters and each one is reported as supported or missing with its Unicode code point. For a language, load a preset: the checker tests the whole range, so you can confirm whether a typeface really covers Japanese kana and kanji, Cyrillic or Arabic before shipping it.',
       'It is especially useful for multilingual sites, where a Latin font may silently lack accented letters, currency signs or CJK characters. The check runs locally on the file you select.',
     ],
     bullets: [
       'Test real copy, including punctuation and symbols.',
       'Missing glyphs often show up as boxes or fallback fonts.',
       'Use the result to decide which characters to include in a subset.',
+    ],
+    faq: [
+      {
+        q: 'How can I check whether a font supports a specific symbol?',
+        a: 'Paste the symbols, for example §, †, € or →, into the checker and load the font. Each character is marked supported or missing alongside its code point, so you know immediately whether the glyph exists or would fall back to another font.',
+      },
+      {
+        q: 'How do I check whether a typeface supports Japanese characters?',
+        a: 'Select the Japanese preset, which tests hiragana, katakana and the common kanji range, then load the font. Coverage is reported as a percentage with a list of missing characters; a Latin-only font typically scores near zero for kana.',
+      },
+      {
+        q: 'Why do missing glyphs show up as boxes in my browser?',
+        a: 'When a font has no glyph for a code point the browser substitutes another font or draws a .notdef box. The text is still correct, the rendering is not. Detecting this before shipping prevents broken symbols in headings, prices or footnotes.',
+      },
+      {
+        q: 'What is the difference between a missing glyph and a missing Unicode range?',
+        a: 'A missing glyph means the code point has no outline in the font. A missing range means the font never declared coverage for that script. Both fail the same way on screen, but the fix differs: add the characters to your subset, or choose a font that covers the script.',
+      },
     ],
   },
   '/font-validator': {
@@ -290,17 +373,54 @@ const toolContent: Record<string, ToolContent> = {
       'Export at the resolution the application asks for.',
       'The tool does not guarantee acceptance by any government agency.',
     ],
+    faq: [
+      {
+        q: 'How do I make an ID photo for free?',
+        a: 'Upload a portrait taken against a plain wall, remove the background, pick the size your application requires and adjust the crop so the head fills the frame, then download. No account or payment is needed; the photo is processed in your browser.',
+      },
+      {
+        q: 'What size is a passport photo?',
+        a: 'US passports use 2×2 inches (51×51 mm) with the head between 1 and 1⅜ inches tall. Most of Europe and the UK use 35×45 mm, while India commonly asks for 51×51 mm. Choose the preset that matches the authority and confirm its published rules.',
+      },
+      {
+        q: 'Can I use a phone photo for an ID picture?',
+        a: 'Usually yes, provided the light is even, the background is plain and the face is straight on. Avoid shadows, filters and heavy compression. The tool can replace the background and crop to size, but it cannot fix motion blur or a turned head.',
+      },
+      {
+        q: 'Is my photo uploaded to a server?',
+        a: 'No. Cropping, background removal and colour adjustments run locally in your browser, so the image is never uploaded. That matters for identity documents, which should not be sent to an unknown server.',
+      },
+    ],
   },
   '/image-aspect-ratio': {
     heading: 'Calculate and change image aspect ratios',
     paragraphs: [
       'Enter the original and target dimensions to see whether cropping or padding is needed, or resize an image to a common ratio such as 16:9, 4:3, 1:1 or 9:16. The tool shows the exact pixel sizes required to avoid distortion.',
+      'To change the aspect ratio of an image, pick a preset or type a custom ratio, then choose whether to crop the edges or fit the whole picture. The output dimensions are recalculated from the ratio before export, so nothing is stretched by accident.',
       'Aspect ratio mistakes are a common reason thumbnails look stretched on social platforms. Working out the numbers first saves a second export.',
     ],
     bullets: [
       'Crop when the subject can lose edges; pad when it cannot.',
       'Social platforms often crop again, so leave safe margins.',
       'Keep the largest reasonable source for future reuse.',
+    ],
+    faq: [
+      {
+        q: 'How do I change the aspect ratio of an image?',
+        a: 'Choose a preset such as 16:9, 4:3, 1:1 or 9:16, or enter a custom ratio, then decide whether to crop the edges or fit the whole picture. The tool recalculates width and height from the ratio so the export keeps its proportions.',
+      },
+      {
+        q: 'What is the difference between aspect ratio and resolution?',
+        a: 'Aspect ratio is the width-to-height relationship, such as 16:9; resolution is the absolute pixel count, such as 1920×1080. Two images can share a ratio at different resolutions. Change the ratio to fit a frame, and the resolution to control sharpness and file size.',
+      },
+      {
+        q: 'Does changing the aspect ratio stretch or crop the image?',
+        a: 'You choose. Crop trims edges to fill the new frame, fit adds background padding to keep the whole picture, and stretch is available but visibly distorts. Cropping is the usual choice for thumbnails, stories and video covers.',
+      },
+      {
+        q: 'What aspect ratio is 1920×1080?',
+        a: '1920×1080 is 16:9, the standard for YouTube, monitors and widescreen video. 1080×1920 is 9:16 for stories and Reels, 1080×1080 is 1:1 for feed posts, and 1080×1350 is 4:5, which fills more of a mobile feed.',
+      },
     ],
   },
   '/image-color-picker': {
@@ -425,15 +545,34 @@ const toolContent: Record<string, ToolContent> = {
     ],
   },
   '/increase-image-size': {
-    heading: 'Upscale an image to larger dimensions',
+    heading: 'Increase an image file size to a KB or MB target',
     paragraphs: [
-      'Increase the pixel dimensions of an image for a marketplace, print template or retina layout. The tool resamples the picture and lets you compare the result, but it cannot invent detail that was never captured.',
-      'For modest enlargements, a good resampling filter is enough. For very large jumps, start from the highest-resolution original you have rather than upscaling a compressed copy.',
+      'This tool raises the file size of an image; it does not change its pixel dimensions. The picture is re-encoded at maximum quality and then padded until it reaches the KB or MB target you set — the fix for a portal that rejects a photo as “too small”.',
+      'Many visa, exam, insurance and job forms define a minimum size as well as a maximum, for example 20–50 KB. A photo exported at 8 KB fails the lower bound even though it opens fine. Raising the file size satisfies that check while the image keeps its original width, height and visible content.',
+      'If the goal is a larger-looking picture rather than a bigger file, resize the dimensions with the image resizer instead. Padding adds bytes, not detail.',
     ],
     bullets: [
-      'Upscaling cannot restore lost sharpness.',
-      'Avoid repeated upscale/downscale cycles.',
-      'Check the final size against the portal requirement.',
+      'Your target is treated as a minimum: the output never falls below the KB or MB you enter.',
+      'Pixel dimensions stay identical — use the image resizer to enlarge the picture itself.',
+      'A few strict validators inspect the image structure; if an upload is still refused, re-encode the file as JPG.',
+    ],
+    faq: [
+      {
+        q: 'How do I increase the size of an image in KB?',
+        a: 'Upload the photo, set the target size in KB or MB and run the tool. It re-encodes at high quality, pads the file until it meets the minimum and gives you a new file to download. The pixel dimensions stay exactly the same.',
+      },
+      {
+        q: 'Does increasing the file size improve image quality?',
+        a: 'No. Padding adds bytes without adding detail, so the picture looks the same. If you need a sharper or larger image, resize it upward from the highest-resolution original: upscaling cannot recover detail that was never captured.',
+      },
+      {
+        q: 'Why does a portal say my photo is too small?',
+        a: 'Many government, exam and insurance forms set a minimum as well as a maximum file size, such as 20–50 KB. A photo saved at 8 KB fails the lower bound even though it previews correctly. Raise it to the stated minimum before uploading.',
+      },
+      {
+        q: 'What is the difference between file size and image dimensions?',
+        a: 'File size is measured in KB or MB and describes how many bytes the file occupies; dimensions are the pixel width and height. Compression lowers file size, resizing changes dimensions. This page changes file size only.',
+      },
     ],
   },
   '/merge-images': {
@@ -805,3 +944,11 @@ for (const target of compressTargets) {
 }
 
 export default toolContent
+
+/**
+ * FAQ entries for a page, shaped for `useToolSeo({ faqItems })`.
+ * Returns an empty array when the page has no GEO copy yet.
+ */
+export function getToolFaq(path: string): Array<{ q: string; a: string }> {
+  return toolContent[path]?.faq ?? []
+}

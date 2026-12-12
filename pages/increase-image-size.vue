@@ -165,6 +165,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
 import JSZip from 'jszip'
+import { getToolFaq } from '~/data/tool-content'
 const { t } = useI18n()
 
 const fileInput = ref(null)
@@ -212,7 +213,8 @@ const sizePresets = [
 useToolSeo({
   title: () => t('imageTools.increase.seoTitle'),
   description: () => t('imageTools.increase.seoDescription'),
-  keywords: () => t('imageTools.increase.seoKeywords')
+  keywords: () => t('imageTools.increase.seoKeywords'),
+  faqItems: () => getToolFaq('/increase-image-size')
 })
 
 function formatBytes(bytes) {

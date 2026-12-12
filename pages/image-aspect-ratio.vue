@@ -209,6 +209,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import JSZip from 'jszip'
+import { getToolFaq } from '~/data/tool-content'
 const { t } = useI18n()
 
 const fileInput = ref(null)
@@ -299,7 +300,8 @@ const currentRatio = computed(() => {
 useToolSeo({
   title: () => t('imageTools.aspect.seoTitle'),
   description: () => t('imageTools.aspect.seoDescription'),
-  keywords: () => t('imageTools.aspect.seoKeywords')
+  keywords: () => t('imageTools.aspect.seoKeywords'),
+  faqItems: () => getToolFaq('/image-aspect-ratio')
 })
 
 function getAspectRatioValue() {

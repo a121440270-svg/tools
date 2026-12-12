@@ -145,6 +145,7 @@
   },
   "idPhoto": {
     "title": "Générateur de photos d’identité",
+    "seoTitle": "Générateur de photos d’identité — Passeport, visa et photo ID gratuits",
     "subtitle": "Téléchargez un portrait puis ajustez l'arrière-plan, la taille et le cadrage en un clic.",
     "uploadText": "Cliquez ici ou faites glisser une image",
     "uploadHint": "Prend en charge les images JPG, PNG et WEBP",

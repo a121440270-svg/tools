@@ -177,6 +177,12 @@ for (const group of grouped) {
     if (content.bullets?.length) {
       full.push(...content.bullets.map((bullet) => `- ${bullet}`), '')
     }
+    if (content.faq?.length) {
+      full.push('Questions and answers:', '')
+      for (const item of content.faq) {
+        full.push(`**${item.q}**`, '', item.a, '')
+      }
+    }
   }
 }
 

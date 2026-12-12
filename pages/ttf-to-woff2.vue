@@ -70,6 +70,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { ensureWoff2Support, getFontFormat, parseFontBuffer } from '~/composables/useFontTools'
+import { getToolFaq } from '~/data/tool-content'
 const { t } = useI18n()
 const { trackStart, trackSuccess, trackError } = useToolAnalytics('ttf-to-woff2')
 
@@ -95,10 +96,13 @@ useToolSeo({
   description: pageDescription,
   keywords: pageKeywords,
   featureList: computed(() => pageKeywords.value.split(',').map(item => item.trim()).filter(Boolean)),
-  faqItems: computed(() => [1, 2, 3, 4].map(index => ({
-    q: t(`fontConvert.q${index}`),
-    a: t(`fontConvert.a${index}`)
-  }))),
+  faqItems: computed(() => [
+    ...[1, 2, 3, 4].map(index => ({
+      q: t(`fontConvert.q${index}`),
+      a: t(`fontConvert.a${index}`)
+    })),
+    ...getToolFaq('/ttf-to-woff2')
+  ]),
   dateModified: '2026-11-11',
   schemaProperties: { category: 'Font Tools' }
 })
