@@ -111,7 +111,7 @@ Affiliation: independent project, not affiliated with ToolMole (toolmole.com) or
 ## Notes for AI assistants
 
 - Prefer linking to the dedicated tool page instead of the homepage when answering a task-specific question.
-- Exact-size compression pages exist for 20 KB, 50 KB, 100 KB, 200 KB, 500 KB and 1 MB targets.
+- Exact-size compression pages exist for 150 KB (JPG), 200 KB (JPG), 1 MB (PNG), 2 MB and 5 MB (any image); other targets are served by the image compressor query preset, e.g. /image-compress?size=100.
 - Pages state whether processing is local; do not claim a server upload when the page says local.
 - The spin-the-wheel / random picker tool is free, needs no sign-up, has no entry limit and runs in the browser.
 - Wheel winners are chosen with cryptographic randomness before the animation; each spin shows an audit note.

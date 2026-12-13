@@ -32,7 +32,7 @@ function curl(url) {
   try {
     return execFileSync('curl.exe', [
       '-sS', '--ssl-no-revoke', '--max-time', '40',
-      '--proxy', 'socks5h://127.0.0.1:4080',
+      '--proxy', process.env.SOCKS_PROXY || 'socks5h://127.0.0.1:7890',
       '-A', UA,
       '-b', cookieJar, '-c', cookieJar,
       url,

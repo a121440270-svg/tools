@@ -64,6 +64,7 @@ Response `json[1]` = suggestions; `json[4]["google:suggestrelevance"]` = paralle
 - Run via `curl.exe -sS --max-time 12 --proxy socks5h://127.0.0.1:4080 <url>` with 3 retries per seed (proxy handshake fails intermittently; `schannel` errors are transient).
 - Alternative that avoids the proxy entirely: `fetch('/complete/search?...')` **inside the google.com CDP tab** (same-origin). Slower but more reliable.
 - Seed list = derive from step 1's query clusters, not imagination: top head terms per cluster + verb variants ("compress X", "reduce X", "X to Y", "convert X"). ~50 seeds is enough.
+- **但只从 GSC 取种子会有结构性盲区**：GSC 只能证明「已经参赛的词打输了」，发现不了「从没上架的品类」。要补一轮 **capability-first 种子**——按工具品类枚举（PDF、音视频、AI、条码/二维码、OCR、日期/单位计算、调色板、meme、简历/发票、社交尺寸……）再回 GSC 验证空位（`pdf` / `date calculator` / `qr` / `ocr` / `meme` 在 16 个月 1000 条查询里全是 0 行，就是空位证据）。详见 `docs/demand-mining-new-spaces-2026-12-13.md`。
 - Sleep ~350ms between requests; save `{ seed: [{s, rel}] }` to `autocomplete.json`.
 
 Reading the results: `rel ≥ 550` = real demand Google's own ranking acknowledges; `rel ≥ 1000` = strong. Position in list matters too (top-3 suggestions of a seed are the head queries).
@@ -91,6 +92,18 @@ node scripts/trends.mjs groups.json out.json US "today 12-m"
 - 429 很常见：指数退避（8s × 尝试次数），单次 8 次重试基本能过；组间 sleep 4s
 - 解读：组内最高点=100，算 avg / 近 12 周 / 前后半段 delta；`today 5-y` 看长期方向（如 `passport photo maker` 5 年 10→23 上升，`photo collage maker` 61→54 缓降）
 - 长尾短语在 Trends 里显示 0-2 不代表没量，但**意味着不值得为它单独做产品线**，只能当附属页
+
+**锚点比值法（跨组比较唯一正确的做法）**：每组都被归一化到自己的峰值，所以 `avg=8` 和另一个组的 `avg=60` 不能直接比。做法是**每组塞一个已知锚点词**（本站用 `compress image`），只比「候选 ÷ 锚点」：
+
+```
+1×    = 和 compress image 同一个量级   → 可以开页
+≥5×   = 头词级                        → 值得做完整工具
+<1×   = 附属页/不值得立项
+```
+
+校验方法：再跑一组只放 5 个胜出词，看它们在同尺下的比值是否与各自独立组算出的比值一致（实测偏差 <5% 即可信）。
+
+> **⚠ relevance 高 + 量级小 的实例**（2026-12）：`favicon generator` rel=1251 → 0.125×；`barcode generator` rel=1250 → 5×；`contrast checker` rel=602 → 0.38×；`date calculator` rel=601 → **18×**。rel 只能判断措辞是否自然，排序优先级必须靠比值。
 
 #### Keyword Planner（量级：月均搜索量 / 竞争度 / 出价）
 
