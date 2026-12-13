@@ -102,6 +102,16 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 这五个词在各自独立组里算出的比值（1.71 / 1.05 / 1.00 / 0.95 / 0.48）与同组结果偏差 < 5%，
 说明「锚点比值」是稳的，可以直接横向排名。
 
+### 3.3b 深挖长尾（26 字母扩展，看子意图）
+
+对 10 个胜出词各跑 26 次字母扩展（`stem + " a"…" z"`），拿到的不是更多词，而是**子意图结构**：
+
+| 头词 | 有效子意图（去掉品牌词/地域噪声后） | 对页面设计的含义 |
+|---|---|---|
+| `date calculator` | ① between two dates / between 2 dates / from date to date / time between dates ② count days / how many days / number of days ③ add or subtract days ④ in months ⑤ **excluding weekends and holidays** ⑥ pregnancy / legal / uscis | 一页三 tab（差 / 加减 / 工作日），工作日排除是明确的差异化需求；`pregnancy`/`uscis` 是另一个受众，别混进主页面 |
+| `image to text` | ① ocr / converter / extractor / reader ② word（导出 docx）③ bulk / no limit ④ japanese / korean（语言包）⑤ **prompt / description / llm / models / art**（多模态大模型意图，不是 OCR） | 头词被 AI 生图/描述意图污染，落地页必须用 `OCR`、`copy text` 明确锚定文字提取；语言包（日/韩）是加分项不是主卖点 |
+| `color palette generator` | ① from photo / from image ② hex codes / rgb / hex ③ based on one color ④ **no ai** ⑤ interior design ⑥ from name | 「from image」是最匹配我们能力的子意图（也正好是 GSC 那 61 曝光的来源）；`no ai` 说明有一批人反感 AI 生成色板 |
+
 ### 3.4 GSC 空位证明（16 个月，1000 条查询）
 
 | 簇 | 匹配查询数 | 曝光 | 点击 |
@@ -179,7 +189,9 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 - 本地处理声明：日期只在本机运算，不上传（这是真的）。
 - FAQ（4 条）：含不含起始日、闰年、时区/DST、工作日怎么算。
 - 子页（长尾，P1）：`/days-between-dates`、`/add-days-to-date`、`/business-days-calculator`、
-  `/age-calculator`（补全里 `age calculator` 属同一族）。
+  `/age-calculator`。长尾结构见 §3.3b：`between two dates` 与 `count days` 是同一意图的两种说法，
+  优先做「工作日排除周末/节假日」这一条（补全里明确出现 `excluding weekends and holidays`，
+  且现有竞品多数只算自然日）。
 - 与 `date-format` 互链：`date-format` 管时间戳/格式化，`date-calculator` 管日期运算——两个不同意图，
   避免自相残杀。
 
@@ -197,7 +209,8 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 
 - 路由：`/image-to-text`，六语言；H1 `Image to Text: Local OCR That Never Uploads Your Image`。
 - 输出：可复制文本 + `.txt` 下载 + 逐行/段落切换 + 识别语言选择。
-- 文案硬约束：只声称实测过的语言与准确率区间；不写「100% 准确」。
+- 文案硬约束：只声称实测过的语言与准确率区间；不写「100% 准确」；标题/首屏必须出现 `OCR`
+  与 `copy text`，因为 `image to text` 这个头词被多模态大模型意图污染（§3.3b）。
 
 ### 6.3 P1 落地点
 
@@ -225,7 +238,8 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
    这句话现在是错的，且是直接喂给 AI 助手的句子，优先级高。
 2. 代理端口已从 `4080` 变为 `7890`（clash.meta-windows-386）；`trends.mjs` 已改为
    `process.env.SOCKS_PROXY || 'socks5h://127.0.0.1:7890'`，`autocomplete-*.mjs` 同步。
-3. 上一轮遗留：`/case-converter` 与 `/woff2-to-ttf` 的 GSC 索引请求仍等配额。
+3. 上一轮遗留的 GSC 索引请求本轮已处理：`/case-converter` 重新提交并确认（`requested:true, confirmed:true`），
+   `/woff2-to-ttf` 返回 `requested:false, confirmed:true`（已被 Google 收录，无需再提）。当日配额未触顶。
 
 ---
 
