@@ -1328,6 +1328,7 @@ const categories = ref([
       { name: "home.tools.jsonFormatter.name", path: "/json-formatter", icon: markRaw(FontIcon) },
       { name: "jsonCompare.title", path: "/json-compare", icon: markRaw(FontIcon) },
       { name: "home.tools.dateFormat.name", path: "/date-format", icon: markRaw(DateIcon) },
+      { name: "dateCalc.nav", path: "/date-calculator", icon: markRaw(DateIcon) },
     ],
   },
   {
@@ -1338,6 +1339,7 @@ const categories = ref([
       { name: "menu.webp", path: "/png-to-webp", icon: markRaw(WebpIcon) },
       { name: "imageTools.converter.title", path: "/image-converter", icon: markRaw(WebpIcon) },
       { name: "imageTools.heic.title", path: "/heic-to-jpg", icon: markRaw(WebpIcon) },
+      { name: "ocr.nav", path: "/image-to-text", icon: markRaw(WebpIcon) },
       { name: "imageTools.resizer.title", path: "/image-resizer", icon: markRaw(WebpIcon) },
       { name: "imageTools.cropper.title", path: "/image-cropper", icon: markRaw(WebpIcon) },
       { name: "mergeTool.navTitle", path: "/merge-images", icon: markRaw(WebpIcon) },

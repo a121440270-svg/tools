@@ -492,6 +492,12 @@ const toolGroups = computed(() => [
         icon: ImageIcon
       },
       {
+        name: t('ocr.nav'),
+        path: '/image-to-text',
+        description: t('ocr.lead'),
+        icon: ImageIcon
+      },
+      {
         name: t('imageTools.resizer.title'),
         path: '/image-resizer',
         description: t('imageTools.resizer.description'),
@@ -658,6 +664,12 @@ const toolGroups = computed(() => [
         name: t('home.tools.dateFormat.name'),
         path: '/date-format',
         description: t('home.tools.dateFormat.description'),
+        icon: CalendarIcon
+      },
+      {
+        name: t('dateCalc.nav'),
+        path: '/date-calculator',
+        description: t('dateCalc.lead'),
         icon: CalendarIcon
       }
     ]

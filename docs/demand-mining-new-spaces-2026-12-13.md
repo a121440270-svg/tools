@@ -160,7 +160,7 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 | 簇 | 量级 | SERP | 能力现状 | 成本 | 决策 |
 |---|---:|---|---|---|---|
 | date calculator | 18.0× | PASS 6 | `date-format` 已存在，纯日期运算 | 极低 | **P0** |
-| image to text（本地 OCR） | 10.5–12.5× | **PASS 9** | 站点是图片工具站，天然贴合；需 tesseract.js | 中 | **P0**（先做能力探针） |
+| image to text（本地 OCR） | 10.5–12.5× | **PASS 9** | 站点是图片工具站，天然贴合；tesseract.js 探针已通过（§6.2） | 中 | **P0**（已上线） |
 | barcode generator | 5.0× | PASS 6 | 纯 canvas 绘制，JsBarcode ~50 KB | 低 | **P1** |
 | color palette from image | 1.25×（长尾 61 曝光） | PASS 6 | `/image-color-picker` 已有取色内核 | 极低 | **P1** |
 | image → pdf 长尾 | 1.0–4.3× | 头词 FAIL，长尾未验 | `heic2any` + 图片解码已有，需 pdf-lib | 低 | **P1**（只做 heic/png/webp→pdf） |
@@ -200,17 +200,39 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 **为什么值得**：量级 10.5–12.5×，SERP 零大品牌，且 9 个竞品全部上传图片。
 我们若真做到本地，唯一的差异点是可验证的，不是营销话术。
 
-**先决条件（能力闸门）**：需要一次探针，证明
-1. tesseract.js 在 Node/浏览器同版本下对英文印刷体识别准确率可接受；
-2. 中英混排不乱码；
-3. 首屏体积可控（引擎 + `eng` 语言包懒加载，模型文件自托管到 `public/ocr/`，不走第三方 CDN）。
+**能力闸门（已通过，2026-12-13 实测）**：tesseract.js `6.0.1`，引擎 + 语言包自托管在
+`public/ocr/`，探针脚本与样本留在 `C:\Users\Administrator\AppData\Local\Temp\opencode\ocr-probe\`。
 
-探针不通过就不上——不做「假装能 OCR」的页面（同 `/variable-font-converter` 的教训）。
+| 样本 | 版面 | eng | eng+chi_sim |
+|---|---|---|---|
+| 干净英文账单截图（1000px 宽） | psm 3 自动 | 89.2% | 89.2% |
+| 同一张 | **psm 11 稀疏** | **98.7%** | **98.7%** |
+| 中英混排 | psm 3 | 71.4%（英文模型读不了中文，预期） | **98.9%** |
+| 表格（数字 + 金额） | psm 11 | 95.2% | 95.2% |
+| 旋转 + 提亮的手机翻拍 JPEG | psm 11 | 95.5% | 95.5% |
 
-- 路由：`/image-to-text`，六语言；H1 `Image to Text: Local OCR That Never Uploads Your Image`。
-- 输出：可复制文本 + `.txt` 下载 + 逐行/段落切换 + 识别语言选择。
-- 文案硬约束：只声称实测过的语言与准确率区间；不写「100% 准确」；标题/首屏必须出现 `OCR`
-  与 `copy text`，因为 `image to text` 这个头词被多模态大模型意图污染（§3.3b）。
+字级准确率 = 去空白后 Levenshtein（与人工校对真值比）。浏览器内（自托管 wasm，非 Node）
+复测三张：97.8% / 98.2% / 98.9%，引擎置信度 93–95，`createWorker` 968 ms，
+单张识别 0.85–1.72 s。
+
+三条影响实现的结论：
+
+1. **默认必须 psm 11（稀疏）**。psm 3 会跳过按钮、卡片、表格单元格里的文字；同一张账单
+   psm 3 读不到 `Download PDF` / `Manage billing`，psm 11 读到了，准确率也从 89.2% 升到 98.7%。
+2. **中文模型会在每个汉字之间插空格**，直接复制会得到 `论文 摘要`；必须在前端做 CJK 空格折叠。
+3. **纯 `eng` 模型跑中英混排会输出乱码**（71.4%），所以语言选择要显式提供 `eng+chi_sim`，
+   且默认语言按界面语言给：zh→chi_sim、ja→jpn、de→deu、fr→fra、ar→ara。
+
+体积（`public/ocr/` 合计 13.8 MB，全部按需加载）：core `simd-lstm` wasm.js 3.95 MB、
+worker 111 KB、`eng` 2.95 MB、`chi_sim` 1.72 MB、`jpn` 1.98 MB、`deu` 1.30 MB、
+`fra` 0.69 MB、`ara` 1.62 MB。用户只下载自己选的那一种语言。
+
+- 路由：`/image-to-text`，六语言；H1 `Image to Text: Copy the Text Out of Any Image`（含
+  `Image to Text` + `copy`，命中 `copy text from image` 的搜索意图）。
+- 输出：可编辑文本框 + 一键复制 + `.txt` 下载 + 语言选择 + 三种版面模式。
+- 文案硬约束：只声称实测过的语言与准确率区间（干净截图 97–99%，倾斜照片更低，手写最弱）；
+  不写「100% 准确」；标题/首屏必须出现 `OCR` 与 `copy text`，因为 `image to text` 这个头词被
+  多模态大模型意图污染（§3.3b）。
 
 ### 6.3 P1 落地点
 
@@ -225,7 +247,7 @@ rel 高分只说明「这个措辞是 Google 的首选补全」，和真实搜�
 ## 7. 执行顺序
 
 1. `/date-calculator` → 六语言 → 验证 → 部署（不依赖任何新包）。
-2. tesseract.js 探针（离屏跑一张英文 + 一张中英混排）→ 通过才做 `/image-to-text`。
+2. `/image-to-text`：tesseract.js 探针已通过（§6.2），已与 `/date-calculator` 同一批上线。
 3. `/barcode-generator`、`/color-palette-from-image`、三张 `*-to-pdf` 长尾。
 4. 每上新页仍走四闸门 + 六语言 + `data/tool-content.ts` + `llms.txt` + sitemap 自检。
 

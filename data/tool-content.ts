@@ -95,6 +95,33 @@ const toolContent: Record<string, ToolContent> = {
       },
     ],
   },
+  '/date-calculator': {
+    heading: 'Count the days between two dates, or move a date forward and back',
+    paragraphs: [
+      'This is a date difference calculator and a date arithmetic tool in one page. The first tab answers "how many days between these two dates" and also gives the number of full weeks, full months and business days. The second tab takes any date and adds or subtracts days, weeks, months or years, then reports the weekday, the ISO week number and the day of the year.',
+      'Everything is computed from the year, month and day you type, treated as calendar days rather than 24-hour intervals. That is why a daylight-saving change between the two dates never adds or drops a day, which is the usual bug in hand-written date maths.',
+      'Business days count Monday to Friday only. Public holidays are not subtracted, because they differ by country and often by region; if a deadline lands on a holiday, adjust it yourself. When you add a month to the 31st and the target month is shorter, the result is clamped to the last day of that month — the same rule payroll and contract systems use.',
+    ],
+    bullets: [
+      'Tick "include the start date" for hotel nights, leave days or project days.',
+      'Add or subtract days, weeks, months and years from any base date.',
+      'Each result also shows the weekday, ISO week number and day of the year.',
+    ],
+    faq: [
+      {
+        q: 'How many days are there between two dates?',
+        a: 'Enter both dates and read the total days figure. The tool subtracts the earlier date from the later one, so 1 March to 31 March is 30 days. If you need both ends counted — a trip that starts and ends on the days you travel — tick the include-the-start-date box and it becomes 31.',
+      },
+      {
+        q: 'How do I calculate a date 90 days from today?',
+        a: 'Open the second tab, leave the base date at today, choose Add, type 90 and keep the unit on days. The result shows the calendar date, its weekday, the ISO week number and how far into the year it falls, which is what you need for return windows, notice periods and warranty deadlines.',
+      },
+      {
+        q: 'Does it exclude weekends and holidays?',
+        a: 'Weekends yes, holidays no. The business-day figure counts Monday to Friday, so a two-week notice period starting on a Monday shows 10 business days. Public holidays are not removed because they depend on the country and region, so subtract them yourself when a deadline is holiday-sensitive.',
+      },
+    ],
+  },
   '/date-format': {
     heading: 'Format, convert and inspect dates and timestamps',
     paragraphs: [
@@ -470,6 +497,33 @@ const toolContent: Record<string, ToolContent> = {
       'Start with a target slightly below the limit for safety.',
       'Resize before compressing when the pixel dimensions are excessive.',
       'PNG screenshots often benefit from conversion to WebP or JPG.',
+    ],
+  },
+  '/image-to-text': {
+    heading: 'Copy the text out of a screenshot, scan or photo',
+    paragraphs: [
+      'This is a local OCR tool: the recognition engine is a WebAssembly build that runs inside the page, so the image is read from your own disk and never uploaded. That matters for screenshots of invoices, medical letters, contracts and anything else you would rather not hand to a stranger’s server.',
+      'Drop an image, pick the text language and the page layout, and the tool returns editable text you can copy or download as a .txt file. The default layout mode is sparse text, because it also reads labels inside buttons, cards and table cells — text that automatic page segmentation tends to skip.',
+      'Accuracy depends on the source. Clean screenshots at roughly 1000 pixels wide measured 97–99% character accuracy in our tests, for English and for Chinese; angled phone photos of paper are lower and handwriting is the weakest case. Proofread names, invoice numbers and figures before you use the output.',
+    ],
+    bullets: [
+      'Screenshots: pick the sparse layout and the language the UI is written in.',
+      'Mixed Chinese and English documents: choose the English + Chinese model.',
+      'The first run downloads the engine and one language model, then caches them.',
+    ],
+    faq: [
+      {
+        q: 'Does the image get uploaded to a server?',
+        a: 'No. The engine and the language models are static files served from this domain, and the recognition runs in the browser tab. No request carries the image itself, which you can confirm in the Network panel of your browser’s developer tools.',
+      },
+      {
+        q: 'How do I get better results from a photo?',
+        a: 'Crop to the text, keep the camera parallel to the paper, and make sure the picture is at least 1000 pixels wide across the text block. Switching the layout between sparse and automatic also changes how lines are grouped.',
+      },
+      {
+        q: 'Can it read handwriting?',
+        a: 'Only short, very clear notes. The models are trained on printed text, so cursive and loose handwriting produce unreliable output. For printed receipts, labels and screenshots the result is usually good enough to copy.',
+      },
     ],
   },
   '/image-converter': {

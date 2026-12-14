@@ -70,7 +70,26 @@ const fail = (msg) => {
 // these Cloudflare endpoints from this machine. curl honours the project-wide
 // SOCKS5 proxy, so route the two Cloudflare API calls through it.
 const execFileAsync = promisify(execFile);
-const PROXY_URL = process.env.HTTPS_PROXY || "socks5h://127.0.0.1:4080";
+const PROXY_URL = process.env.HTTPS_PROXY || process.env.SOCKS_PROXY || "socks5h://127.0.0.1:7890";
+
+// The SOCKS5 listener is a local helper app: after a reboot it is simply gone,
+// and failing a deploy because of it is worse than going direct. Probe the port
+// once; if nothing is listening, run curl without a proxy.
+const PROXY_DISABLED = await (async () => {
+  if (/^(direct|none|off)$/i.test(PROXY_URL)) return true;
+  const match = PROXY_URL.match(/^(?:socks5h?|https?):\/\/([^:/]+):(\d+)/i);
+  if (!match) return false;
+  const { connect } = await import("node:net");
+  return await new Promise((resolve) => {
+    const socket = connect({ host: match[1], port: Number(match[2]) });
+    const done = (value) => { socket.destroy(); resolve(value); };
+    socket.setTimeout(700);
+    socket.once("connect", () => done(false));
+    socket.once("timeout", () => done(true));
+    socket.once("error", () => done(true));
+  });
+})();
+if (PROXY_DISABLED) log(`proxy ${PROXY_URL} unreachable - calling Cloudflare directly`);
 
 // The local SOCKS5 proxy intermittently fails the TLS handshake (curl 35/56/7)
 // before any HTTP request is sent. Retry only those transport failures: once a
@@ -80,12 +99,9 @@ const TRANSIENT_CURL_ERROR = /\bcurl: \((?:7|35|56)\)/;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function curlJson(url, { method = "GET", body, headers = [], timeout = 25000 } = {}) {
-  const args = [
-    "--proxy", PROXY_URL,
-    "--max-time", String(Math.ceil(timeout / 1000) + 5),
-    "-sS",
-    "-w", "\n%{http_code}",
-  ];
+  const args = PROXY_DISABLED
+    ? ["--noproxy", "*", "--max-time", String(Math.ceil(timeout / 1000) + 5), "-sS", "-w", "\n%{http_code}"]
+    : ["--proxy", PROXY_URL, "--max-time", String(Math.ceil(timeout / 1000) + 5), "-sS", "-w", "\n%{http_code}"];
   for (const h of headers) args.push("-H", h);
   if (method === "POST") args.push("-X", "POST", "--data", body);
   args.push(url);

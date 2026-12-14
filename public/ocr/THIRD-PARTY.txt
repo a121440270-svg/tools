@@ -1,0 +1,18 @@
+Third-party components served from /ocr/
+
+tesseract.js 6.0.1 (tesseract.min.js, ocr-worker.js)
+  https://github.com/naptha/tesseract.js
+  License: Apache License 2.0
+
+tesseract.js-core (tesseract-core-simd-lstm.wasm.js)
+  https://github.com/naptha/tesseract.js-core
+  License: Apache License 2.0 (see the header of the .wasm.js file)
+
+Tesseract language models (langs/*.traineddata.gz), from
+@tesseract.js-data/<lang> 4.0.0_best_int
+  eng, chi_sim, jpn, deu, fra, ara
+  Trained data derived from tessdata_best, Apache License 2.0
+
+These files are static assets on this domain, so no request from the OCR page
+reaches a third-party CDN. The Apache 2.0 license text is available at
+https://www.apache.org/licenses/LICENSE-2.0
