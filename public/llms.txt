@@ -89,6 +89,10 @@ Affiliation: independent project, not affiliated with ToolMole (toolmole.com) or
 - [Format, validate and minify JSON](https://onlitools.com/json-formatter): Paste JSON and the formatter indents it into a readable tree, highlights syntax errors with a line number and lets you minify it again for production. You can copy the result or download it as a file.
 - [Generate random tokens and passwords](https://onlitools.com/token-generator): Create cryptographically random strings for API keys, session tokens, invite codes and test data. Choose the length and character set, then copy the result. Generation uses the browser crypto API and nothing is sent to a server.
 
+### Kids and music tools
+
+- [Play a free kids piano with eight colorful keys and easy nursery rhymes](https://onlitools.com/kids-piano): This page turns the browser into a rainbow toy piano for young children. Eight large keys play do, re, mi, fa, sol, la, si and high do (C4 to C5), each with its own bright colour and a big number so a child can match a key by number or colour without reading music. Four sounds are built in — warm piano, sparkling crystal, music box and wooden marimba — and on a PC keyboard the number keys 1–8 play the same eight keys from left to right.
+
 ### AI tools
 
 - [Generate images from a text prompt](https://onlitools.com/image-generator): The AI image generator creates pictures from a written description. Describe the subject, style, lighting and composition, choose an aspect ratio and generate. Results are best when the prompt is specific rather than a single word.

@@ -209,6 +209,14 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      // Site icons: multi-size ICO for legacy browsers, 512px PNG for modern
+      // ones, and a 180px apple-touch-icon for iOS home screens. Without these
+      // tags browsers fall back to an implicit, often cached, /favicon.ico.
+      link: [
+        { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48 64x64 128x128 256x256', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/onlitools-icon-512.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
+      ],
       // AdSense is loaded conditionally per route in layouts/default.vue so that
       // noindex pages (admin, auth, profile, pay, 404) never carry the ad script.
       meta: [

@@ -18,14 +18,14 @@
             class="flex items-center gap-2.5 rounded-full px-2.5 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"
             @click="navigateTo(localePath('/'))"
           >
-            <span
-              class="relative flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 font-display text-sm font-bold text-white dark:bg-white dark:text-slate-900"
-            >
-              O
-              <span
-                class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#ff5a2d] ring-2 ring-white dark:ring-slate-900"
-              />
-            </span>
+            <img
+              src="/onlitools-icon-128.png"
+              alt=""
+              aria-hidden="true"
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-[22%] object-cover"
+            />
             <span class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white"
               >OnliTool</span
             >
@@ -74,12 +74,14 @@
         @click="navigateTo(localePath('/'))"
       >
         <div class="relative z-10 flex items-center gap-3">
-          <span
-            class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 font-display text-lg font-bold text-white ring-1 ring-white/15"
-          >
-            O
-            <span class="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-[#ff5a2d]" />
-          </span>
+          <img
+            src="/onlitools-icon-128.png"
+            alt=""
+            aria-hidden="true"
+            width="40"
+            height="40"
+            class="h-10 w-10 shrink-0 rounded-[22%] object-cover ring-1 ring-white/15"
+          />
           <span>
             <span class="block font-display text-xl font-bold leading-none text-white">OnliTool</span>
             <span class="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">{{ $t("menu.desc") }}</span>
@@ -287,14 +289,14 @@
                 :to="localePath('/')"
                 class="inline-flex items-center gap-2.5"
               >
-                <span
-                  class="relative flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 font-display text-sm font-bold text-white dark:bg-white dark:text-slate-900"
-                >
-                  O
-                  <span
-                    class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#ff5a2d] ring-2 ring-white dark:ring-slate-900"
-                  />
-                </span>
+                <img
+                  src="/onlitools-icon-128.png"
+                  alt=""
+                  aria-hidden="true"
+                  width="32"
+                  height="32"
+                  class="h-8 w-8 rounded-[22%] object-cover"
+                />
                 <span class="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">OnliTool</span>
               </NuxtLink>
               <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -1298,6 +1300,30 @@ const WebpIcon = defineComponent({
   }
 });
 
+const PianoIcon = defineComponent({
+  name: "PianoIcon",
+  render() {
+    return h(
+      "svg",
+      {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        class: this.$attrs.class,
+      },
+      [
+        h("rect", { x: "2.5", y: "5", width: "19", height: "14", rx: "2.5" }),
+        h("path", { d: "M8 5v9M12 5v9M16 5v9" }),
+        h("path", { d: "M2.5 14h19" }),
+      ]
+    );
+  },
+});
+
 const categories = ref([
       {
     name: "blog.name",
@@ -1376,6 +1402,7 @@ const categories = ref([
     name: "home.categories.utility",
     expanded: true,
     tools: [
+      { name: "kidsPiano.nav", path: "/kids-piano", icon: markRaw(PianoIcon) },
       { name: "home.tools.shareNote.name", path: "/send-script-to-remote-user", icon: markRaw(BlogIcon) },
     ],
   },

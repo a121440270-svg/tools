@@ -4,10 +4,14 @@
       <header class="sticky top-0 z-40 mb-6 mt-1 rounded-2xl border border-slate-200/90 bg-white/90 p-3 shadow-sm backdrop-blur-md transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90 sm:p-4">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <NuxtLinkLocale to="/" class="group flex items-center gap-3">
-            <span class="relative flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 font-display text-sm font-bold text-white dark:bg-white dark:text-slate-900">
-              O
-              <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#ff5a2d] ring-2 ring-white dark:ring-slate-900" />
-            </span>
+            <img
+              src="/onlitools-icon-128.png"
+              alt=""
+              aria-hidden="true"
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-[22%] object-cover"
+            />
             <span>
               <span class="block font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">OnliTool</span>
               <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{{ t('menu.desc') }}</span>
@@ -382,6 +386,12 @@ const LightbulbIcon = createIcon([
   h('path', { d: 'M9.5 15.5a6 6 0 1 1 5 0l-1.3 1.5h-2.4L9.5 15.5z' })
 ])
 
+const PianoIcon = createIcon([
+  h('rect', { x: '2.5', y: '5', width: '19', height: '14', rx: '2.5' }),
+  h('path', { d: 'M8 5v9M12 5v9M16 5v9' }),
+  h('path', { d: 'M2.5 14h19' })
+])
+
 const initialQuery = useRoute().query.q
 const keyword = ref(Array.isArray(initialQuery) ? String(initialQuery[0] || '') : String(initialQuery || ''))
 const selectedCategory = ref('all')
@@ -745,6 +755,12 @@ const toolGroups = computed(() => [
         path: '/blog',
         description: t('home.tools.blog.description'),
         icon: BookIcon
+      },
+      {
+        name: t('kidsPiano.nav'),
+        path: '/kids-piano',
+        description: t('kidsPiano.cardDesc'),
+        icon: PianoIcon
       },
       {
         name: t('home.tools.prompts.name'),

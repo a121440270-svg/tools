@@ -98,7 +98,7 @@
       </div>
       <div v-if="sharedError" class="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:border-amber-900/60 dark:bg-amber-500/10 dark:text-amber-300">{{ sharedError }}</div>
       <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-700" :class="{ 'editor-fullscreen': editorFullscreen }">
-        <div class="share-note-editor"><CodeMirrorEditor v-model="content" :language="language" :theme="editorTheme" :readonly="isViewingSharedContent" :aria-label="t('remoteShare.shareContent')" /></div>
+        <div class="share-note-editor"><CodeMirrorEditor v-model="content" :language="language" :theme="editorTheme" :readonly="isViewingSharedContent" :line-wrapping="true" :aria-label="t('remoteShare.shareContent')" /></div>
       </div>
       <p v-if="errorMessage" class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-500/10 dark:text-red-300">{{ errorMessage }}</p>
     </form>

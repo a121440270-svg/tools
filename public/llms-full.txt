@@ -848,6 +848,46 @@ Longer tokens are exponentially harder to guess. For production secrets, generat
 - Hex is convenient for keys and identifiers.
 - Rotate tokens regularly and never reuse them across services.
 
+## Kids and music tools
+
+### Play a free kids piano with eight colorful keys and easy nursery rhymes
+
+https://onlitools.com/kids-piano
+
+This page turns the browser into a rainbow toy piano for young children. Eight large keys play do, re, mi, fa, sol, la, si and high do (C4 to C5), each with its own bright colour and a big number so a child can match a key by number or colour without reading music. Four sounds are built in — warm piano, sparkling crystal, music box and wooden marimba — and on a PC keyboard the number keys 1–8 play the same eight keys from left to right.
+
+Six familiar tunes are built in: Twinkle, Twinkle, Little Star; Lightly Row; Mary Had a Little Lamb; London Bridge; Row, Row, Row Your Boat; and We Wish You a Merry Christmas. Every score uses numbered notation only (1–7 plus high 1), shown as a simple paper strip under the keys. Choose Listen to hear the tune at a relaxed pace with each key lighting up in time, or Follow me to have the next key glow and wait until the child taps it.
+
+There is no timer, score, penalty, sign-up or microphone. Tapping a different key in Follow me mode simply plays that note and leaves the glowing key waiting, so a child can explore freely. All four sounds are synthesized in the browser with the Web Audio API, so nothing is uploaded or recorded and the piano works on phones, tablets and desktops. On desktop, each key shows its PC keyboard shortcut (1–8), and A–K also work.
+
+- Eight colour-coded keys from do to high do, with big numerals and solfege labels.
+- Four selectable sounds — piano, crystal, music box and marimba — with a one-tap preview.
+- Six preset children’s songs in number notation, with Listen and Follow me modes.
+- Multi-touch friendly on phones and tablets, with visible desktop keycaps and keyboard mapping (1–8 or A–K).
+- Sounds are generated locally in the browser; no microphone, upload, account or tracking of played notes.
+
+Questions and answers:
+
+**Can a toddler or young child use this piano without knowing music?**
+
+Yes. Each key carries a large number and a bright colour, and every song is written in numbered notation only. A child can match the number or colour on the score to the same key, and Listen mode demonstrates the melody first so they can copy what they hear.
+
+**What notes do the eight keys play?**
+
+The keys play do, re, mi, fa, sol, la, si and high do, from C4 up to C5. The high do key has a dot above its 1 so children can tell it apart from the first do.
+
+**How does Follow me mode work?**
+
+Pick a song and press Follow me. The next key glows; tap it and progress moves to the following note. Tapping any other key plays that note and leaves the glowing key waiting, with no timer or penalty. Completing the song shows stars and confetti.
+
+**Does the kids piano use the microphone or upload any data?**
+
+No. All audio is synthesized in your browser with the Web Audio API. The page does not request microphone access, record audio, upload files or require an account.
+
+**Can we change the sound or use a PC keyboard?**
+
+Yes. Tap a sound chip to switch between piano, crystal, music box and marimba; each choice plays a short preview. On a desktop or laptop, number keys 1–8 play the eight keys from left to right, and A–K work as an alternate mapping. The chosen sound is remembered on the device.
+
 ## AI tools
 
 ### Generate images from a text prompt

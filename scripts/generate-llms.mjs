@@ -84,6 +84,10 @@ const GROUPS = [
     ].includes(path)
   },
   {
+    title: 'Kids and music tools',
+    match: (path) => path === '/kids-piano'
+  },
+  {
     title: 'AI tools',
     match: (path) => ['/image-generator', '/video-generator'].includes(path)
   }

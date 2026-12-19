@@ -10,7 +10,11 @@
     "generate": "nuxt generate",
     "preview": "npm run build && wrangler dev",
     "postinstall": "nuxt prepare",
-    "deploy": "npm run se && npm run build && wrangler deploy && node scripts/wrangler-refresh.mjs --archive",
+    "deploy": "npm run build && node scripts/deploy.mjs",
+    "cf": "node scripts/cf.mjs",
+    "d1": "node scripts/cf.mjs d1 execute tools --remote",
+    "tail": "node scripts/cf.mjs tail tools",
+    "whoami": "node scripts/cf.mjs whoami",
     "cf-typegen": "wrangler types",
     "llms": "node scripts/generate-llms.mjs"
   },
