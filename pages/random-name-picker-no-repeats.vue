@@ -26,7 +26,7 @@ const en = {
     'Reset Spin restores the full list for a new round or a new school day.',
     'Cryptographic random selection with a per-draw audit note you can copy.',
     'Weights are supported if your rules give some entries more than one chance.',
-    'Free, no sign-up, no ads, no entry limit; all data stays in your browser.'
+    'Free, no sign-up, no entry limit; all data stays in your browser.'
   ],
   stepsTitle: 'How to pick names without repeats',
   steps: [

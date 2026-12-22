@@ -162,10 +162,10 @@ const en = {
   breadcrumbHub: 'All alternatives',
   kicker: 'Alternatives · Wheel of Names',
   title: 'Wheel of Names alternative: a free, private picker',
-  lead: 'Short answer: Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, shows no ads, places no limit on entries and publishes an audit note with cryptographic randomness for every result.',
+  lead: 'Short answer: Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, places no limit on entries and publishes an audit note with cryptographic randomness for every result.',
   updated: 'Last updated: November 20, 2026',
   verdictLabel: 'The short version',
-  verdict: 'Choose Wheel of Names if you want a mature, widely used spinner with 65 languages, image and Google Sheets import, multiple wheels, OBS support and a large sound library. Choose OnliTool if an ad-free interface, a per-spin audit note with an entry hash, and local-only storage matter more to you.',
+  verdict: 'Choose Wheel of Names if you want a mature, widely used spinner with 65 languages, image and Google Sheets import, multiple wheels, OBS support and a large sound library. Choose OnliTool if local-only processing, a per-spin audit note with an entry hash, and local-only storage matter more to you.',
   disambiguationTitle: 'Which product is this about?',
   disambiguation: 'This page compares Wheel of Names, the browser wheel at wheelofnames.com. "Wheel of Names" is also used as a generic phrase for any name spinner; this comparison is about the specific product, not the category.',
   affiliationNote: 'OnliTool is not affiliated with Wheel of Names. The name is used only to identify the product being compared.',
@@ -193,7 +193,7 @@ const en = {
     {
       feature: 'Price and ads',
       them: 'Core tools advertised as free; advertising exists and can be dismissed.',
-      us: 'Free with no ads and no paywall.'
+      us: 'Free with no paywall.'
     },
     {
       feature: 'Randomness',
@@ -231,7 +231,7 @@ const en = {
   ],
   chooseUsLabel: 'Good reasons to use OnliTool',
   chooseUs: [
-    'You want an ad-free screen when projecting a draw in class or on stream.',
+    'You want a local-only draw screen that keeps entries on your device when projecting in class or on stream.',
     'You want a fresh audit note with an entry hash for every single spin.',
     'You want the entry list to stay in local storage and never touch a server.',
     'You also need coin flips, random numbers and shuffle in the same place.'
@@ -249,7 +249,7 @@ const en = {
   faqs: [
     {
       q: 'Is there a free alternative to Wheel of Names?',
-      a: 'Yes. OnliTool offers a free spin-the-wheel tool with no account, no ads and no entry limit. Like Wheel of Names, it runs in the browser. It adds a per-spin audit note with a hash of the entry list, and keeps your list in local storage instead of a cloud account.'
+      a: 'Yes. OnliTool offers a free spin-the-wheel tool with no account and no entry limit. Like Wheel of Names, it runs in the browser. It adds a per-spin audit note with a hash of the entry list, and keeps your list in local storage instead of a cloud account.'
     },
     {
       q: 'Is OnliTool affiliated with Wheel of Names?',
@@ -257,7 +257,7 @@ const en = {
     },
     {
       q: 'Which wheel is better for classroom roll call?',
-      a: 'Both work. Wheel of Names offers many languages, saved wheels and a large sound library. OnliTool is ad-free and shows an audit note after each spin, which helps when students ask how the name was chosen. For no-repeat roll call, use OnliTool Elimination mode.'
+      a: 'Both work. Wheel of Names offers many languages, saved wheels and a large sound library. OnliTool runs locally and shows an audit note after each spin, which helps when students ask how the name was chosen. For no-repeat roll call, use OnliTool Elimination mode.'
     },
     {
       q: 'Can I verify that a wheel spin was not rigged?',
@@ -401,13 +401,13 @@ useToolSeo({
   title: () =>
     isZh.value
       ? 'Wheel of Names 替代方案：免费无广告转盘对比 | OnliTool'
-      : 'Wheel of Names Alternative (2026): Free Ad-Free Picker | OnliTool',
+      : 'Wheel of Names Alternative (2026): Free Local-First Picker | OnliTool',
   description: () =>
     isZh.value
       ? '客观对比 Wheel of Names 与 OnliTool：本地运行、无广告、每次旋转的审计记录、名单上限与直播支持，并给出各自适用场景。与 Wheel of Names 无关联。'
-      : 'Compare Wheel of Names and OnliTool: local processing, no ads, a per-spin audit note, entry limits and streaming support, plus when to pick each. Not affiliated.',
+      : 'Compare Wheel of Names and OnliTool: local processing, a per-spin audit note, entry limits and streaming support, plus when to pick each. Not affiliated.',
   keywords: () =>
-    'wheel of names alternative, free alternative to wheel of names, wheel of names vs, wheel of names competitor, ad free wheel spinner, wheel of names 替代',
+    'wheel of names alternative, free alternative to wheel of names, wheel of names vs, wheel of names competitor, local wheel spinner, wheel of names 替代',
   faqItems: () => copy.value.faqs.map((item) => ({ q: item.q, a: item.a })),
   dateModified: '2026-11-20',
   translatedLocales: ['en', 'zh'],

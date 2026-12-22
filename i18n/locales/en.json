@@ -540,7 +540,7 @@
       },
       "wheel": {
         "name": "Spin the Wheel",
-        "description": "Free random name picker & giveaway wheel. No sign-up, no ads, cryptographically random with audit note."
+        "description": "Free random name picker & giveaway wheel. No sign-up, cryptographically random with audit note."
       },
       "wheelRaffle": {
         "name": "Raffle Wheel",
@@ -1915,7 +1915,7 @@
     "no": "No",
     "category": "Random picker",
     "title": "Spin the Wheel — Free Random Name Picker",
-    "description": "Pick a name, prize or option at random in your browser. Free, no sign-up, no ads and no entry limit. Uses cryptographic randomness and shows an audit note for every result — for classroom roll call, giveaways, team decisions and more.",
+    "description": "Pick a name, prize or option at random in your browser. Free, no sign-up, and no entry limit. Uses cryptographic randomness and shows an audit note for every result — for classroom roll call, giveaways, team decisions and more.",
     "entriesTitle": "Entries",
     "entriesHint": "Add names, prizes or options",
     "demoEntries": "Need it~Date~Work~Go~Don't need it~No date~No work~Don't go",
@@ -1956,7 +1956,7 @@
     "shuffleHint": "Randomise the order",
     "faqTitle": "Frequently asked questions",
     "faq1Q": "Is this spin-the-wheel tool really free?",
-    "faq1A": "Yes. Every feature is free with no sign-up, no ads and no limit on the number of entries. You can add hundreds of names and set custom weights at no cost.",
+    "faq1A": "Yes. Every feature is free with no sign-up and no limit on the number of entries. You can add hundreds of names and set custom weights at no cost.",
     "faq2Q": "Is the wheel random or can it be rigged?",
     "faq2A": "The winner is chosen first using your browser's cryptographic random number generator (Web Crypto API), and the animation only displays that result. Each spin shows an audit note with the random source and a hash of the entry list so the outcome can be checked.",
     "faq3Q": "Can I stop the same name from being picked twice?",
@@ -1969,7 +1969,7 @@
     "faq6A": "Classroom random roll call, giveaways and prize draws, live-stream audience picks, splitting a team into groups, choosing who speaks first, or simply deciding where to eat. All modes work on mobile and desktop.",
     "seoTitle": "Spin the Wheel — Free Random Name Picker & Giveaway Tool",
     "seoKeywords": "spin the wheel, random name picker, wheel of names alternative, raffle wheel, random giveaway picker instagram, yes or no wheel tarot, random team generator with names, random name picker no repeats, weighted random wheel, spin the wheel generator",
-    "trust1": "100% free — no sign-up, no ads, no entry limit",
+    "trust1": "100% free — no sign-up, no entry limit",
     "trust2": "Cryptographically random, with an audit note for every spin",
     "trust3": "Runs locally in your browser — your list is never uploaded",
     "added": "Added {n} entries",

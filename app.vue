@@ -46,24 +46,42 @@ const organizationSchema = {
   }
 }
 
+// Consent Mode v2 must be initialised before AdSense/GA scripts run. Default
+// to denied for new visitors, then mirror the stored choice from
+// components/PrivacyConsent.vue; plugins/adsense-consent.client.ts pushes
+// `consent update` whenever the visitor changes their choice.
+const consentBootstrap = `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};var c={analytics:false,ads:false};try{var r=localStorage.getItem('cookie_consent');if(r)c=JSON.parse(r)||c}catch(e){}var a=c.ads?'granted':'denied';window.gtag('consent','default',{ad_storage:a,ad_user_data:a,ad_personalization:a,analytics_storage:c.analytics?'granted':'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500})})();`
+
 useHead(() => ({
   link: [
     // Machine-readable site summary for AI assistants and answer engines.
     { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'LLM site summary' }
   ],
-  script: isNoIndexPage.value
-    ? []
-    : [
-        {
-          src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1963722206933589',
-          async: true,
-          crossorigin: 'anonymous'
-        },
-        {
-          type: 'application/ld+json',
-          children: JSON.stringify(organizationSchema)
-        }
-      ],
+  script: [
+    {
+      key: 'consent-default',
+      type: 'application/javascript',
+      children: consentBootstrap,
+      // Numeric weights sort inline scripts below async scripts (Unhead maps
+      // async to 30 and inline sync to 50), so 0 guarantees this runs before
+      // adsbygoogle.js and establishes Consent Mode defaults first.
+      tagPriority: 0
+    },
+    ...(isNoIndexPage.value
+      ? []
+      : [
+          {
+            src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1963722206933589',
+            async: true,
+            crossorigin: 'anonymous'
+          },
+          {
+            key: 'organization-schema',
+            type: 'application/ld+json',
+            children: JSON.stringify(organizationSchema)
+          }
+        ])
+  ],
   meta: isNoIndexPage.value
     ? []
     : [

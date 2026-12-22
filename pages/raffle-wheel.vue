@@ -24,7 +24,7 @@ const en = {
     'Paste a list of names or ticket numbers — one per line, comma or semicolon.',
     'Elimination mode removes each winner so the same entrant cannot win twice.',
     'Weighted slices let you give extra entries to a name if your raffle allows it.',
-    'No entry limit, no account, no ads; the list stays in your browser.',
+    'No entry limit, no account; the list stays in your browser.',
     'Fullscreen, sound and confetti for projectors, OBS and live streams.',
     'Copy the audit note after each draw as a verifiable record.'
   ],
@@ -43,7 +43,7 @@ const en = {
   faqs: [
     {
       q: 'How do I run a free raffle draw online?',
-      a: 'Paste your entrant names into the free wheel, press Spin and share the result. There is no sign-up, no ads and no limit on the number of entries. The draw runs in your browser, so you can run it on a laptop connected to a projector or a live-streaming setup without installing anything.'
+      a: 'Paste your entrant names into the free wheel, press Spin and share the result. There is no sign-up and no limit on the number of entries. The draw runs in your browser, so you can run it on a laptop connected to a projector or a live-streaming setup without installing anything.'
     },
     {
       q: 'How do I make sure the same person cannot win twice?',

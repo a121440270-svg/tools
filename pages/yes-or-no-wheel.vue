@@ -25,7 +25,7 @@ const en = {
     'Write your question above the wheel so everyone can see what is being decided.',
     'Cryptographic randomness chosen before the spin animation — not a visual trick.',
     'An audit note with every result: random value, entry hash and timestamp.',
-    'Free, no sign-up, no ads, no entry limit; your list never leaves the browser.',
+    'Free, no sign-up, no entry limit; your list never leaves the browser.',
     'Fullscreen, sound and confetti for classroom screens or live streams.'
   ],
   stepsTitle: 'How to use a yes or no wheel',
@@ -59,7 +59,7 @@ const en = {
     },
     {
       q: 'Is the yes or no wheel free and do I need to sign up?',
-      a: 'It is completely free with no account, no ads and no entry limit. The tool runs locally in your browser, so nothing is uploaded and you can use it offline after the page has loaded.'
+      a: 'It is completely free with no account and no entry limit. The tool runs locally in your browser, so nothing is uploaded and you can use it offline after the page has loaded.'
     },
     {
       q: 'Can I share the question and wheel with someone?',

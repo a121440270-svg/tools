@@ -25,7 +25,7 @@ const en = {
     'No-repeats mode prevents the same entrant winning more than once.',
     'Weights let you honour bonus entries when your giveaway rules allow them.',
     'Fullscreen, sound and confetti make the winner reveal stream-ready.',
-    'Free, no sign-up, no ads and no entry limit; nothing is uploaded.',
+    'Free, no sign-up and no entry limit; nothing is uploaded.',
     'Share link carries the entry list so co-hosts can repeat the same draw.'
   ],
   stepsTitle: 'How to pick a giveaway winner',
@@ -47,7 +47,7 @@ const en = {
     },
     {
       q: 'Is there a free giveaway picker for TikTok or YouTube?',
-      a: 'Yes. The same picker works for TikTok comments, YouTube comment draws, Facebook posts and X replies. It is free, needs no account and shows no ads. Because it runs in your browser, you can use it on stream without uploading your entrant list anywhere.'
+      a: 'Yes. The same picker works for TikTok comments, YouTube comment draws, Facebook posts and X replies. It is free and needs no account. Because it runs in your browser, you can use it on stream without uploading your entrant list anywhere.'
     },
     {
       q: 'Can I stop the same person winning twice?',

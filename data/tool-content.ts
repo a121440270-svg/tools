@@ -745,7 +745,7 @@ const toolContent: Record<string, ToolContent> = {
   '/spin-the-wheel': {
     heading: 'Spin the wheel — a free random name picker and giveaway tool',
     paragraphs: [
-      'A spin-the-wheel tool picks one option at random from a list you provide, for tasks like classroom roll call, prize giveaways, live-stream draws and everyday team decisions. OnliTool runs entirely in your browser: it is free, needs no sign-up, shows no ads and places no limit on the number of entries.',
+      'A spin-the-wheel tool picks one option at random from a list you provide, for tasks like classroom roll call, prize giveaways, live-stream draws and everyday team decisions. OnliTool runs entirely in your browser: it is free, needs no sign-up, keeps entries in your browser and places no limit on the number of entries.',
       'The winner is chosen before the animation using the browser Web Crypto API (cryptographic randomness), and every option can carry a weight that changes its probability. Each spin shows an audit note with the random source and a hash of the entry list, so the outcome can be checked afterwards. Your list is stored only in this browser and is never uploaded to a server.',
       'Use the no-repeats mode to remove a winner from the wheel so the same name cannot be drawn twice, or keep all entries for repeated draws. Fullscreen, sound and confetti make the wheel suitable for classroom screens and live streams, and a share link carries the list inside the URL. Common uses include random roll call, social-media giveaway draws, yes-or-no decisions and splitting a name list into teams.',
     ],
@@ -764,13 +764,13 @@ const toolContent: Record<string, ToolContent> = {
     paragraphs: [
       'A yes-or-no wheel is a two-sided spinner that answers binary questions with a random Yes or No. Use it for quick decisions, tarot-style prompts or classroom voting. OnliTool is free, runs in your browser, needs no sign-up, uses cryptographic randomness and shows an audit note for every spin.',
       'Replace the default entries with Yes and No, optionally add a third Maybe slice, then type your question above the wheel and spin once. The result is selected with the browser Web Crypto API before the animation plays, so the spinning is display only. Every spin records a random value, a timestamp and a hash of the option list, which you can copy as evidence that the answer was not chosen manually.',
-      'This page is useful for anyone comparing a simple yes/no spinner with a full random decision wheel. It is free with no ads and no entry limit, and your entries stay in local storage rather than being uploaded to a server.',
+      'This page is useful for anyone comparing a simple yes/no spinner with a full random decision wheel. It is free, has no entry limit, and your entries stay in local storage rather than being uploaded to a server.',
     ],
     bullets: [
       'Two slices by default; add an optional Maybe entry for undecided outcomes.',
       'Result picked cryptographically before the animation, with a copyable audit note.',
       'Tarot-style questions supported: focus on one clear yes/no question and spin once.',
-      'Free, no sign-up, no ads, no entry limit; entries never leave the browser.',
+      'Free, no sign-up, no entry limit; entries never leave the browser.',
       'Fullscreen, sound and confetti for classroom screens and live streams.',
     ],
   },
@@ -786,7 +786,7 @@ const toolContent: Record<string, ToolContent> = {
       'Elimination mode prevents the same entrant winning twice.',
       'Cryptographic random draw with a per-draw audit note and entry hash.',
       'Fullscreen, sound and confetti for projectors, OBS and live streams.',
-      'Free, no sign-up, no ads, no entry limit; lists stay in local storage.',
+      'Free, no sign-up, no entry limit; lists stay in local storage.',
     ],
   },
   '/random-name-picker-no-repeats': {
@@ -802,7 +802,7 @@ const toolContent: Record<string, ToolContent> = {
       'Reset Spin restores the full list for a new round or school day.',
       'Cryptographic selection with a per-draw audit note you can copy.',
       'Weights supported for bonus entries while repeats stay disabled.',
-      'Free, no sign-up, no ads, no entry limit; all data stays in the browser.',
+      'Free, no sign-up, no entry limit; all data stays in the browser.',
     ],
   },
   '/random-giveaway-picker': {
@@ -817,20 +817,20 @@ const toolContent: Record<string, ToolContent> = {
       'No-repeats mode prevents the same entrant winning more than once.',
       'Weights let you honour bonus entries when your rules allow them.',
       'Fullscreen, sound and confetti make the winner reveal stream-ready.',
-      'Free, no sign-up, no ads, no entry limit; nothing is uploaded.',
+      'Free, no sign-up, no entry limit; nothing is uploaded.',
       'Share link carries the entry list so co-hosts can repeat the draw.',
     ],
   },
   '/alternatives/wheel-of-names': {
-    heading: 'Wheel of Names alternative — a free, ad-free picker',
+    heading: 'Wheel of Names alternative — a free, local-first picker',
     paragraphs: [
-      'Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, shows no ads, places no limit on entries and publishes an audit note with cryptographic randomness for every result.',
-      'This comparison covers what both tools do: browser-based processing, free core use and no sign-up, alongside differences such as 65 languages, image and Google Sheets import, multiple saved wheels and a large sound library on Wheel of Names, versus an ad-free interface, a per-spin audit note with an entry hash and local-only storage on OnliTool. OnliTool is not affiliated with Wheel of Names.',
-      'Choose based on what matters: mature templates and import options, or verifiable randomness and a completely ad-free draw screen. Feature details reflect public information from November 2026 and should be confirmed on each product page.',
+      'Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, places no limit on entries and publishes an audit note with cryptographic randomness for every result.',
+      'This comparison covers what both tools do: browser-based processing, free core use and no sign-up, alongside differences such as 65 languages, image and Google Sheets import, multiple saved wheels and a large sound library on Wheel of Names, versus local-only processing, a per-spin audit note with an entry hash and local-only storage on OnliTool. OnliTool is not affiliated with Wheel of Names.',
+      'Choose based on what matters: mature templates and import options, or verifiable randomness and a local-only draw screen. Feature details reflect public information from November 2026 and should be confirmed on each product page.',
     ],
     bullets: [
       'Both tools are free and browser-based; neither requires an account for core use.',
-      'OnliTool shows no ads and stores entry lists locally rather than in a cloud account.',
+      'OnliTool stores entry lists locally rather than in a cloud account.',
       'Every OnliTool spin prints a random value, timestamp and hash of the entry list.',
       'Wheel of Names advertises 65 languages, image/Sheets import and 150+ sounds.',
       'OnliTool also exposes coin flip, random number and shuffle next to the wheel.',

@@ -613,18 +613,18 @@ WOFF2 stores the same glyph data compressed, typically 30–50% smaller than WOF
 
 ## Random decision and wheel tools
 
-### Wheel of Names alternative — a free, ad-free picker
+### Wheel of Names alternative — a free, local-first picker
 
 https://onlitools.com/alternatives/wheel-of-names
 
-Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, shows no ads, places no limit on entries and publishes an audit note with cryptographic randomness for every result.
+Wheel of Names (wheelofnames.com) is a popular browser spinner for classroom names and giveaways. OnliTool is a free alternative that runs locally, needs no account, places no limit on entries and publishes an audit note with cryptographic randomness for every result.
 
-This comparison covers what both tools do: browser-based processing, free core use and no sign-up, alongside differences such as 65 languages, image and Google Sheets import, multiple saved wheels and a large sound library on Wheel of Names, versus an ad-free interface, a per-spin audit note with an entry hash and local-only storage on OnliTool. OnliTool is not affiliated with Wheel of Names.
+This comparison covers what both tools do: browser-based processing, free core use and no sign-up, alongside differences such as 65 languages, image and Google Sheets import, multiple saved wheels and a large sound library on Wheel of Names, versus local-only processing, a per-spin audit note with an entry hash and local-only storage on OnliTool. OnliTool is not affiliated with Wheel of Names.
 
-Choose based on what matters: mature templates and import options, or verifiable randomness and a completely ad-free draw screen. Feature details reflect public information from November 2026 and should be confirmed on each product page.
+Choose based on what matters: mature templates and import options, or verifiable randomness and a local-only draw screen. Feature details reflect public information from November 2026 and should be confirmed on each product page.
 
 - Both tools are free and browser-based; neither requires an account for core use.
-- OnliTool shows no ads and stores entry lists locally rather than in a cloud account.
+- OnliTool stores entry lists locally rather than in a cloud account.
 - Every OnliTool spin prints a random value, timestamp and hash of the entry list.
 - Wheel of Names advertises 65 languages, image/Sheets import and 150+ sounds.
 - OnliTool also exposes coin flip, random number and shuffle next to the wheel.
@@ -643,7 +643,7 @@ There is no fixed limit on the number of entries, and the list is never uploaded
 - Elimination mode prevents the same entrant winning twice.
 - Cryptographic random draw with a per-draw audit note and entry hash.
 - Fullscreen, sound and confetti for projectors, OBS and live streams.
-- Free, no sign-up, no ads, no entry limit; lists stay in local storage.
+- Free, no sign-up, no entry limit; lists stay in local storage.
 
 ### Random Giveaway Picker — free social-media winner picker
 
@@ -659,7 +659,7 @@ Weights can represent bonus entries and Elimination mode supports several distin
 - No-repeats mode prevents the same entrant winning more than once.
 - Weights let you honour bonus entries when your rules allow them.
 - Fullscreen, sound and confetti make the winner reveal stream-ready.
-- Free, no sign-up, no ads, no entry limit; nothing is uploaded.
+- Free, no sign-up, no entry limit; nothing is uploaded.
 - Share link carries the entry list so co-hosts can repeat the draw.
 
 ### Random Name Picker No Repeats — draw each name once
@@ -677,13 +677,13 @@ Weights are still available when repeats are disabled, which is useful when some
 - Reset Spin restores the full list for a new round or school day.
 - Cryptographic selection with a per-draw audit note you can copy.
 - Weights supported for bonus entries while repeats stay disabled.
-- Free, no sign-up, no ads, no entry limit; all data stays in the browser.
+- Free, no sign-up, no entry limit; all data stays in the browser.
 
 ### Spin the wheel — a free random name picker and giveaway tool
 
 https://onlitools.com/spin-the-wheel
 
-A spin-the-wheel tool picks one option at random from a list you provide, for tasks like classroom roll call, prize giveaways, live-stream draws and everyday team decisions. OnliTool runs entirely in your browser: it is free, needs no sign-up, shows no ads and places no limit on the number of entries.
+A spin-the-wheel tool picks one option at random from a list you provide, for tasks like classroom roll call, prize giveaways, live-stream draws and everyday team decisions. OnliTool runs entirely in your browser: it is free, needs no sign-up, keeps entries in your browser and places no limit on the number of entries.
 
 The winner is chosen before the animation using the browser Web Crypto API (cryptographic randomness), and every option can carry a weight that changes its probability. Each spin shows an audit note with the random source and a hash of the entry list, so the outcome can be checked afterwards. Your list is stored only in this browser and is never uploaded to a server.
 
@@ -705,12 +705,12 @@ A yes-or-no wheel is a two-sided spinner that answers binary questions with a ra
 
 Replace the default entries with Yes and No, optionally add a third Maybe slice, then type your question above the wheel and spin once. The result is selected with the browser Web Crypto API before the animation plays, so the spinning is display only. Every spin records a random value, a timestamp and a hash of the option list, which you can copy as evidence that the answer was not chosen manually.
 
-This page is useful for anyone comparing a simple yes/no spinner with a full random decision wheel. It is free with no ads and no entry limit, and your entries stay in local storage rather than being uploaded to a server.
+This page is useful for anyone comparing a simple yes/no spinner with a full random decision wheel. It is free, has no entry limit, and your entries stay in local storage rather than being uploaded to a server.
 
 - Two slices by default; add an optional Maybe entry for undecided outcomes.
 - Result picked cryptographically before the animation, with a copyable audit note.
 - Tarot-style questions supported: focus on one clear yes/no question and spin once.
-- Free, no sign-up, no ads, no entry limit; entries never leave the browser.
+- Free, no sign-up, no entry limit; entries never leave the browser.
 - Fullscreen, sound and confetti for classroom screens and live streams.
 
 ## Text and developer tools
