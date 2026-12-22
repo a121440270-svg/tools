@@ -1,5 +1,8 @@
 <template>
-  <div class="fixed bottom-5 right-5 z-40">
+  <!-- Keep clear of the bottom anchor-ad strip: AdSense suppresses anchor ads
+       when a fixed element overlaps its slot (it reported this button's
+       bottom-5 right-5 position as a collision). -->
+  <div class="fixed bottom-28 right-5 z-40">
     <button
       class="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
       @click="dialogOpen = true"
