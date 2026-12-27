@@ -2,7 +2,7 @@
   <div v-if="pending" class="text-center py-8">
     <span class="animate-spin">🔄</span> {{ $t('common.loading') }}
   </div>
-  <div v-else-if="article">
+  <div v-else-if="article" class="mx-auto max-w-4xl">
     <div class="flex items-center justify-between mb-6">
       <NuxtLink 
         :to="localePath('/blog')" 

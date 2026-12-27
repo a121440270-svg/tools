@@ -28,7 +28,7 @@
     <section class="mt-12 border-t border-slate-200 pt-8 dark:border-slate-700">
       <h2 class="mb-6 font-display text-2xl font-bold tracking-tight dark:text-white">{{ t('kidsPiano.faqTitle') }}</h2>
       <div class="grid gap-6 sm:grid-cols-2">
-        <div v-for="index in 4" :key="index">
+        <div v-for="index in 6" :key="index">
           <h3 class="mb-2 text-base font-semibold leading-snug dark:text-slate-100">{{ t(`kidsPiano.q${index}`) }}</h3>
           <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">{{ t(`kidsPiano.a${index}`) }}</p>
         </div>
@@ -69,18 +69,20 @@ useToolSeo({
     t('kidsPiano.featureKeys'),
     t('kidsPiano.featureTimbres'),
     t('kidsPiano.featureSongs'),
+    t('kidsPiano.featureCustom'),
     t('kidsPiano.featureListen'),
     t('kidsPiano.featureFollow'),
+    t('kidsPiano.featureHabit'),
     t('kidsPiano.featurePrivate')
   ]),
   faqItems: computed(() => [
-    ...[1, 2, 3, 4].map(index => ({
+    ...[1, 2, 3, 4, 5, 6].map(index => ({
       q: t(`kidsPiano.q${index}`),
       a: t(`kidsPiano.a${index}`)
     })),
     ...getToolFaq('/kids-piano')
   ]),
-  dateModified: '2026-12-19',
+  dateModified: '2026-12-24',
   schemaProperties: { category: 'Kids & Education' }
 })
 </script>

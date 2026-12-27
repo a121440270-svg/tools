@@ -1324,6 +1324,32 @@ const PianoIcon = defineComponent({
   },
 });
 
+const PensionIcon = defineComponent({
+  name: "PensionIcon",
+  render() {
+    return h(
+      "svg",
+      {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        class: this.$attrs.class,
+      },
+      [
+        h("circle", { cx: "12", cy: "12", r: "9" }),
+        h("path", { d: "M9 7l3 4 3-4" }),
+        h("path", { d: "M12 11v6" }),
+        h("path", { d: "M9 12h6" }),
+        h("path", { d: "M9 15h6" }),
+      ]
+    );
+  },
+});
+
 const categories = ref([
       {
     name: "blog.name",
@@ -1355,6 +1381,7 @@ const categories = ref([
       { name: "jsonCompare.title", path: "/json-compare", icon: markRaw(FontIcon) },
       { name: "home.tools.dateFormat.name", path: "/date-format", icon: markRaw(DateIcon) },
       { name: "dateCalc.nav", path: "/date-calculator", icon: markRaw(DateIcon) },
+      { name: "pensionCalc.nav", path: "/pension-calculator", icon: markRaw(PensionIcon) },
     ],
   },
   {

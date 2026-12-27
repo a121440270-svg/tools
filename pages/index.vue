@@ -365,6 +365,14 @@ const CalendarIcon = createIcon([
   h('path', { d: 'M8 14h3v3H8z' })
 ])
 
+const PensionIcon = createIcon([
+  h('circle', { cx: '12', cy: '12', r: '9' }),
+  h('path', { d: 'M9 7l3 4 3-4' }),
+  h('path', { d: 'M12 11v6' }),
+  h('path', { d: 'M9 12h6' }),
+  h('path', { d: 'M9 15h6' })
+])
+
 const KeyIcon = createIcon([
   h('circle', { cx: '8', cy: '15', r: '3.5' }),
   h('path', { d: 'M11.5 15h8.5v3M15 15V9h4' }),
@@ -681,6 +689,12 @@ const toolGroups = computed(() => [
         path: '/date-calculator',
         description: t('dateCalc.lead'),
         icon: CalendarIcon
+      },
+      {
+        name: t('pensionCalc.nav'),
+        path: '/pension-calculator',
+        description: t('pensionCalc.cardDesc'),
+        icon: PensionIcon
       }
     ]
   },

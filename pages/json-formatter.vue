@@ -61,35 +61,86 @@
 
     <div class="grid gap-4">
       <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <div class="mb-2 flex items-center justify-between px-1">
-          <div class="flex items-center gap-2">
-            <label class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ $t('jsonFormatter.input') }}</label>
-            <button
-              type="button"
-              class="tree-toggle"
-              :class="{ 'is-active': showTree }"
-              :title="$t('jsonFormatter.toggleTree')"
-              :aria-label="$t('jsonFormatter.toggleTree')"
-              :aria-pressed="showTree"
-              @click="toggleTree"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <rect x="1.8" y="2.2" width="4.2" height="4.2" rx="1" />
-                <rect x="10" y="2.2" width="4.2" height="4.2" rx="1" />
-                <rect x="10" y="9.6" width="4.2" height="4.2" rx="1" />
-                <path d="M3.9 6.4v4.4a2 2 0 0 0 2 2h4.1" />
-              </svg>
-            </button>
-            <span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ $t('jsonFormatter.localOnly') }}</span>
+        <div class="json-tabs">
+          <div class="json-tabs__bar">
+            <div class="json-tabs__meta">
+              <span class="json-tabs__eyebrow">{{ $t('jsonFormatter.input') }}</span>
+              <button
+                type="button"
+                class="tree-toggle"
+                :class="{ 'is-active': showTree }"
+                :title="$t('jsonFormatter.toggleTree')"
+                :aria-label="$t('jsonFormatter.toggleTree')"
+                :aria-pressed="showTree"
+                @click="toggleTree"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="1.8" y="2.2" width="4.2" height="4.2" rx="1" />
+                  <rect x="10" y="2.2" width="4.2" height="4.2" rx="1" />
+                  <rect x="10" y="9.6" width="4.2" height="4.2" rx="1" />
+                  <path d="M3.9 6.4v4.4a2 2 0 0 0 2 2h4.1" />
+                </svg>
+              </button>
+              <span class="json-tabs__badge">{{ $t('jsonFormatter.localOnly') }}</span>
+            </div>
+
+            <div class="json-tabs__strip" role="tablist" :aria-label="$t('jsonFormatter.addTag') || 'Tags'">
+              <div
+                v-for="tag in tags"
+                :key="tag.id"
+                class="tag-chip"
+                :class="{ 'is-active': tag.id === activeTagId, 'is-editing': editingTagId === tag.id }"
+                :style="{ '--tag-dot': tagColor(tag) }"
+                role="tab"
+                :aria-selected="tag.id === activeTagId"
+                :title="$t('jsonFormatter.tagRenameHint') || 'Double-click to rename'"
+                @click="selectTag(tag.id)"
+                @dblclick="startRenameTag(tag)"
+              >
+                <input
+                  v-if="editingTagId === tag.id"
+                  ref="tagNameInputRef"
+                  v-model="editingTagName"
+                  class="tag-name-input"
+                  type="text"
+                  maxlength="40"
+                  :aria-label="$t('jsonFormatter.renameTag') || 'Rename tag'"
+                  @click.stop
+                  @keyup.enter="commitRenameTag"
+                  @keyup.esc.stop="cancelRenameTag"
+                  @blur="commitRenameTag"
+                />
+                <template v-else>
+                  <span class="tag-dot" aria-hidden="true"></span>
+                  <span class="tag-name">{{ tag.name }}</span>
+                  <button
+                    v-if="tags.length > 1"
+                    type="button"
+                    class="tag-remove"
+                    :title="$t('jsonFormatter.deleteTag') || 'Delete tag'"
+                    :aria-label="$t('jsonFormatter.deleteTag') || 'Delete tag'"
+                    @click.stop="removeTag(tag.id)"
+                  >×</button>
+                </template>
+              </div>
+              <button
+                type="button"
+                class="tag-add"
+                :title="$t('jsonFormatter.addTag') || 'Add tag'"
+                :aria-label="$t('jsonFormatter.addTag') || 'Add tag'"
+                @click="addTag"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg>
+              </button>
+            </div>
+
+            <div class="json-tabs__actions">
+              <button class="json-tabs__sample" @click="loadSample">{{ $t('jsonFormatter.loadSample') }}</button>
+            </div>
           </div>
-          <div v-if="errorMessage" class="min-w-0 flex-1 px-3 text-center text-sm text-red-600 dark:text-red-300">
-            {{ errorMessage }}
-          </div>
-          <div class="flex items-center gap-2">
-            <button class="text-xs text-blue-600 hover:text-blue-500 dark:text-blue-400" @click="loadSample">{{ $t('jsonFormatter.loadSample') }}</button>
-          </div>
+          <div v-if="errorMessage" class="json-tabs__error" role="alert">{{ errorMessage }}</div>
         </div>
-        <div class="editor-fullscreen overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-700">
+        <div class="editor-fullscreen overflow-hidden rounded-b-xl border border-t-0 border-slate-200 bg-slate-950 dark:border-slate-700">
           <div class="flex h-full flex-col-reverse md:flex-row">
             <JsonTreeView v-if="showTree" ref="treeRef" :text="jsonText" @hide="showTree = false" />
             <div class="min-w-0 flex-1">
@@ -121,8 +172,8 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { ElMessage } from 'element-plus'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const { t, tm, rt } = useI18n()
 const localePath = useLocalePath()
@@ -132,7 +183,15 @@ const { load, save, hasPreset } = useLocalToolPresets('json-formatter')
 
 const storageKey = 'opsdrop-json-formatter-draft'
 const treeStorageKey = 'opsdrop-json-formatter-tree-visible'
+const tagsStorageKey = 'opsdrop-json-formatter-tags'
+const activeTagStorageKey = 'opsdrop-json-formatter-active-tag'
+const MAX_TAGS = 30
 const jsonText = ref('')
+const tags = ref([])
+const activeTagId = ref('')
+const editingTagId = ref('')
+const editingTagName = ref('')
+const tagNameInputRef = ref(null)
 const showTree = ref(false)
 const treeRef = ref(null)
 const errorMessage = ref('')
@@ -140,12 +199,190 @@ const editorTheme = ref('light')
 const formatMode = ref('pretty')
 const presetSavedAt = ref(0)
 let themeObserver
+let persistTimer
+let storageFullWarned = false
+
+const activeTag = computed(() => tags.value.find(item => item.id === activeTagId.value) || tags.value[0] || null)
 
 const formatPrefs = reactive({
   indent: 2,
   sortKeys: false,
   escapeUnicode: false
 })
+
+const TAG_PALETTE = ['#229073', '#e8633a', '#d99a2b', '#2fa3a0', '#e0526e', '#8b7be8', '#8fb53a', '#4f9fd8']
+
+function tagColor(tag) {
+  const key = tag?.id || tag?.name || ''
+  let hash = 0
+  for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0
+  return TAG_PALETTE[hash % TAG_PALETTE.length]
+}
+
+function makeTagId() {
+  return `tag-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+}
+
+function defaultTagName() {
+  return t('jsonFormatter.defaultTagName') || 'Default'
+}
+
+function persistTags(immediate = false) {
+  if (typeof window === 'undefined') return
+  clearTimeout(persistTimer)
+  const write = () => {
+    try {
+      localStorage.setItem(tagsStorageKey, JSON.stringify(tags.value.map(item => ({
+        id: item.id,
+        name: item.name,
+        text: item.text
+      }))))
+      if (activeTagId.value) localStorage.setItem(activeTagStorageKey, activeTagId.value)
+      else localStorage.removeItem(activeTagStorageKey)
+      storageFullWarned = false
+    } catch {
+      if (!storageFullWarned) {
+        storageFullWarned = true
+        ElMessage.warning(t('jsonFormatter.tagStorageFull') || 'Local storage is full, unable to cache tag data')
+      }
+    }
+  }
+  if (immediate) write()
+  else persistTimer = setTimeout(write, 250)
+}
+
+function syncActiveTagText() {
+  if (activeTag.value) activeTag.value.text = jsonText.value
+}
+
+function initTags() {
+  const legacyText = localStorage.getItem(storageKey)
+  let parsed = null
+  try {
+    const raw = localStorage.getItem(tagsStorageKey)
+    if (raw) parsed = JSON.parse(raw)
+  } catch {
+    parsed = null
+  }
+
+  const valid = Array.isArray(parsed)
+    ? parsed
+        .filter(item => item && typeof item === 'object' && typeof item.id === 'string' && typeof item.name === 'string')
+        .slice(0, MAX_TAGS)
+        .map(item => ({
+          id: item.id,
+          name: item.name.trim().slice(0, 40) || defaultTagName(),
+          text: typeof item.text === 'string' ? item.text : ''
+        }))
+    : []
+
+  const seen = new Set()
+  const unique = valid.filter(item => {
+    if (seen.has(item.id)) return false
+    seen.add(item.id)
+    return true
+  })
+
+  if (!unique.length) {
+    unique.push({ id: makeTagId(), name: defaultTagName(), text: legacyText || '' })
+  }
+
+  tags.value = unique
+  const savedActive = localStorage.getItem(activeTagStorageKey)
+  const match = unique.find(item => item.id === savedActive)
+  activeTagId.value = match ? match.id : unique[0].id
+  // Draft is written synchronously on every edit; recover it if the debounced tag cache lagged behind.
+  if (activeTag.value && legacyText !== null && legacyText !== activeTag.value.text) {
+    activeTag.value.text = legacyText
+  }
+  jsonText.value = activeTag.value?.text ?? ''
+  persistTags(true)
+}
+
+function selectTag(id) {
+  if (id === activeTagId.value || editingTagId.value === id) return
+  syncActiveTagText()
+  const target = tags.value.find(item => item.id === id)
+  if (!target) return
+  activeTagId.value = id
+  jsonText.value = target.text
+  errorMessage.value = ''
+  persistTags(true)
+}
+
+function addTag() {
+  if (tags.value.length >= MAX_TAGS) {
+    ElMessage.warning(t('jsonFormatter.tagLimit', { max: MAX_TAGS }) || `Up to ${MAX_TAGS} tags supported`)
+    return
+  }
+  syncActiveTagText()
+  const taken = new Set(tags.value.map(item => item.name))
+  let index = tags.value.length + 1
+  const nameFor = (n) => t('jsonFormatter.newTagName', { n }) || `Tag ${n}`
+  while (taken.has(nameFor(index))) index += 1
+  const tag = { id: makeTagId(), name: nameFor(index), text: '' }
+  tags.value.push(tag)
+  activeTagId.value = tag.id
+  jsonText.value = ''
+  errorMessage.value = ''
+  persistTags(true)
+}
+
+function startRenameTag(tag) {
+  editingTagId.value = tag.id
+  editingTagName.value = tag.name
+  nextTick(() => {
+    tagNameInputRef.value?.focus()
+    tagNameInputRef.value?.select()
+  })
+}
+
+function commitRenameTag() {
+  const id = editingTagId.value
+  if (!id) return
+  const tag = tags.value.find(item => item.id === id)
+  const name = editingTagName.value.trim().slice(0, 40)
+  if (tag && name) tag.name = name
+  editingTagId.value = ''
+  persistTags(true)
+}
+
+function cancelRenameTag() {
+  const tag = tags.value.find(item => item.id === editingTagId.value)
+  if (tag) editingTagName.value = tag.name
+  editingTagId.value = ''
+}
+
+async function removeTag(id) {
+  if (tags.value.length <= 1) {
+    ElMessage.warning(t('jsonFormatter.lastTag') || 'Keep at least one tag')
+    return
+  }
+  const index = tags.value.findIndex(item => item.id === id)
+  if (index < 0) return
+  syncActiveTagText()
+  const target = tags.value[index]
+  if (target.text && target.text.trim()) {
+    try {
+      await ElMessageBox.confirm(
+        t('jsonFormatter.confirmDeleteTag', { name: target.name }) || `Tag "${target.name}" has content. Delete it anyway?`,
+        t('jsonFormatter.deleteTag') || 'Delete tag',
+        { type: 'warning' }
+      )
+    } catch {
+      return
+    }
+  }
+  tags.value.splice(index, 1)
+  if (activeTagId.value === id) {
+    const next = tags.value[Math.min(index, tags.value.length - 1)]
+    activeTagId.value = next.id
+    jsonText.value = next.text
+    errorMessage.value = ''
+  }
+  if (editingTagId.value === id) editingTagId.value = ''
+  persistTags(true)
+}
 
 const toggleTree = () => {
   if (showTree.value) treeRef.value?.closeWithAnimation()
@@ -213,8 +450,7 @@ function stringifyJson(parsed, pretty) {
 }
 
 onMounted(() => {
-  const savedText = localStorage.getItem(storageKey)
-  if (savedText !== null) jsonText.value = savedText
+  initTags()
   showTree.value = localStorage.getItem(treeStorageKey) === '1'
 
   const loaded = load()
@@ -247,6 +483,8 @@ onMounted(() => {
 
 watch(jsonText, (value) => {
   if (typeof window === 'undefined') return
+  syncActiveTagText()
+  persistTags()
   if (value) {
     localStorage.setItem(storageKey, value)
   } else {
@@ -261,6 +499,8 @@ watch(showTree, (value) => {
 })
 
 onBeforeUnmount(() => {
+  clearTimeout(persistTimer)
+  persistTags(true)
   themeObserver?.disconnect()
 })
 
@@ -489,5 +729,255 @@ useToolSeo({
 
 .tree-toggle.is-active {
   @apply border-blue-500/60 bg-blue-50 text-blue-600 dark:border-blue-400/60 dark:bg-blue-500/15 dark:text-blue-300;
+}
+
+/* ── Editor surface (connects seamlessly with the tab strip above) ──── */
+.editor-fullscreen {
+  border-color: #e3e0d5;
+}
+.dark .editor-fullscreen {
+  border-color: #2c3833;
+}
+
+/* ── Editor-style tab strip (warm paper / ink palette) ──────────────── */
+.json-tabs {
+  --jt-accent: #0b6e53;
+  --jt-accent-glow: rgba(11, 110, 83, 0.14);
+  --jt-bar-bg: linear-gradient(180deg, #f3f1ea 0%, #edeae0 100%);
+  --jt-bar-border: #e3e0d5;
+  --jt-ink: #121614;
+  --jt-ink-soft: rgba(18, 22, 20, 0.55);
+  --jt-tab-bg: rgba(18, 22, 20, 0.035);
+  --jt-tab-hover: rgba(18, 22, 20, 0.06);
+  --jt-tab-active: #ffffff;
+  --jt-dot-ring: rgba(18, 22, 20, 0.1);
+  --jt-danger: #b91c1c;
+  --jt-danger-bg: rgba(185, 28, 28, 0.06);
+  --jt-remove-hover-bg: rgba(220, 38, 38, 0.12);
+}
+.dark .json-tabs {
+  --jt-accent: #d6f25f;
+  --jt-accent-glow: rgba(214, 242, 95, 0.16);
+  --jt-bar-bg: linear-gradient(180deg, #1d2724 0%, #18211e 100%);
+  --jt-bar-border: #2c3833;
+  --jt-ink: #e6efe4;
+  --jt-ink-soft: rgba(230, 239, 228, 0.55);
+  --jt-tab-bg: rgba(230, 239, 228, 0.045);
+  --jt-tab-hover: rgba(230, 239, 228, 0.08);
+  --jt-tab-active: #202a27;
+  --jt-dot-ring: rgba(230, 239, 228, 0.12);
+  --jt-danger: #fca5a5;
+  --jt-danger-bg: rgba(248, 113, 113, 0.08);
+  --jt-remove-hover-bg: rgba(248, 113, 113, 0.16);
+}
+
+.json-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.875rem;
+  padding: 0.5rem 0.75rem 0;
+  min-height: 2.75rem;
+  background: var(--jt-bar-bg);
+  border: 1px solid var(--jt-bar-border);
+  border-bottom: none;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.json-tabs__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+}
+
+.json-tabs__eyebrow {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jt-ink);
+}
+
+.json-tabs__badge {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jt-ink-soft);
+  padding: 0.14rem 0.45rem;
+  border: 1px solid var(--jt-bar-border);
+  border-radius: 999px;
+  background: var(--jt-tab-bg);
+}
+
+.json-tabs__strip {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: flex-end;
+  gap: 0.25rem;
+  min-width: 0;
+  padding-top: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.json-tabs__strip::-webkit-scrollbar { display: none; }
+
+.tag-chip {
+  --tag-dot: var(--jt-accent);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  max-width: 180px;
+  padding: 0.45rem 0.6rem 0.52rem;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--jt-ink-soft);
+  background: var(--jt-tab-bg);
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 0.55rem 0.55rem 0 0;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.tag-chip:hover {
+  color: var(--jt-ink);
+  background: var(--jt-tab-hover);
+}
+.tag-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 0.55rem 0.55rem 0 0;
+  background: var(--tag-dot);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.tag-chip.is-active {
+  color: var(--jt-ink);
+  background: var(--jt-tab-active);
+  border-color: var(--jt-bar-border);
+  box-shadow: 0 -2px 8px var(--jt-accent-glow);
+}
+.tag-chip.is-active::before { opacity: 1; }
+.tag-chip.is-editing {
+  cursor: text;
+  padding: 0.3rem 0.45rem 0.38rem;
+}
+.tag-chip.is-editing::before { opacity: 1; }
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--tag-dot);
+  box-shadow: 0 0 0 2px var(--jt-dot-ring);
+  transition: transform 0.16s ease;
+}
+.tag-chip.is-active .tag-dot { transform: scale(1.15); }
+
+.tag-name {
+  @apply truncate;
+  max-width: 118px;
+}
+
+.tag-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-right: -3px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--jt-ink-soft);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.tag-chip:hover .tag-remove,
+.tag-chip.is-active .tag-remove { opacity: 0.7; }
+.tag-remove:hover {
+  opacity: 1;
+  background: var(--jt-remove-hover-bg);
+  color: var(--jt-danger);
+}
+
+.tag-name-input {
+  width: 7rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--jt-accent);
+  border-radius: 0.3rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--jt-ink);
+  background: transparent;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--jt-accent-glow);
+}
+
+.tag-add {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-bottom: 0.28rem;
+  border-radius: 0.45rem;
+  border: 1px dashed var(--jt-bar-border);
+  color: var(--jt-ink-soft);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.tag-add svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.tag-add:hover {
+  color: var(--jt-accent);
+  border-color: var(--jt-accent);
+  background: var(--jt-accent-glow);
+  transform: translateY(-1px);
+}
+
+.json-tabs__actions {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 0.65rem;
+}
+.json-tabs__sample {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--jt-accent);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.json-tabs__sample:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.json-tabs__error {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--jt-danger);
+  background: var(--jt-danger-bg);
+  border: 1px solid var(--jt-bar-border);
+  border-top: 1px solid var(--jt-danger-bg);
 }
 </style>

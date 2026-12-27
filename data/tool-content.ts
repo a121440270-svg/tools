@@ -981,18 +981,22 @@ const toolContent: Record<string, ToolContent> = {
     ],
   },
   '/kids-piano': {
-    heading: 'Play a free kids piano with eight colorful keys and easy nursery rhymes',
+    heading: 'Play a free kids piano with eight colorful keys, nursery rhymes and custom scores',
     paragraphs: [
       'This page turns the browser into a rainbow toy piano for young children. Eight large keys play do, re, mi, fa, sol, la, si and high do (C4 to C5), each with its own bright colour and a big number so a child can match a key by number or colour without reading music. Four sounds are built in — warm piano, sparkling crystal, music box and wooden marimba — and on a PC keyboard the number keys 1–8 play the same eight keys from left to right.',
       'Six familiar tunes are built in: Twinkle, Twinkle, Little Star; Lightly Row; Mary Had a Little Lamb; London Bridge; Row, Row, Row Your Boat; and We Wish You a Merry Christmas. Every score uses numbered notation only (1–7 plus high 1), shown as a simple paper strip under the keys. Choose Listen to hear the tune at a relaxed pace with each key lighting up in time, or Follow me to have the next key glow and wait until the child taps it.',
+      'You can also write your own tune: select Custom score to open the built-in editor, tap the note pad or type numbered notation (1–7, high do as 1\' or 8, _ for half beats and - for extra beats), preview the score and save it. Custom scores appear alongside the built-in songs and work with Listen, Follow me and Free play. Up to 20 scores are kept only in this browser’s local storage, so they survive a refresh but stay on this device.',
+      'A built-in practice passport adds a gentle habit loop without pressure: a daily mission suggests one song and starts Follow me in one tap; finishing a song lights up the day’s practice dot, marks the tune as learned and reveals a random new sticker from a 16-sticker album (never a duplicate). Once the album is complete, every finished song earns a bonus star. Streaks, stickers and learned songs are stored only in this browser’s local storage — there are no notifications, accounts or uploads — and can be reset from the Passport panel.',
       'There is no timer, score, penalty, sign-up or microphone. Tapping a different key in Follow me mode simply plays that note and leaves the glowing key waiting, so a child can explore freely. All four sounds are synthesized in the browser with the Web Audio API, so nothing is uploaded or recorded and the piano works on phones, tablets and desktops. On desktop, each key shows its PC keyboard shortcut (1–8), and A–K also work.',
     ],
     bullets: [
       'Eight colour-coded keys from do to high do, with big numerals and solfege labels.',
       'Four selectable sounds — piano, crystal, music box and marimba — with a one-tap preview.',
       'Six preset children’s songs in number notation, with Listen and Follow me modes.',
+      'Custom score editor: write numbered notation, preview, edit or delete, and save up to 20 scores in browser local storage.',
+      'Daily mission, practice streak, 16-sticker album and learned-song progress, all stored locally with a one-tap Follow me start and a reset control.',
       'Multi-touch friendly on phones and tablets, with visible desktop keycaps and keyboard mapping (1–8 or A–K).',
-      'Sounds are generated locally in the browser; no microphone, upload, account or tracking of played notes.',
+      'Sounds, custom scores and practice progress stay local in the browser; no microphone, upload, account or tracking of played notes.',
     ],
     faq: [
       {
@@ -1008,12 +1012,20 @@ const toolContent: Record<string, ToolContent> = {
         a: 'Pick a song and press Follow me. The next key glows; tap it and progress moves to the following note. Tapping any other key plays that note and leaves the glowing key waiting, with no timer or penalty. Completing the song shows stars and confetti.',
       },
       {
+        q: 'Can I write my own score, and where is it saved?',
+        a: 'Yes. Select Custom score to open the editor, build a melody with the note pad or type numbered notation, preview it and save. Custom scores work in Listen, Follow me and Free play like the built-in songs. They are stored only in this browser’s local storage on this device — nothing is uploaded, and clearing browser data or switching devices will not carry them over.',
+      },
+      {
         q: 'Does the kids piano use the microphone or upload any data?',
         a: 'No. All audio is synthesized in your browser with the Web Audio API. The page does not request microphone access, record audio, upload files or require an account.',
       },
       {
         q: 'Can we change the sound or use a PC keyboard?',
         a: 'Yes. Tap a sound chip to switch between piano, crystal, music box and marimba; each choice plays a short preview. On a desktop or laptop, number keys 1–8 play the eight keys from left to right, and A–K work as an alternate mapping. The chosen sound is remembered on the device.',
+      },
+      {
+        q: 'How do the daily mission, streak and stickers work?',
+        a: 'A daily mission suggests one song and starts Follow me in one tap. Finishing any song in Follow me lights up that day’s practice dot, adds the song to your learned list and reveals a random new sticker from a 16-sticker album (never a duplicate); once the album is complete every finished song earns a bonus star. Streaks, stickers and learned songs are stored only in this browser’s local storage — no notifications, accounts or uploads — and you can reset them in the Passport panel at any time.',
       },
     ],
   },
@@ -1051,6 +1063,38 @@ const toolContent: Record<string, ToolContent> = {
       'PNG is best for text, line art and transparency.',
       'Expect a larger file than the WebP original.',
       'Optimise the PNG afterwards if page weight matters.',
+    ],
+  },
+  '/pension-calculator': {
+    heading: 'Estimate your retirement date and monthly pension under China’s 2025 rules',
+    paragraphs: [
+      'This pension calculator implements China’s gradual raising of the statutory retirement age, effective 1 January 2025. From your birth month, sex and post type it works out the legal retirement date, then estimates the basic pension and the personal account pension from your contribution years, average contribution index, pension base and account balance.',
+      'Retirement age rises by one month for every four months for men (60 to 63) and women in management or technical roles (55 to 58), and by one month for every two months for women in worker roles (50 to 55). Payout months come from the table in 国发〔2005〕38号, with linear interpolation between whole ages. The minimum contribution period rises from 15 years to 20 years between 2030 and 2039, and the tool warns when your years fall short.',
+      'The published 2025 pension bases cover 28 provinces and municipalities. Where a province has no unified figure — Hubei and Sichuan at the time of collection — the calculator does not invent one and asks you to enter the published local value. Everything runs locally in your browser: there is no login, no upload, and no request for an ID number or social security card number.',
+    ],
+    bullets: [
+      'Monthly pension = basic pension + personal account pension.',
+      'Basic pension = pension base × (1 + average contribution index) ÷ 2 × contribution years × 1%.',
+      'Not included: transitional pension, local subsidies, urban and rural residents’ pension, and civil service pension integration; people who started work before 1996 may see a lower estimate.',
+      'Data version 2025-12; account interest rates cover 2020–2025 (latest 1.5%).',
+    ],
+    faq: [
+      {
+        q: 'How is the statutory retirement date calculated from 2025?',
+        a: 'Men born from January 1965 gain one month of retirement age for every four months of birth date, up to 63. Women in management or technical roles born from January 1970 gain one month every four months, up to 58; women in worker roles born from January 1975 gain one month every two months, up to 55. The calculator turns your birth month into a delay in months and adds it to the original statutory age. Optional flexible retirement can move the date up to three years earlier (never below the original statutory age) or up to three years later by agreement with the employer.',
+      },
+      {
+        q: 'Where do the pension bases and interest rates come from?',
+        a: 'Pension bases are the 2025 figures published in annual notices by provincial Departments of Human Resources and Social Security, such as Beijing 12,049, Shanghai 12,434 and Guangdong 9,493 CNY per month. The personal account interest rates are the annual rates announced by the Ministry of Human Resources and Social Security and the Ministry of Finance: 6.04% for 2020, 6.69% for 2021, 6.12% for 2022, 3.97% for 2023, 2.62% for 2024 and 1.5% for 2025.',
+      },
+      {
+        q: 'Why is the estimate lower than my real pension may be?',
+        a: 'The tool estimates only the basic pension and the personal account pension. It excludes transitional pension for deemed contribution years before 1996, local subsidies, urban and rural residents’ pension and civil service pension integration. If you leave the account balance blank, it is estimated as base × index × 8% × years without interest. The pension base in your retirement year is also usually higher than the latest published one, and future wage growth is not projected. Treat the result as a conservative estimate; the social insurance agency makes the official determination.',
+      },
+      {
+        q: 'Is my birth month or contribution data uploaded?',
+        a: 'No. The calculation runs entirely in your browser. The tool asks only for the inputs needed for the estimate — birth month, sex, post type, contribution province, years, index and optional account details — and never requests your ID number, social security card number, name, phone number or a login.',
+      },
     ],
   },
 }

@@ -80,7 +80,7 @@ const GROUPS = [
     title: 'Text and developer tools',
     match: (path) => [
       '/case-converter', '/date-format', '/date-calculator', '/hash-text', '/json-compare',
-      '/json-csv-convert', '/json-formatter', '/token-generator'
+      '/json-csv-convert', '/json-formatter', '/pension-calculator', '/token-generator'
     ].includes(path)
   },
   {
