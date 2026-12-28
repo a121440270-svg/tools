@@ -1246,6 +1246,10 @@
       "seoDescription": "Pick colors from an image and inspect common colors in HEX, RGB and HSL. Image processing stays in your browser.",
       "seoKeywords": "image color picker, pick color from image, image palette extractor, HEX RGB HSL picker"
     },
+    "rgbHex": {
+      "title": "RGB / HEX Color Converter",
+      "description": "Convert colors between RGB and HEX both ways, with live preview, HSL output and contrast check."
+    },
     "svg": {
       "title": "SVG Converter",
       "description": "Convert SVG vector files to PNG or WebP in your browser with adjustable output dimensions.",

@@ -1647,6 +1647,10 @@
       "seoDescription": "从图片中拾取颜色并提取常见颜色，显示 HEX、RGB 和 HSL。图片仅在浏览器本地处理。",
       "seoKeywords": "图片取色器, 图片取色, 图片调色板提取, HEX RGB HSL取色"
     },
+    "rgbHex": {
+      "title": "RGB 与 16 进制颜色转换",
+      "description": "RGB 与 HEX 双向转换，支持实时预览、HSL 输出与对比度检测。"
+    },
     "svg": {
       "title": "SVG 转换器",
       "description": "在浏览器本地将 SVG 矢量图转换为 PNG 或 WebP，并可调整输出尺寸。",

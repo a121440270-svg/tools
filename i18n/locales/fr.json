@@ -1642,6 +1642,10 @@
       "dominantColors": "Couleurs fréquentes",
       "readError": "Impossible de lire les couleurs des pixels de cette image."
     },
+    "rgbHex": {
+      "title": "Convertisseur RGB / HEX",
+      "description": "Convertissez les couleurs entre RGB et HEX dans les deux sens, avec aperçu, HSL et contraste."
+    },
     "svg": {
       "title": "Convertisseur SVG",
       "description": "Convertissez des fichiers SVG en PNG ou WebP dans votre navigateur avec dimensions réglables.",

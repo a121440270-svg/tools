@@ -1401,6 +1401,7 @@ const categories = ref([
       { name: "imageTools.info.title", path: "/image-info", icon: markRaw(WebpIcon) },
       { name: "imageTools.exif.title", path: "/remove-exif", icon: markRaw(WebpIcon) },
       { name: "imageTools.colorPicker.title", path: "/image-color-picker", icon: markRaw(WebpIcon) },
+      { name: "imageTools.rgbHex.title", path: "/rgb-hex-converter", icon: markRaw(WebpIcon) },
       { name: "imageTools.svg.title", path: "/svg-converter", icon: markRaw(WebpIcon) },
       { name: "menu.webpToJpg", path: "/webp-to-jpg", icon: markRaw(WebpIcon) },
       { name: "menu.webpToPng", path: "/webp-to-png", icon: markRaw(WebpIcon) },

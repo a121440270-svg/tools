@@ -576,6 +576,12 @@ const toolGroups = computed(() => [
         icon: ImageIcon
       },
       {
+        name: t('imageTools.rgbHex.title'),
+        path: '/rgb-hex-converter',
+        description: t('imageTools.rgbHex.description'),
+        icon: ImageIcon
+      },
+      {
         name: t('imageTools.svg.title'),
         path: '/svg-converter',
         description: t('imageTools.svg.description'),

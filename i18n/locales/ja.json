@@ -838,6 +838,10 @@
       "dominantColors": "よく使われる色",
       "readError": "この画像からピクセルの色を読み取れませんでした。"
     },
+    "rgbHex": {
+      "title": "RGB / HEX カラー変換",
+      "description": "RGBとHEXを双方向で変換し、プレビュー・HSL出力・コントラスト確認ができます。"
+    },
     "svg": {
       "title": "SVG変換ツール",
       "description": "SVGベクター画像をブラウザー内でPNGまたはWebPに変換し、サイズを調整できます。",

@@ -718,6 +718,37 @@ const toolContent: Record<string, ToolContent> = {
       'The cleanup also drops IPTC, XMP and comment fields, not just EXIF.',
     ],
   },
+  '/rgb-hex-converter': {
+    heading: 'Convert between RGB and HEX color codes',
+    paragraphs: [
+      'RGB and HEX are two ways of writing the same color. RGB uses three decimal channels from 0 to 255, while HEX writes each channel as a two-digit hexadecimal pair in #RRGGBB form. This converter keeps both sides in sync as you type, so you can paste a hex code from a design file and read its RGB values, or dial in RGB sliders and copy the resulting CSS hex color.',
+      'It also shows the HSL equivalent, a CSS `color` declaration and the WCAG contrast ratio against white and dark text. Every calculation happens locally in your browser; no colors or inputs are uploaded.',
+    ],
+    bullets: [
+      'Accepts 3-digit shorthand HEX (#F7A) as well as full 6-digit HEX (#FF77AA), with or without the # prefix.',
+      'RGB channel values are clamped to the valid 0-255 range.',
+      'Use the live preview and native color picker to explore nearby shades.',
+      'Check contrast ratios before using a color for body text or buttons.',
+    ],
+    faq: [
+      {
+        q: 'How do I convert RGB to HEX?',
+        a: 'Convert each RGB channel (0-255) to a two-digit hexadecimal number and join them in RRGGBB order. For example, rgb(59, 130, 246) becomes 3B, 82, F6, so the HEX code is #3B82F6. Type the three numbers into this tool and the HEX value updates instantly.',
+      },
+      {
+        q: 'How do I convert HEX to RGB?',
+        a: 'Split the 6-digit HEX code into three pairs (RR, GG, BB) and read each pair as base 16. For example, #FF7A45 becomes FF=255, 7A=122, 45=69, so the RGB value is rgb(255, 122, 69). Shorthand 3-digit HEX like #F7A is expanded to #FF77AA first.',
+      },
+      {
+        q: 'What does a 3-digit HEX code mean?',
+        a: 'Each digit is repeated to form a 6-digit code: #ABC is shorthand for #AABBCC. The shorthand works only when all three channels have identical pairs; it is common in CSS because it is shorter to write.',
+      },
+      {
+        q: 'Is the RGB / HEX converter free and private?',
+        a: 'Yes. It is free, needs no account and runs entirely in your browser. Color codes are never sent to a server or stored anywhere.',
+      },
+    ],
+  },
   '/send-script-to-remote-user': {
     heading: 'Share a note or snippet with another person',
     paragraphs: [
