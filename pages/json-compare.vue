@@ -723,7 +723,7 @@
         <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 text-slate-700 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
           <div class="flex items-start justify-between gap-4">
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ $t('jsonCompare.helpTitle') }}</h2>
-            <button type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white" :aria-label="$t('jsonCompare.closeError')" @click="showHelp = false">✓/button>
+            <button type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white" :aria-label="$t('jsonCompare.closeError')" @click="showHelp = false">✓</button>
           </div>
 
           <h3 class="mt-5 text-sm font-semibold text-slate-900 dark:text-white">{{ $t('jsonCompare.helpWorkflowTitle') }}</h3>
@@ -738,11 +738,11 @@
           <dl class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 text-xs dark:divide-slate-800 dark:border-slate-700">
             <div class="flex items-center justify-between gap-3 px-3 py-2">
               <dt>{{ $t('jsonCompare.shortcutLint') }}</dt>
-              <dd class="font-mono font-semibold">{{ isMac ? '⌘ : 'Ctrl' }} + Enter</dd>
+              <dd class="font-mono font-semibold">{{ isMac ? '⌘' : 'Ctrl' }} + Enter</dd>
             </div>
             <div class="flex items-center justify-between gap-3 px-3 py-2">
               <dt>{{ $t('jsonCompare.shortcutDiff') }}</dt>
-              <dd class="font-mono font-semibold">{{ isMac ? '⌘ : 'Ctrl' }} + Shift + D</dd>
+              <dd class="font-mono font-semibold">{{ isMac ? '⌘' : 'Ctrl' }} + Shift + D</dd>
             </div>
             <div class="flex items-center justify-between gap-3 px-3 py-2">
               <dt>{{ $t('jsonCompare.shortcutTab') }}</dt>
@@ -761,7 +761,7 @@
         <form class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900" @submit.prevent="submitUrlModal">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-slate-900 dark:text-white">{{ $t('jsonCompare.urlTitle') }}</h2>
-            <button type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" :aria-label="$t('jsonCompare.closeError')" @click="showUrlModal = false">✓/button>
+            <button type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" :aria-label="$t('jsonCompare.closeError')" @click="showUrlModal = false">✓</button>
           </div>
           <div class="mt-4 flex gap-2" dir="ltr">
             <button
