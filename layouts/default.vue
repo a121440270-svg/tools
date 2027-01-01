@@ -1393,6 +1393,8 @@ const categories = ref([
       { name: "imageTools.converter.title", path: "/image-converter", icon: markRaw(WebpIcon) },
       { name: "imageTools.heic.title", path: "/heic-to-jpg", icon: markRaw(WebpIcon) },
       { name: "ocr.nav", path: "/image-to-text", icon: markRaw(WebpIcon) },
+      { name: "qrReader.nav", path: "/qr-code-reader", icon: markRaw(WebpIcon) },
+      { name: "qrGenerator.nav", path: "/qr-code-generator", icon: markRaw(WebpIcon) },
       { name: "imageTools.resizer.title", path: "/image-resizer", icon: markRaw(WebpIcon) },
       { name: "imageTools.cropper.title", path: "/image-cropper", icon: markRaw(WebpIcon) },
       { name: "mergeTool.navTitle", path: "/merge-images", icon: markRaw(WebpIcon) },

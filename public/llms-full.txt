@@ -274,6 +274,64 @@ All rendering happens in your browser through the Canvas API. Files are never up
 - PNG for lossless screenshots, JPG or WebP when file size matters more.
 - Up to 20 images, 50 MP per image and 200 MP in total.
 
+### Generate QR codes locally for links, Wi-Fi, contacts and more
+
+https://onlitools.com/qr-code-generator
+
+This QR code generator creates static QR codes entirely in your browser. Enter a website URL, plain text, Wi-Fi credentials, a contact card (vCard), email, phone number, SMS or a location, and the code is rendered on your device. Nothing you type is uploaded or tracked, and no account is required.
+
+You can customize the QR code for real-world use: choose size and quiet-zone margin, pick foreground/background colors, and set error correction (L/M/Q/H). Higher error correction makes the code more tolerant of damage and allows a small center logo, but it also makes the pattern denser.
+
+Download the result as a PNG for web and messaging, or as an SVG vector for print and packaging. For reliable scans, keep good contrast, avoid very long content, and test the downloaded code with your phone before printing.
+
+- Supports URL, text, Wi-Fi, vCard, email, phone, SMS and geo payloads.
+- Static codes store the data directly (no redirect, no tracking).
+- Use High (H) error correction when adding a center logo.
+- SVG stays sharp at any size; PNG is best for quick sharing.
+
+Questions and answers:
+
+**Is this a static or dynamic QR code?**
+
+Static. The content is encoded directly into the QR pattern, so it works offline and never depends on a redirect service. If you need to change the destination later, generate a new code.
+
+**Why won't my QR code scan?**
+
+Common causes are low contrast, a logo that is too large, very long content, or printing too small. Use dark-on-light colors, raise error correction to High, keep the logo small, and test with your phone.
+
+### Decode a QR code from an image, screenshot or camera
+
+https://onlitools.com/qr-code-reader
+
+This QR code reader runs entirely in the browser. Upload a photo, drag in a screenshot, paste from the clipboard or point your camera at a code, and the JavaScript decoder reads it on your device. No image, camera frame or decoded text is uploaded to a server, and no account is required.
+
+A single image can contain several QR codes. The reader scans the full image and, when needed, checks overlapping regions to recover codes that a global threshold might miss. Detected codes are highlighted on the preview and listed separately, so you can copy one value or download all of them as a .txt file.
+
+Beyond plain text and website links, the reader parses structured QR payloads into labelled fields: Wi-Fi SSID and password (masked by default), vCard and MECARD contacts, email, phone, SMS, geo coordinates, calendar events and JSON. Only safe http(s) links get an "Open link" action.
+
+- Drop, paste (Ctrl+V / ⌘V), choose a file or use the camera.
+- Blur, glare, angled perspective and a missing white quiet zone are the most common causes of failed scans.
+- Screenshots of a screen usually decode more reliably than angled phone photos of paper.
+- Wi-Fi passwords are hidden until you choose to reveal them.
+
+Questions and answers:
+
+**Is my QR image uploaded anywhere?**
+
+No. The image is drawn to a local canvas and decoded with a JavaScript QR reader inside the browser tab. Nothing is sent to a server, camera frames never leave your device, and no signup is needed.
+
+**Can it read multiple QR codes in one image?**
+
+Yes. The reader scans the whole image first and falls back to overlapping tiles, so several codes in a single screenshot or photo are detected and listed separately.
+
+**What QR payload formats are supported?**
+
+It recognizes URLs, plain text, Wi-Fi network credentials, vCard/MECARD contact cards, mailto, tel, SMS, geo, calendar events and JSON, showing the key fields separately so you can copy just the value you need.
+
+**How can I improve QR recognition?**
+
+Use a sharp, straight-on image with all four corners and a light quiet zone visible around the code. Cropping away surrounding page content and retrying often fixes a failed scan.
+
 ### Convert SVG files to PNG or JPG
 
 https://onlitools.com/svg-converter
@@ -1095,6 +1153,37 @@ Each file stays in its original format: PNG images are reduced losslessly throug
 - Works best on photos and screenshots that are only slightly above 2 MB.
 - If quality drops too far, resize the image first and compress afterwards.
 - The target is advisory: the result stays at or below the limit whenever the source has enough detail to remove.
+
+### Convert between RGB and HEX color codes
+
+https://onlitools.com/rgb-hex-converter
+
+RGB and HEX are two ways of writing the same color. RGB uses three decimal channels from 0 to 255, while HEX writes each channel as a two-digit hexadecimal pair in #RRGGBB form. This converter keeps both sides in sync as you type, so you can paste a hex code from a design file and read its RGB values, or dial in RGB sliders and copy the resulting CSS hex color.
+
+It also shows the HSL equivalent, a CSS `color` declaration and the WCAG contrast ratio against white and dark text. Every calculation happens locally in your browser; no colors or inputs are uploaded.
+
+- Accepts 3-digit shorthand HEX (#F7A) as well as full 6-digit HEX (#FF77AA), with or without the # prefix.
+- RGB channel values are clamped to the valid 0-255 range.
+- Use the live preview and native color picker to explore nearby shades.
+- Check contrast ratios before using a color for body text or buttons.
+
+Questions and answers:
+
+**How do I convert RGB to HEX?**
+
+Convert each RGB channel (0-255) to a two-digit hexadecimal number and join them in RRGGBB order. For example, rgb(59, 130, 246) becomes 3B, 82, F6, so the HEX code is #3B82F6. Type the three numbers into this tool and the HEX value updates instantly.
+
+**How do I convert HEX to RGB?**
+
+Split the 6-digit HEX code into three pairs (RR, GG, BB) and read each pair as base 16. For example, #FF7A45 becomes FF=255, 7A=122, 45=69, so the RGB value is rgb(255, 122, 69). Shorthand 3-digit HEX like #F7A is expanded to #FF77AA first.
+
+**What does a 3-digit HEX code mean?**
+
+Each digit is repeated to form a 6-digit code: #ABC is shorthand for #AABBCC. The shorthand works only when all three channels have identical pairs; it is common in CSS because it is shorter to write.
+
+**Is the RGB / HEX converter free and private?**
+
+Yes. It is free, needs no account and runs entirely in your browser. Color codes are never sent to a server or stored anywhere.
 
 ### Terms for using OnliTool
 

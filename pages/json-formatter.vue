@@ -140,11 +140,11 @@
           </div>
           <div v-if="errorMessage" class="json-tabs__error" role="alert">{{ errorMessage }}</div>
         </div>
-        <div class="editor-fullscreen overflow-hidden rounded-b-xl border border-t-0 border-slate-200 bg-slate-950 dark:border-slate-700">
-          <div class="flex h-full flex-col-reverse md:flex-row">
+        <div class="rounded-b-xl border border-t-0 border-slate-200 bg-slate-950 dark:border-slate-700">
+          <div class="flex flex-col-reverse md:flex-row">
             <JsonTreeView v-if="showTree" ref="treeRef" :text="jsonText" @hide="showTree = false" />
-            <div class="min-w-0 flex-1">
-              <div class="share-note-editor"><CodeMirrorEditor v-model="jsonText" language="json" :theme="editorTheme" :line-wrapping="true" :aria-label="$t('jsonFormatter.input')" /></div>
+            <div class="flex min-w-0 flex-1 flex-col">
+              <div class="share-note-editor json-auto-editor"><CodeMirrorEditor v-model="jsonText" language="json" :theme="editorTheme" :line-wrapping="true" :auto-height="true" :aria-label="$t('jsonFormatter.input')" /></div>
             </div>
           </div>
         </div>
@@ -731,12 +731,26 @@ useToolSeo({
   @apply border-blue-500/60 bg-blue-50 text-blue-600 dark:border-blue-400/60 dark:bg-blue-500/15 dark:text-blue-300;
 }
 
-/* ── Editor surface (connects seamlessly with the tab strip above) ──── */
-.editor-fullscreen {
-  border-color: #e3e0d5;
+/* ── Editor surface (grows with content, no inner scrollbar) ────────── */
+.json-auto-editor {
+  flex: 1 0 auto;
+  min-height: 220px;
+  height: auto;
+  overflow: visible;
+  border-radius: 0 0 0.75rem 0.75rem;
 }
-.dark .editor-fullscreen {
-  border-color: #2c3833;
+.json-auto-editor .codemirror-host,
+.json-auto-editor :deep(.cm-editor) {
+  min-height: 220px;
+  height: auto;
+}
+.json-auto-editor :deep(.cm-scroller) {
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.json-auto-editor :deep(.cm-content) {
+  min-height: 172px;
 }
 
 /* ── Editor-style tab strip (warm paper / ink palette) ──────────────── */

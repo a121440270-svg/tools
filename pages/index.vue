@@ -177,7 +177,7 @@
               <span class="font-mono text-xs text-[#ff5a2d]">{{ String(groupIndex + 1).padStart(2, '0') }}</span>
               <span>
                 <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-                  {{ group.label }} · {{ group.tools.length }}
+                  {{ group.label }} 路 {{ group.tools.length }}
                 </span>
                 <span class="mt-0.5 block font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">{{ group.title }}</span>
               </span>
@@ -252,7 +252,7 @@
           <NuxtLink :to="localePath('/terms')" class="text-slate-600 transition hover:text-[#ff5a2d] dark:text-slate-300 dark:hover:text-[#ff7a52]">{{ t('footer.terms') }}</NuxtLink>
           <NuxtLink :to="localePath('/contact')" class="text-slate-600 transition hover:text-[#ff5a2d] dark:text-slate-300 dark:hover:text-[#ff7a52]">{{ t('footer.contact') }}</NuxtLink>
         </nav>
-        <p class="mt-3 text-center text-[11px] text-slate-400 dark:text-slate-500">© {{ currentYear }} OnliTool. {{ t('footer.rights') }}</p>
+        <p class="mt-3 text-center text-[11px] text-slate-400 dark:text-slate-500">漏 {{ currentYear }} OnliTool. {{ t('footer.rights') }}</p>
       </footer>
     </div>
   </div>
@@ -513,6 +513,18 @@ const toolGroups = computed(() => [
         name: t('ocr.nav'),
         path: '/image-to-text',
         description: t('ocr.lead'),
+        icon: ImageIcon
+      },
+      {
+        name: t('qrReader.nav'),
+        path: '/qr-code-reader',
+        description: t('qrReader.lead'),
+        icon: ImageIcon
+      },
+      {
+        name: t('qrGenerator.nav'),
+        path: '/qr-code-generator',
+        description: t('qrGenerator.lead'),
         icon: ImageIcon
       },
       {

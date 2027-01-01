@@ -1,11 +1,11 @@
 <template>
-  <div ref="editorHost" class="codemirror-host" :class="{ 'is-readonly': readonly }" />
+  <div ref="editorHost" class="codemirror-host" :class="{ 'is-readonly': readonly, 'is-auto-height': autoHeight }" />
 </template>
 
 <script setup lang="ts">
 import { basicSetup } from 'codemirror'
 import { EditorState, Compartment, RangeSetBuilder } from '@codemirror/state'
-import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, rectangularSelection, crosshairCursor, Decoration } from '@codemirror/view'
+import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, rectangularSelection, crosshairCursor, Decoration, placeholder as cmPlaceholder } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { indentOnInput, bracketMatching, syntaxHighlighting, defaultHighlightStyle, LanguageSupport } from '@codemirror/language'
 import { search, searchKeymap, highlightSelectionMatches } from '@codemirror/search'
@@ -23,13 +23,16 @@ interface DiffRange {
   type: 'added' | 'removed' | 'modified'
 }
 
-const props = withDefaults(defineProps<{ modelValue: string; language?: string; readonly?: boolean; theme?: 'dark' | 'light'; diffRanges?: DiffRange[]; lineWrapping?: boolean; formatJsonOnPaste?: boolean }>(), {
+const props = withDefaults(defineProps<{ modelValue: string; language?: string; readonly?: boolean; theme?: 'dark' | 'light'; diffRanges?: DiffRange[]; lineWrapping?: boolean; formatJsonOnPaste?: boolean; errorLine?: number | null; placeholder?: string; autoHeight?: boolean }>(), {
   language: 'text',
   readonly: false,
   theme: 'dark',
   diffRanges: () => [],
   lineWrapping: false,
-  formatJsonOnPaste: false
+  formatJsonOnPaste: false,
+  errorLine: null,
+  placeholder: '',
+  autoHeight: false
 })
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const editorHost = ref<HTMLElement | null>(null)
@@ -38,6 +41,10 @@ const languageCompartment = new Compartment()
 const readonlyCompartment = new Compartment()
 const themeCompartment = new Compartment()
 const diffCompartment = new Compartment()
+const errorCompartment = new Compartment()
+const placeholderCompartment = new Compartment()
+const wrapCompartment = new Compartment()
+const heightCompartment = new Compartment()
 
 const editorTheme = EditorView.theme({
   '&': { height: '100%', backgroundColor: '#202a27', color: '#e4f0d5' },
@@ -66,9 +73,16 @@ const lightEditorTheme = EditorView.theme({
 })
 
 const diffTheme = EditorView.baseTheme({
-  '.cm-diff-added': { backgroundColor: 'rgba(34, 197, 94, 0.18)', boxShadow: 'inset 0 0 0 1px rgba(34, 197, 94, 0.45)' },
-  '.cm-diff-removed': { backgroundColor: 'rgba(239, 68, 68, 0.14)', boxShadow: 'inset 0 0 0 1px rgba(239, 68, 68, 0.42)' },
-  '.cm-diff-modified': { backgroundColor: 'rgba(59, 130, 246, 0.14)', boxShadow: 'inset 0 0 0 1px rgba(59, 130, 246, 0.42)' }
+  '.cm-diff-line-added': { backgroundColor: 'rgba(34, 197, 94, 0.14)', boxShadow: 'inset 3px 0 0 rgba(34, 197, 94, 0.75)' },
+  '.cm-diff-line-removed': { backgroundColor: 'rgba(239, 68, 68, 0.13)', boxShadow: 'inset 3px 0 0 rgba(239, 68, 68, 0.7)' },
+  '.cm-diff-line-modified': { backgroundColor: 'rgba(234, 179, 8, 0.13)', boxShadow: 'inset 3px 0 0 rgba(234, 179, 8, 0.75)' },
+  '.cm-error-line': { backgroundColor: 'rgba(239, 68, 68, 0.2)', boxShadow: 'inset 3px 0 0 #dc2626' }
+})
+
+const autoHeightTheme = EditorView.theme({
+  '&.cm-editor': { height: 'auto' },
+  '&.cm-editor .cm-scroller': { height: 'auto', overflowX: 'auto', overflowY: 'hidden' },
+  '&.cm-editor .cm-content': { minHeight: '0' }
 })
 
 function getLanguageSupport(language: string): LanguageSupport | [] {
@@ -82,26 +96,52 @@ function getLanguageSupport(language: string): LanguageSupport | [] {
 
 function createDiffDecorations() {
   return EditorView.decorations.of((view) => {
-    const builder = new RangeSetBuilder<ReturnType<typeof Decoration.mark>>()
+    const builder = new RangeSetBuilder<ReturnType<typeof Decoration.line>>()
     const doc = view.state.doc
+    const priority: Record<'added' | 'removed' | 'modified', number> = { added: 1, removed: 2, modified: 3 }
+    const lineTypes = new Map<number, 'added' | 'removed' | 'modified'>()
 
-    const decorations = props.diffRanges.map(range => {
+    for (const range of props.diffRanges) {
       const startLine = Math.max(1, Math.min(range.startLine + 1, doc.lines))
       const endLine = Math.max(startLine, Math.min(range.endLine + 1, doc.lines))
-      return {
-        range,
-        start: doc.line(startLine).from,
-        end: doc.line(endLine).to
+      for (let lineNo = startLine; lineNo <= endLine; lineNo += 1) {
+        const pos = doc.line(lineNo).from
+        const prev = lineTypes.get(pos)
+        if (!prev || priority[range.type] >= priority[prev]) lineTypes.set(pos, range.type)
       }
-    }).sort((left, right) => left.start - right.start || left.end - right.end)
+    }
 
-    for (const { range, start, end } of decorations) {
-      builder.add(start, end, Decoration.mark({ class: `cm-diff-${range.type}` }))
+    // Decoration.line only accepts zero-length point ranges
+    for (const pos of [...lineTypes.keys()].sort((a, b) => a - b)) {
+      builder.add(pos, pos, Decoration.line({ class: `cm-diff-line-${lineTypes.get(pos)}` }))
     }
 
     return builder.finish()
   })
 }
+
+function createErrorDecorations() {
+  return EditorView.decorations.of((view) => {
+    const lineNo = props.errorLine
+    if (!lineNo || lineNo < 1 || lineNo > view.state.doc.lines) return Decoration.none
+    const line = view.state.doc.line(lineNo)
+    return Decoration.set([Decoration.line({ class: 'cm-error-line' }).range(line.from)])
+  })
+}
+
+function revealLine(lineNumber: number, column = 1, tokenLength = 1) {
+  if (!view || lineNumber < 1 || lineNumber > view.state.doc.lines) return
+  const line = view.state.doc.line(lineNumber)
+  const from = Math.min(line.to, line.from + Math.max(0, column - 1))
+  const to = Math.min(line.to, from + Math.max(0, tokenLength))
+  view.dispatch({
+    selection: { anchor: from, head: to },
+    effects: EditorView.scrollIntoView(from, { y: 'center' })
+  })
+  view.focus()
+}
+
+defineExpose({ revealLine })
 
 function editorExtensions() {
   return [
@@ -116,7 +156,7 @@ function editorExtensions() {
     highlightActiveLine(),
     highlightActiveLineGutter(),
     highlightSelectionMatches(),
-    ...(props.lineWrapping ? [EditorView.lineWrapping] : []),
+    wrapCompartment.of(props.lineWrapping ? EditorView.lineWrapping : []),
     ...(props.formatJsonOnPaste ? [EditorView.domEventHandlers({
       paste(event, editorView) {
         if (props.language !== 'json') return false
@@ -146,8 +186,11 @@ function editorExtensions() {
     keymap.of([...defaultKeymap, ...historyKeymap, ...searchKeymap, ...completionKeymap, indentWithTab]),
     diffTheme,
     themeCompartment.of(props.theme === 'dark' ? [oneDark, editorTheme] : lightEditorTheme),
+    heightCompartment.of(props.autoHeight ? autoHeightTheme : []),
     languageCompartment.of(getLanguageSupport(props.language)),
     diffCompartment.of(createDiffDecorations()),
+    errorCompartment.of(createErrorDecorations()),
+    placeholderCompartment.of(props.placeholder ? cmPlaceholder(props.placeholder) : []),
     readonlyCompartment.of(EditorState.readOnly.of(props.readonly)),
     EditorView.updateListener.of(update => {
       if (update.docChanged) emit('update:modelValue', update.state.doc.toString())
@@ -167,6 +210,18 @@ watch(() => props.theme, theme => {
 watch(() => props.diffRanges, () => {
   if (view) view.dispatch({ effects: diffCompartment.reconfigure(createDiffDecorations()) })
 }, { deep: true })
+watch(() => props.errorLine, () => {
+  if (view) view.dispatch({ effects: errorCompartment.reconfigure(createErrorDecorations()) })
+})
+watch(() => props.placeholder, (text) => {
+  if (view) view.dispatch({ effects: placeholderCompartment.reconfigure(text ? cmPlaceholder(text) : []) })
+})
+watch(() => props.lineWrapping, (enabled) => {
+  if (view) view.dispatch({ effects: wrapCompartment.reconfigure(enabled ? EditorView.lineWrapping : []) })
+})
+watch(() => props.autoHeight, (enabled) => {
+  if (view) view.dispatch({ effects: heightCompartment.reconfigure(enabled ? autoHeightTheme : []) })
+})
 watch(() => props.modelValue, value => {
   if (!view || value === view.state.doc.toString()) return
   view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } })
@@ -181,3 +236,17 @@ onBeforeUnmount(() => {
   view = null
 })
 </script>
+
+<style scoped>
+.codemirror-host {
+  width: 100%;
+  height: 100%;
+}
+.codemirror-host :deep(.cm-editor) {
+  height: 100%;
+}
+.codemirror-host.is-auto-height,
+.codemirror-host.is-auto-height :deep(.cm-editor) {
+  height: auto;
+}
+</style>

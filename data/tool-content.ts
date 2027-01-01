@@ -95,6 +95,41 @@ const toolContent: Record<string, ToolContent> = {
       },
     ],
   },
+  '/json-compare': {
+    heading: 'Compare two JSON documents side by side with inline and field-level diffs',
+    paragraphs: [
+      'Paste two JSON payloads into the split view and click Diff to see exactly what changed. The workbench follows the classic JSONLint Pro layout: Lint Me! validates and pretty-prints each document, Split View opens two editors side by side, and Diff opens a three-column workspace with the original document on the left, a merged inline diff in the middle and the modified document on the right.',
+      'Deletions are highlighted in red and insertions in green directly inside the changed line, so changing a single character such as a port number or timeout value is immediately visible without reading whole lines again. Changed lines are also highlighted inside both editable editors, and a field-level summary lists every modified, added or removed JSON path such as $.settings.timeout or $.items[2].price.',
+      'All linting, formatting and comparison run locally in your browser. Your JSON payloads are never uploaded or stored on a server, and drafts are saved only in your own browser local storage. Comparing remote API responses works too: paste an http or https URL into an editor and click Lint to fetch the response through a guarded proxy, then compare two endpoints with Split View.',
+    ],
+    bullets: [
+      'Invalid JSON is formatted best-effort and the exact error line and column are highlighted in a dark pop-up bubble so you can fix missing commas, quotes or brackets quickly.',
+      'Enable Sort keys before comparing to ignore harmless key-order differences between serializers, or set 2-space vs 4-space indentation.',
+      'Filter the merged view to changes only, collapse long unchanged sections, export a standard unified .diff patch, or copy either document with one click.',
+    ],
+    faq: [
+      {
+        q: 'How do I compare two JSON files online?',
+        a: 'Open Split View, paste or load the original JSON in the left editor and the modified JSON in the right editor, then click Diff. The middle panel highlights removed text in red and added text in green, while both side editors highlight every changed line. Click Cancel diff to return to the two side-by-side editors.',
+      },
+      {
+        q: 'Is my JSON uploaded to a server when I compare it?',
+        a: 'No. Parsing, formatting, error detection and diffing all run locally in your browser using JavaScript. The only network request is optional and happens if you explicitly ask to load a JSON document from a remote http(s) URL.',
+      },
+      {
+        q: 'Why do two JSON documents with the same fields show differences?',
+        a: 'The inline diff compares the formatted text, so different key order or array element order will appear as line changes. Turn on Sort keys to sort object keys alphabetically before formatting, which removes key-order noise while preserving array order.',
+      },
+      {
+        q: 'What happens if one of the JSON inputs has a syntax error?',
+        a: 'Lint formats the invalid JSON as far as possible, highlights the offending line and token, and shows a black error bubble with the line number, column number and surrounding text. You can jump straight to the error, fix it, or choose Compare raw text anyway to diff the text without validating.',
+      },
+      {
+        q: 'Can I download the differences as a patch file?',
+        a: 'Yes. In Diff mode you can copy or download a standard unified diff (.diff) file with three lines of context, ready for tools such as git apply, patch or code review comments.',
+      },
+    ],
+  },
   '/date-calculator': {
     heading: 'Count the days between two dates, or move a date forward and back',
     paragraphs: [
@@ -523,6 +558,63 @@ const toolContent: Record<string, ToolContent> = {
       {
         q: 'Can it read handwriting?',
         a: 'Only short, very clear notes. The models are trained on printed text, so cursive and loose handwriting produce unreliable output. For printed receipts, labels and screenshots the result is usually good enough to copy.',
+      },
+    ],
+  },
+
+  '/qr-code-generator': {
+    heading: 'Generate QR codes locally for links, Wi-Fi, contacts and more',
+    paragraphs: [
+      'This QR code generator creates static QR codes entirely in your browser. Enter a website URL, plain text, Wi-Fi credentials, a contact card (vCard), email, phone number, SMS or a location, and the code is rendered on your device. Nothing you type is uploaded or tracked, and no account is required.',
+      'You can customize the QR code for real-world use: choose size and quiet-zone margin, pick foreground/background colors, and set error correction (L/M/Q/H). Higher error correction makes the code more tolerant of damage and allows a small center logo, but it also makes the pattern denser.',
+      'Download the result as a PNG for web and messaging, or as an SVG vector for print and packaging. For reliable scans, keep good contrast, avoid very long content, and test the downloaded code with your phone before printing.'
+    ],
+    bullets: [
+      'Supports URL, text, Wi-Fi, vCard, email, phone, SMS and geo payloads.',
+      'Static codes store the data directly (no redirect, no tracking).',
+      'Use High (H) error correction when adding a center logo.',
+      'SVG stays sharp at any size; PNG is best for quick sharing.'
+    ],
+    faq: [
+      {
+        q: 'Is this a static or dynamic QR code?',
+        a: 'Static. The content is encoded directly into the QR pattern, so it works offline and never depends on a redirect service. If you need to change the destination later, generate a new code.'
+      },
+      {
+        q: 'Why won\'t my QR code scan?',
+        a: 'Common causes are low contrast, a logo that is too large, very long content, or printing too small. Use dark-on-light colors, raise error correction to High, keep the logo small, and test with your phone.'
+      }
+    ]
+  },
+  '/qr-code-reader': {
+    heading: 'Decode a QR code from an image, screenshot or camera',
+    paragraphs: [
+      'This QR code reader runs entirely in the browser. Upload a photo, drag in a screenshot, paste from the clipboard or point your camera at a code, and the JavaScript decoder reads it on your device. No image, camera frame or decoded text is uploaded to a server, and no account is required.',
+      'A single image can contain several QR codes. The reader scans the full image and, when needed, checks overlapping regions to recover codes that a global threshold might miss. Detected codes are highlighted on the preview and listed separately, so you can copy one value or download all of them as a .txt file.',
+      'Beyond plain text and website links, the reader parses structured QR payloads into labelled fields: Wi-Fi SSID and password (masked by default), vCard and MECARD contacts, email, phone, SMS, geo coordinates, calendar events and JSON. Only safe http(s) links get an "Open link" action.',
+    ],
+    bullets: [
+      'Drop, paste (Ctrl+V / ⌘V), choose a file or use the camera.',
+      'Blur, glare, angled perspective and a missing white quiet zone are the most common causes of failed scans.',
+      'Screenshots of a screen usually decode more reliably than angled phone photos of paper.',
+      'Wi-Fi passwords are hidden until you choose to reveal them.',
+    ],
+    faq: [
+      {
+        q: 'Is my QR image uploaded anywhere?',
+        a: 'No. The image is drawn to a local canvas and decoded with a JavaScript QR reader inside the browser tab. Nothing is sent to a server, camera frames never leave your device, and no signup is needed.',
+      },
+      {
+        q: 'Can it read multiple QR codes in one image?',
+        a: 'Yes. The reader scans the whole image first and falls back to overlapping tiles, so several codes in a single screenshot or photo are detected and listed separately.',
+      },
+      {
+        q: 'What QR payload formats are supported?',
+        a: 'It recognizes URLs, plain text, Wi-Fi network credentials, vCard/MECARD contact cards, mailto, tel, SMS, geo, calendar events and JSON, showing the key fields separately so you can copy just the value you need.',
+      },
+      {
+        q: 'How can I improve QR recognition?',
+        a: 'Use a sharp, straight-on image with all four corners and a light quiet zone visible around the code. Cropping away surrounding page content and retrying often fixes a failed scan.',
       },
     ],
   },
